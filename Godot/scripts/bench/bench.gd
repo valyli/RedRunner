@@ -490,6 +490,11 @@ func _apply_fps() -> void:
 	# Godot：垂直同步开着，max_fps = 0（不另外限帧）；配置给了 max_fps 才限
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 	Engine.max_fps = int(mf) if mf > 0.0 else 0
+	# 第十四轮：gl_exp=fshared+mmring 整局打开引擎里的实验开关（见 knobs.gd 同名开关）
+	for k in str(Cfg.get("gl_exp", "")).split("+", false):
+		var key: String = load("res://scripts/bench/knobs.gd").GL_EXP.get(k, "")
+		if key != "" and ProjectSettings.has_setting(key):
+			ProjectSettings.set_setting(key, true)
 
 func _log_start() -> void:
 	if _start_logged:
@@ -622,7 +627,8 @@ func _process(delta: float) -> void:
 		if _knobs != null:
 			_knobs.finish()
 			for r in _knobs.report(_pct):
-				Log(J.new().s("ev", "knob").s("name", r[0]).i("frames", r[1]).n("fps", r[2]).n("ft_p50", r[3]).n("ft_p90", r[4]).n("main_p50", r[5]).n("gpu_p50", r[6]))
+				var c: Array = _knobs.cpu_report(r[0])
+				Log(J.new().s("ev", "knob").s("name", r[0]).i("frames", r[1]).n("fps", r[2]).n("ft_p50", r[3]).n("ft_p90", r[4]).n("main_p50", r[5]).n("gpu_p50", r[6]).n("cpu_main", c[0]).n("cpu_mali", c[1]).n("cpu_mali_all", c[2]).n("cpu_proc", c[3]))
 		_done = true
 		Log(J.new().s("ev", "done").m(_stats()))
 		if F("quit", 1.0) == 1.0:

@@ -37,3 +37,7 @@ renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
 textures/vram_compression/import_etc2_astc=true
 textures/canvas_textures/default_texture_filter=1
+; EXP-0078 第十四轮：Compatibility 渲染器的两个引擎补丁开关（模板 strip-p15 才认，原版引擎忽略）
+; 一帧所有画布层共用一块数据缓冲、整帧一个同步点；粒子数据轮换上传。A15 上 Mali 驱动后台线程 35% → 12%、图形内存少约 75 MiB
+gl_compatibility/exp0078_frame_shared_buffers=true
+gl_compatibility/exp0078_multimesh_upload_ring=true

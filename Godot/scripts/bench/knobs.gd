@@ -10,6 +10,10 @@
 ##   lean 无光照 + 自己写 COLOR = 贴图 × 顶点色（模板里 MSDF / LCD / 裁 UV 这几支分支算出的颜色被覆盖，编译器会删掉）· leanmp 同 lean 再用 mediump（Mali 上半精度两倍吞吐）
 ##   occ / noocc 遮挡剔除开 / 关（盖满屏幕时不画远景层，见 scripts/u/u.gd _occ_update；游戏默认开）
 ##   用 + 连起来同时开几个，如 direct+nofill
+## fshared / mmring 第十四轮引擎实验开关（只在 EXP-0078 自己编的模板里有，别的模板上什么都不做）：fshared 一帧里各画布层共用一份每帧数据、一帧只插一个 fence；
+##   mmring 粒子整块上传时轮流写 3 个缓冲，不再每帧重新分配正在被 GPU 读的那个；cfg 里 gl_exp=fshared+mmring 则整局打开（bench.gd）
+## 第十四轮：每个开关窗口前后读一次 /proc/self/task/*/stat，按开关分别算主线程、Mali 驱动后台线程（mali-cmar-backe）、
+## 全部 mali-* 线程和整个进程的 CPU（占一个核的百分比），用来看 A15 上 Mali 那条线程的时间跟着哪样东西走。
 extends RefCounted
 
 var names: PackedStringArray
@@ -23,6 +27,10 @@ var _gp := {}
 var _root: Node
 var _unsh_mat: ShaderMaterial
 var _mats := {}
+var _cpu := {}       # 开关 → [主线程 tick, mali-cmar tick, mali-* tick, 进程 tick, 秒数]
+var _snap := []      # 窗口开始时的 [tick…, 时间]
+var _pid := OS.get_process_id()
+const GL_EXP := {"fshared": "rendering/gl_compatibility/exp0078_frame_shared_buffers", "mmring": "rendering/gl_compatibility/exp0078_multimesh_upload_ring"}
 const LEAN := "shader_type canvas_item;\nrender_mode unshaded;\nvarying %s vec4 vc;\nvoid vertex() { vc = COLOR; }\nvoid fragment() { %s vec4 t = texture(TEXTURE, UV); COLOR = t * vc; }\n"
 
 func _init(spec: String, knob_secs: float, root: Node) -> void:
@@ -33,11 +41,13 @@ func _init(spec: String, knob_secs: float, root: Node) -> void:
 		_dt[k] = PackedFloat32Array()
 		_mn[k] = PackedFloat32Array()
 		_gp[k] = PackedFloat32Array()
+		_cpu[k] = [0, 0, 0, 0, 0.0]
 
 ## 测量期间每帧调一次：t = 从第一段开始算的秒数
 func frame(t: float, dt: float, main_ms: float, gpu_ms: float = -1.0) -> void:
 	var idx := int(t / secs) % names.size()
 	if idx != _cur:
+		_cpu_close()
 		_revert()
 		_cur = idx
 		_since = t
@@ -45,6 +55,8 @@ func frame(t: float, dt: float, main_ms: float, gpu_ms: float = -1.0) -> void:
 		return
 	if t - _since < 0.5:
 		return
+	if _snap.is_empty():
+		_snap = _ticks()
 	_dt[names[idx]].append(dt)
 	if main_ms > 0.0:
 		_mn[names[idx]].append(main_ms)
@@ -52,7 +64,51 @@ func frame(t: float, dt: float, main_ms: float, gpu_ms: float = -1.0) -> void:
 		_gp[names[idx]].append(gpu_ms)
 
 func finish() -> void:
+	_cpu_close()
 	_revert()
+
+func _cpu_close() -> void:
+	if _snap.is_empty() or _cur < 0:
+		return
+	var now := _ticks()
+	var acc: Array = _cpu[names[_cur]]
+	for i in 4:
+		acc[i] += now[i] - _snap[i]
+	acc[4] += (now[4] - _snap[4]) / 1e6
+	_snap = []
+
+## 读本进程所有线程的 utime + stime（单位 1/100 秒）：[主线程, mali-cmar*, mali-*, 全部, 当前微秒]
+func _ticks() -> Array:
+	var r := [0, 0, 0, 0, Time.get_ticks_usec()]
+	for tid in DirAccess.get_directories_at("/proc/self/task"):
+		var f := FileAccess.open("/proc/self/task/%s/stat" % tid, FileAccess.READ)
+		if f == null:
+			continue
+		var line := f.get_line()
+		var a := line.find("(")
+		var b := line.rfind(")")
+		if a < 0 or b < 0:
+			continue
+		var comm := line.substr(a + 1, b - a - 1)
+		var fs := line.substr(b + 2).split(" ")
+		if fs.size() < 13:
+			continue
+		var tk := int(fs[11]) + int(fs[12])
+		r[3] += tk
+		if comm.begins_with("GLThread") or int(tid) == _pid:
+			r[0] += tk
+		if comm.begins_with("mali-"):
+			r[2] += tk
+			if comm.begins_with("mali-cmar"):
+				r[1] += tk
+	return r
+
+## 每个开关的 [主线程 %, mali-cmar %, mali-* %, 进程 %]（占一个核）
+func cpu_report(k: String) -> Array:
+	var c: Array = _cpu[k]
+	if c[4] <= 0.0:
+		return [-1, -1, -1, -1]
+	return [c[0] / c[4], c[1] / c[4], c[2] / c[4], c[3] / c[4]]
 
 func report(pct: Callable) -> Array:
 	var out := []
@@ -94,6 +150,11 @@ func _apply(spec: String) -> void:
 					_mats[k] = ShaderMaterial.new()
 					_mats[k].shader = sh
 				_unsh(_root, false, _mats[k])
+			"fshared", "mmring":
+				var key: String = GL_EXP[k]
+				if ProjectSettings.has_setting(key):
+					_hidden.append("ps|%s|%d" % [key, 1 if ProjectSettings.get_setting(key) else 0])
+					ProjectSettings.set_setting(key, true)
 			"base":
 				pass
 			_:
@@ -107,6 +168,9 @@ func _revert() -> void:
 				U.update_direct()
 			elif n == "occ":
 				U.occ_force = -1
+			elif n.begins_with("ps|"):
+				var f: PackedStringArray = (n as String).split("|")
+				ProjectSettings.set_setting(f[1], f[2] == "1")
 			else:
 				_fill(_root, n == "fill1")
 		elif n is Array:

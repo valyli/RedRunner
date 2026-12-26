@@ -32,7 +32,7 @@
 ## 出安卓包
 
 - **渲染器**：工程默认是 Mobile（Vulkan）。手机对比用的是 **Compatibility（OpenGL ES 3）**，在中低端机上更快：把 `project.godot` 里 `[rendering]` 的两行 `rendering_method` 改成 `"gl_compatibility"`。
-- **引擎**：官方 4.8 模板就能跑。粒子贴合轮廓（`CPUParticles2D.fill_polygon`）要用打了补丁的引擎，补丁在 <https://github.com/valyli/godot/tree/4.8-mobile-patches>；原版引擎没有这个属性会自动跳过。
+- **引擎**：官方 4.8 模板就能跑。粒子贴合轮廓（`CPUParticles2D.fill_polygon`）要用打了补丁的引擎，补丁在 <https://github.com/valyli/godot/tree/4.8-mobile-patches>；原版引擎没有这个属性会自动跳过。同一分支还带两个兼容渲染器补丁（一帧各画布层共用一块数据缓冲、粒子数据轮换上传），`project.godot` 里已经打开（`gl_compatibility/exp0078_*`），原版引擎不认会忽略；说明和实测见那个分支的 `MOBILE_PATCHES.md`「2D 游戏补丁」。
 - **按游戏裁剪的模板**（可选，`.so` 63 → 31.5 MB）：
 
   ```bash
@@ -55,7 +55,8 @@
 | 内存（PSS） | Unity 的 0.80～1.05 倍 |
 | 包体 | Unity 的 0.69 倍 |
 | 冷启动 | Unity（关掉启动画面后）的 0.86～0.98 倍 |
-| CPU | 同口径主线程仍比 Unity 多 3～53%（看机型）；整个进程三台比 Unity 少，最弱那台多 40%，还在优化 |
+| CPU | 整个进程：最弱那台（Mali-G57）打开两个兼容渲染器补丁后 84.7% 对 Unity 81.6%（补丁前 112%），Snapdragon 8 Elite 29.6% 对 39.9%；渲染主线程仍比 Unity 多 18～25%，还在优化 |
+| 图形内存 | 打开两个补丁后 Mali-G57 137 MiB 对 Unity 221 MiB、Snapdragon 8 Elite 121 对 186 MiB |
 
 ## 许可
 
