@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Environment/Environment/Environment_0.tres" id="1"]
+
+[node name="Environment_0" type="Sprite2D"]
+position = Vector2(-6083.0, -196.0)
+z_index = -600
+z_as_relative = false
+texture = ExtResource("1")
+metadata/ulayer = 0

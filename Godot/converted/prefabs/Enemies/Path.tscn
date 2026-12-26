@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Utilities/PathDefinition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Utilities/PathPoint.gd" id="2"]
+
+[node name="Path" type="Node2D"]
+position = Vector2(112256.0, 32.0)
+metadata/ulayer = 0
+
+[node name="PathDefinition" type="Node" parent="."]
+script = ExtResource("1")
+m_Points = [NodePath("../Point A/PathPoint"), NodePath("../Point B/PathPoint")]
+m_UseGlobalDelay = false
+m_GlobalDelay = 0.0
+m_ContinueToStart = false
+enabled = true
+metadata/ucomp = true
+
+[node name="Point A" type="Node2D" parent="."]
+position = Vector2(0.0, -480.0)
+metadata/ulayer = 0
+
+[node name="PathPoint" type="Node" parent="Point A"]
+script = ExtResource("2")
+moveType = 0
+delay = 1.0
+speed = 2.0
+smoothTime = 0.3
+acceleration = 1.0
+maxSpeed = 60.0
+enabled = true
+metadata/ucomp = true
+
+[node name="Point B" type="Node2D" parent="."]
+position = Vector2(0.0, 320.0)
+metadata/ulayer = 0
+
+[node name="PathPoint" type="Node" parent="Point B"]
+script = ExtResource("2")
+moveType = 0
+delay = 0.25
+speed = 40.0
+smoothTime = 0.3
+acceleration = 1.0
+maxSpeed = 60.0
+enabled = true
+metadata/ucomp = true

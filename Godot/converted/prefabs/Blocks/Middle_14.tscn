@@ -1,0 +1,3170 @@
+[gd_scene load_steps=66 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/RedRunner/TerrainGeneration/DefaultBlock.gd" id="1"]
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Environment/Environment/Environment_0.tres" id="2"]
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Environment/Environment/Environment_1.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/u/u_audio_source.gd" id="4"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Environment/Wind.mp3" id="5"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Environment/Birds.ogg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/GrassRight.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/Grass.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/GrassColumn.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/GrassLeft.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/GrassMid.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Enemies/Mace.png" id="12"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Enemies/Mace.gd" id="13"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Particles/Mace Particle System.tscn" id="14"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Utilities/PathFollower.gd" id="15"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Enemies/Eye.png" id="16"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Enemies/Eye.gd" id="17"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Enemies/Eyelid.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Enemies/Pupil.png" id="19"]
+[ext_resource type="Script" path="res://scripts/u/u_animator.gd" id="20"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Mace_ca32bb73b1.tres" id="21"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Water/image 1.png" id="22"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Enemies/Water.gd" id="23"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Enemies/Water.wav" id="24"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/image 1_ad2d553846.tres" id="25"]
+[ext_resource type="Texture2D" path="res://assets/Prefabs/Grounds/Dept Water.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/Dirt.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/Asset 41.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/DirtDown.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/DirtLeft.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/DirtRightCorner.png" id="31"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/DirtRight.png" id="32"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/Column.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/DirtLeftCorner.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/Asset 40.png" id="35"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Utilities/PathDefinition.gd" id="36"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Utilities/PathPoint.gd" id="37"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Chest/1x/Chest1 Image1x1.png" id="38"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Collectables/Chest.gd" id="39"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Collectables/Coin Rigidbody2D.tscn" id="40"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Star/Star.png" id="41"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Chest Big_985968c90e.tres" id="42"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1"]
+friction = 0.0
+bounce = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(256.0, 224.0)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3"]
+friction = 0.4
+bounce = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(256.0, 218.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(2560.0, 224.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(768.0, 224.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(2304.0, 224.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
+size = Vector2(2048.0, 224.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_9"]
+size = Vector2(3840.0, 224.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10"]
+size = Vector2(1024.0, 210.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11"]
+size = Vector2(256.0, 256.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12"]
+size = Vector2(256.0, 1280.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13"]
+size = Vector2(256.0, 768.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14"]
+size = Vector2(1536.0, 256.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15"]
+size = Vector2(256.0, 512.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16"]
+size = Vector2(256.0, 1536.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_17"]
+size = Vector2(3328.0, 256.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18"]
+size = Vector2(256.0, 1024.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_19"]
+size = Vector2(256.0, 1792.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20"]
+size = Vector2(768.0, 256.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21"]
+size = Vector2(700.0, 700.0)
+
+[sub_resource type="Gradient" id="Gradient_22"]
+offsets = PackedFloat32Array(0.0, 0.308827, 0.700008, 1.0)
+colors = PackedColorArray(1.0, 0.92549, 0.309804, 1.0, 1.0, 0.92549, 0.309804, 1.0, 0.988235, 0.796079, 0.192157, 1.0, 1.0, 1.0, 1.0, 1.0)
+
+[sub_resource type="Curve" id="Curve_23"]
+_data = [Vector2(0.0, 1.0), -1.0, -1.0, 0, 0, Vector2(1.0, 0.0), -1.0, -1.0, 0, 0]
+point_count = 2
+
+[node name="Middle_14" type="Node2D"]
+position = Vector2(243008.0, -0.0)
+metadata/ulayer = 9
+
+[node name="DefaultBlock" type="Node" parent="."]
+script = ExtResource("1")
+m_Width = 153.6
+m_Probability = 1.0
+enabled = true
+metadata/ucomp = true
+
+[node name="Tree" type="Node2D" parent="."]
+position = Vector2(10111.987, -128.00002)
+metadata/ulayer = 9
+
+[node name="Environment_0 (37)" type="Sprite2D" parent="Tree"]
+position = Vector2(-7919.995, -362.0)
+z_index = -600
+z_as_relative = false
+texture = ExtResource("2")
+metadata/ulayer = 0
+
+[node name="Environment_0 (38)" type="Sprite2D" parent="Tree"]
+position = Vector2(-3180.0049, -4362.0003)
+z_index = -600
+z_as_relative = false
+texture = ExtResource("2")
+metadata/ulayer = 0
+
+[node name="Environment_1 (34)" type="Sprite2D" parent="Tree"]
+position = Vector2(-1889.9902, -4362.0003)
+z_index = -600
+z_as_relative = false
+texture = ExtResource("3")
+metadata/ulayer = 0
+
+[node name="Environment_1 (35)" type="Sprite2D" parent="Tree"]
+position = Vector2(3869.995, -360.0)
+z_index = -600
+z_as_relative = false
+texture = ExtResource("3")
+metadata/ulayer = 0
+
+[node name="Wind" type="Node2D" parent="Tree"]
+position = Vector2(-2559.9854, -4545.0)
+metadata/ulayer = 9
+
+[node name="AudioSource" type="AudioStreamPlayer2D" parent="Tree/Wind"]
+script = ExtResource("4")
+metadata/ucomp = true
+stream = ExtResource("5")
+volume = 0.7
+pitch = 1.0
+loop = true
+mute = false
+play_on_awake = true
+enabled = true
+max_distance = 2562.085
+attenuation = 1.0
+
+[node name="Bird" type="Node2D" parent="Tree"]
+position = Vector2(-2944.0, -4384.0)
+metadata/ulayer = 9
+
+[node name="AudioSource" type="AudioStreamPlayer2D" parent="Tree/Bird"]
+script = ExtResource("4")
+metadata/ucomp = true
+stream = ExtResource("6")
+volume = 0.7
+pitch = 1.0
+loop = true
+mute = false
+play_on_awake = true
+enabled = true
+max_distance = 2000.0
+attenuation = 1.0
+
+[node name="Grass" type="Node2D" parent="."]
+position = Vector2(10111.987, -128.00002)
+metadata/ulayer = 9
+
+[node name="GrassRight (84)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (84)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (84)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="Grass (16)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(2400.0, -639.99996)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_3")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Grass/Grass (16)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("8")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/Grass (16)"]
+shape = SubResource("RectangleShape2D_4")
+position = Vector2(0.0, 19.0)
+metadata/ushape = true
+
+[node name="GrassSample_2 (46)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-1695.996, -1664.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassSample_2 (46)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("9")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassSample_2 (46)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="Grass (8)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(864.0137, -2335.9999)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_3")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Grass/Grass (8)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("8")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/Grass (8)"]
+shape = SubResource("RectangleShape2D_4")
+position = Vector2(0.0, 19.0)
+metadata/ushape = true
+
+[node name="GrassLeft (78)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(95.996094, -2848.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (78)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (78)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (76)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(352.00195, -2848.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (76)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (76)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassSample_2 (43)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(608.0078, -2592.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassSample_2 (43)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("9")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassSample_2 (43)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassSample_2 (41)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-5023.999, -2335.9999)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassSample_2 (41)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("9")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassSample_2 (41)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassMid (67)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-8832.007, -0.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Grass/GrassMid (67)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("11")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+patch_margin_top = 256
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1280.0
+offset_top = -128.0
+offset_right = 1280.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassMid (67)"]
+shape = SubResource("RectangleShape2D_5")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (67)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-6911.987, -191.99996)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (67)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (67)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (43)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-7167.993, -191.99996)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (43)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (43)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (50)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-6656.006, -575.99998)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (50)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (50)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (68)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-6400.0, -575.99998)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (68)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (68)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (69)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-5887.9883, -960.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (69)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (69)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (56)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-6143.994, -960.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (56)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (56)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (57)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-5632.007, -1343.9999)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (57)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (57)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassMid (68)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-4223.999, -1343.9999)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Grass/GrassMid (68)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("11")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+patch_margin_top = 256
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1280.0
+offset_top = -128.0
+offset_right = 1280.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassMid (68)"]
+shape = SubResource("RectangleShape2D_5")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (70)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-2815.9912, -1343.9999)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (70)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (70)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (72)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-2559.9854, -960.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (72)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (72)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (71)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-2304.004, -960.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (71)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (71)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (72)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-1791.9922, -575.99998)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (72)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (72)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (73)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-2047.998, -575.99998)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (73)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (73)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (74)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-1535.9863, -191.99996)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (74)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (74)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (73)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-1280.0049, -191.99996)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (73)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (73)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassMid (69)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-511.9873, -0.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Grass/GrassMid (69)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("11")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+patch_margin_top = 256
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -384.0
+offset_top = -128.0
+offset_right = 384.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassMid (69)"]
+shape = SubResource("RectangleShape2D_6")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (74)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-7423.999, -0.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (74)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (74)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassMid (70)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-159.98535, -1856.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Grass/GrassMid (70)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("11")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+patch_margin_top = 256
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1152.0
+offset_top = -128.0
+offset_right = 1152.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassMid (70)"]
+shape = SubResource("RectangleShape2D_7")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassSample_2 (42)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-4767.993, -2527.9999)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassSample_2 (42)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("9")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassSample_2 (42)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassSample_2 (44)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-4511.9873, -2911.9999)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassSample_2 (44)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("9")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassSample_2 (44)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (77)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-1439.9902, -1856.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (77)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (77)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (75)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(1119.9951, -1856.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (75)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (75)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (79)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-415.9912, -3232.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (79)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (79)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (81)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-159.98535, -3232.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (81)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (81)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (82)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-928.0029, -3808.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (82)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (82)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassSample_2 (45)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-671.99707, -3424.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassSample_2 (45)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("9")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassSample_2 (45)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (80)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-1183.9844, -3808.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (80)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (80)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (83)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-1439.9902, -4000.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (83)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (83)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassMid (71)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-2591.9922, -4000.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Grass/GrassMid (71)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("11")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+patch_margin_top = 256
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1024.0
+offset_top = -128.0
+offset_right = 1024.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassMid (71)"]
+shape = SubResource("RectangleShape2D_8")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (81)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-3743.994, -4000.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (81)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (81)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (82)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-4256.006, -3616.0004)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (82)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (82)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (77)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-4000.0, -3616.0004)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (77)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (77)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (79)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(1632.0068, -1664.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (79)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (79)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (84)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(1376.001, -1664.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (84)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (84)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (85)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(1888.0127, -1279.9999)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (85)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (85)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassRight (80)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(2143.9941, -1279.9999)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (80)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (80)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (76)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(1280.0049, -0.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (76)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (76)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassMid (72)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(3328.003, -0.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Grass/GrassMid (72)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("11")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+patch_margin_top = 256
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1920.0
+offset_top = -128.0
+offset_right = 1920.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassMid (72)"]
+shape = SubResource("RectangleShape2D_9")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (75)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-1023.999, -0.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (75)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (75)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+metadata/ushape = true
+
+[node name="GrassLeft (83)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-2656.0059, -4192.0002)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassLeft (83)"]
+z_index = -802
+z_as_relative = false
+texture = ExtResource("10")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassLeft (83)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+disabled = true
+metadata/ushape = true
+
+[node name="GrassRight (78)" type="StaticBody2D" parent="Grass" groups=["tag:Ground"]]
+position = Vector2(-2456.0059, -4192.0002)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Grass/GrassRight (78)"]
+z_index = -802
+z_as_relative = false
+texture = ExtResource("7")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Grass/GrassRight (78)"]
+shape = SubResource("RectangleShape2D_2")
+position = Vector2(0.0, 16.0)
+disabled = true
+metadata/ushape = true
+
+[node name="Enemy" type="Node2D" parent="."]
+position = Vector2(10111.987, -128.00002)
+metadata/ulayer = 9
+
+[node name="Mace (6)" type="AnimatableBody2D" parent="Enemy"]
+position = Vector2(-32.006836, -2208.0)
+collision_layer = 1
+collision_mask = 4294967039
+sync_to_physics = false
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+metadata/ukin_contacts = true
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Enemy/Mace (6)"]
+z_as_relative = false
+texture = ExtResource("12")
+
+[node name="PolygonCollider" type="CollisionPolygon2D" parent="Enemy/Mace (6)"]
+polygon = PackedVector2Array(246.55457, 114.80137, 245.74575, -119.79795, 128.38516, -243.5683, -127.36101, -243.24143, -238.76514, -119.99145, -238.95626, 108.39955, -126.76535, 240.71174, -67.858887, 205.9251, -3.271484, 245.00713, 60.08301, 204.13346, 123.50531, 247.27423)
+metadata/ushape = true
+
+[node name="Mace" type="Node" parent="Enemy/Mace (6)" node_paths=PackedStringArray("m_Collider2D", "m_Animator", "m_PathFollower")]
+script = ExtResource("13")
+m_Collider2D = NodePath("../PolygonCollider")
+m_Animator = NodePath("../Animator")
+m_PathFollower = NodePath("../PathFollower")
+m_MaulSpeed = 0.5
+m_MaulScale = 0.8
+m_ParticleSystem = ExtResource("14")
+enabled = true
+metadata/ucomp = true
+
+[node name="PathFollower" type="Node" parent="Enemy/Mace (6)" node_paths=PackedStringArray("m_PathDefinition")]
+script = ExtResource("15")
+m_PathDefinition = NodePath("../../../Path/Path (20)/PathDefinition")
+m_Step = 0.1
+m_FollowSpeeds = true
+m_Speed = 1.0
+m_FollowDelays = true
+m_Delay = 0.0
+m_Smart = true
+m_RangeSize = Vector3(45.01, 5.2, 1.0)
+m_RangeOffset = Vector3(-0.6, 0.13, 0.0)
+enabled = true
+metadata/ucomp = true
+
+[node name="Right Eye" type="Node2D" parent="Enemy/Mace (6)"]
+position = Vector2(80.0, -3.0)
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Enemy/Mace (6)/Right Eye"]
+z_index = 200
+z_as_relative = false
+texture = ExtResource("16")
+
+[node name="Eye" type="Node" parent="Enemy/Mace (6)/Right Eye" node_paths=PackedStringArray("m_Pupil", "m_Eyelid")]
+script = ExtResource("17")
+m_Radius = 0.25
+m_Pupil = NodePath("../Pupil")
+m_Eyelid = NodePath("../Eyelid")
+m_MaximumDistance = 16.68
+m_InitialPosition = Vector3(0.0, -0.12, 0.0)
+m_Speed = 0.01
+m_DeadSpeed = 0.005
+m_DeadPosition = Vector3(0.0, -0.12, 0.0)
+enabled = true
+metadata/ucomp = true
+
+[node name="Eyelid" type="Sprite2D" parent="Enemy/Mace (6)/Right Eye"]
+position = Vector2(-0.6, -6.1)
+z_index = 202
+z_as_relative = false
+texture = ExtResource("18")
+metadata/ulayer = 0
+
+[node name="Pupil" type="Sprite2D" parent="Enemy/Mace (6)/Right Eye"]
+position = Vector2(1.8e-05, 12.000001)
+z_index = 201
+z_as_relative = false
+texture = ExtResource("19")
+metadata/ulayer = 0
+
+[node name="Left Eye" type="Node2D" parent="Enemy/Mace (6)"]
+position = Vector2(-67.0, -3.0)
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Enemy/Mace (6)/Left Eye"]
+z_index = 200
+z_as_relative = false
+texture = ExtResource("16")
+flip_h = true
+
+[node name="Eye" type="Node" parent="Enemy/Mace (6)/Left Eye" node_paths=PackedStringArray("m_Pupil", "m_Eyelid")]
+script = ExtResource("17")
+m_Radius = 0.25
+m_Pupil = NodePath("../Pupil")
+m_Eyelid = NodePath("../Eyelid")
+m_MaximumDistance = 16.68
+m_InitialPosition = Vector3(0.0, -0.12, 0.0)
+m_Speed = 0.01
+m_DeadSpeed = 0.005
+m_DeadPosition = Vector3(0.0, -0.12, 0.0)
+enabled = true
+metadata/ucomp = true
+
+[node name="Eyelid" type="Sprite2D" parent="Enemy/Mace (6)/Left Eye"]
+position = Vector2(0.6, -6.1)
+z_index = 202
+z_as_relative = false
+texture = ExtResource("18")
+flip_h = true
+metadata/ulayer = 0
+
+[node name="Pupil" type="Sprite2D" parent="Enemy/Mace (6)/Left Eye"]
+position = Vector2(-6e-06, 12.000001)
+z_index = 201
+z_as_relative = false
+texture = ExtResource("19")
+metadata/ulayer = 0
+
+[node name="Smile" type="Sprite2D" parent="Enemy/Mace (6)"]
+position = Vector2(0.0, 122.0)
+z_index = 1
+z_as_relative = false
+metadata/ulayer = 0
+
+[node name="Animator" type="AnimationPlayer" parent="Enemy/Mace (6)"]
+script = ExtResource("20")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Mace.json"
+libraries = {
+"": ExtResource("21")
+}
+update_mode = 0
+enabled = true
+
+[node name="Water (28)" type="Area2D" parent="Enemy"]
+position = Vector2(640.01465, 64.000034)
+collision_layer = 16
+collision_mask = 4294964991
+metadata/utrigger = true
+monitorable = true
+metadata/ulayer = 4
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Enemy/Water (28)"]
+z_index = 1000
+z_as_relative = false
+texture = ExtResource("22")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+patch_margin_top = 256
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -512.0
+offset_top = -128.0
+offset_right = 512.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Enemy/Water (28)"]
+shape = SubResource("RectangleShape2D_10")
+position = Vector2(0.0, 22.0)
+metadata/ushape = true
+metadata/utrigger_shape = true
+
+[node name="Water" type="Node" parent="Enemy/Water (28)" node_paths=PackedStringArray("m_Collider2D")]
+script = ExtResource("23")
+m_Collider2D = NodePath("../BoxCollider")
+enabled = true
+metadata/ucomp = true
+
+[node name="AudioSource" type="AudioStreamPlayer2D" parent="Enemy/Water (28)"]
+script = ExtResource("4")
+metadata/ucomp = true
+stream = ExtResource("24")
+volume = 1.0
+pitch = 1.0
+loop = true
+mute = false
+play_on_awake = true
+enabled = true
+max_distance = 2253.3447
+attenuation = 1.0
+
+[node name="Animator" type="AnimationPlayer" parent="Enemy/Water (28)"]
+script = ExtResource("20")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/image 1.json"
+libraries = {
+"": ExtResource("25")
+}
+update_mode = 0
+enabled = true
+
+[node name="Dept Water" type="Node2D" parent="Enemy"]
+position = Vector2(640.01465, 320.00003)
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Enemy/Dept Water"]
+z_index = 1000
+z_as_relative = false
+texture = ExtResource("26")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -512.0
+offset_top = -128.0
+offset_right = 512.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt" type="Node2D" parent="."]
+position = Vector2(10111.987, -128.00002)
+metadata/ulayer = 9
+
+[node name="Cave Dirt (41)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(-3519.995, -1567.9998)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (41)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1920.0
+offset_top = -128.0
+offset_right = 1920.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt (69)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(-3359.9854, -1824.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (69)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1920.0
+offset_top = -128.0
+offset_right = 1920.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt (70)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(-2111.9873, -1311.9999)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (70)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1024.0
+offset_top = -128.0
+offset_right = 1024.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt (74)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(-1856.0059, -1055.9999)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (74)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1024.0
+offset_top = -128.0
+offset_right = 1024.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt (75)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(-1728.003, -800.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (75)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1024.0
+offset_top = -128.0
+offset_right = 1024.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt (78)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(223.99902, -544.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (78)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -2304.0
+offset_top = -128.0
+offset_right = 2304.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt (79)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(384.0088, -287.99996)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (79)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -2304.0
+offset_top = -128.0
+offset_right = 2304.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt (80)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(256.00586, -31.99997)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (80)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -2432.0
+offset_top = -128.0
+offset_right = 2432.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt (85)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(704.0039, -800.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (85)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1280.0
+offset_top = -128.0
+offset_right = 1280.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt (71)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(-1215.9912, -2080.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (71)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -2304.0
+offset_top = -128.0
+offset_right = 2304.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Cave Dirt (72)" type="Node2D" parent="Cave Dirt" groups=["tag:Ground"]]
+position = Vector2(-1343.9941, -2335.9999)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Cave Dirt/Cave Dirt (72)"]
+z_index = -1001
+z_as_relative = false
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -2048.0
+offset_top = -128.0
+offset_right = 2048.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Dirt" type="Node2D" parent="."]
+position = Vector2(10111.987, -128.00002)
+metadata/ulayer = 9
+
+[node name="dirt hill right 1 (6)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(95.996094, -639.99996)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/dirt hill right 1 (6)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("28")
+
+[node name="PolygonCollider" type="CollisionPolygon2D" parent="Dirt/dirt hill right 1 (6)"]
+polygon = PackedVector2Array(-128.0, -128.0, -128.0, 128.0, 128.0, -128.0)
+metadata/ushape = true
+
+[node name="DirtDown 1 (31)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(608.0078, -895.9999)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtDown 1 (31)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("29")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -384.0
+offset_top = -128.0
+offset_right = 384.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtDown 1 (31)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="DirtLeft (19)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-1439.9902, -1664.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft (19)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="DirtRightCorner 1 (14)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(2143.9941, -639.99996)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/DirtRightCorner 1 (14)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("31")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRightCorner 1 (14)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="Dirt (60)" type="Sprite2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-3232.007, -2592.0)
+z_index = -800
+z_as_relative = false
+texture = ExtResource("27")
+metadata/ulayer = 9
+
+[node name="DirtRight (10)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-1439.9902, -3360.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight (10)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -640.0
+offset_right = 128.0
+offset_bottom = 640.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="DirtLeft (18)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-1183.9844, -3232.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft (18)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -512.0
+offset_right = 128.0
+offset_bottom = 512.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Column (13)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-671.99707, -3103.9999)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Column (13)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("33")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -384.0
+offset_right = 128.0
+offset_bottom = 384.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="DirtRight 1 (45)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-4000.0, -2848.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (45)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -640.0
+offset_right = 128.0
+offset_bottom = 640.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (45)"]
+shape = SubResource("RectangleShape2D_12")
+metadata/ushape = true
+
+[node name="Column 1 (3)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-4511.9873, -2592.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Column 1 (3)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("33")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -384.0
+offset_right = 128.0
+offset_bottom = 384.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/Column 1 (3)"]
+shape = SubResource("RectangleShape2D_13")
+metadata/ushape = true
+
+[node name="DirtRightCorner 1 (13)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(608.0078, -2335.9999)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/DirtRightCorner 1 (13)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("31")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRightCorner 1 (13)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="DirtRight (9)" type="Sprite2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(352.00195, -2592.0)
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+metadata/ulayer = 9
+
+[node name="DirtLeftCorner 1 (14)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(352.00195, -2335.9999)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/DirtLeftCorner 1 (14)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("34")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeftCorner 1 (14)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="DirtRight 1 (44)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-3232.007, -2335.9999)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/DirtRight 1 (44)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (44)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="DirtRightCorner 1 (12)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-3232.007, -2080.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/DirtRightCorner 1 (12)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("31")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRightCorner 1 (12)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="DirtLeftCorner 1 (13)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-5023.999, -2080.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/DirtLeftCorner 1 (13)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("34")
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeftCorner 1 (13)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="DirtDown 1 (27)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-4128.003, -2080.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtDown 1 (27)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("29")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -768.0
+offset_top = -128.0
+offset_right = 768.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtDown 1 (27)"]
+shape = SubResource("RectangleShape2D_14")
+metadata/ushape = true
+
+[node name="Column (12)" type="Sprite2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-4767.993, -2335.9999)
+z_index = -800
+z_as_relative = false
+texture = ExtResource("33")
+metadata/ulayer = 9
+
+[node name="dirt hill left 1 (2)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-1695.996, -1408.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/dirt hill left 1 (2)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("35")
+
+[node name="PolygonCollider" type="CollisionPolygon2D" parent="Dirt/dirt hill left 1 (2)"]
+polygon = PackedVector2Array(-128.0, -128.0, 128.0, 128.0, 128.0, -128.0)
+metadata/ushape = true
+
+[node name="DirtRight 1 (37)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-6911.987, 192.00006)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (37)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -256.0
+offset_right = 128.0
+offset_bottom = 256.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (37)"]
+shape = SubResource("RectangleShape2D_15")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (36)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-7167.993, 192.00006)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (36)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -256.0
+offset_right = 128.0
+offset_bottom = 256.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (36)"]
+shape = SubResource("RectangleShape2D_15")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (37)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-6656.006, -63.999987)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (37)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -384.0
+offset_right = 128.0
+offset_bottom = 384.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (37)"]
+shape = SubResource("RectangleShape2D_13")
+metadata/ushape = true
+
+[node name="DirtRight 1 (38)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-6400.0, -63.999987)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (38)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -384.0
+offset_right = 128.0
+offset_bottom = 384.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (38)"]
+shape = SubResource("RectangleShape2D_13")
+metadata/ushape = true
+
+[node name="DirtRight 1 (39)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-5887.9883, -191.99996)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (39)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -640.0
+offset_right = 128.0
+offset_bottom = 640.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (39)"]
+shape = SubResource("RectangleShape2D_12")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (38)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-6143.994, -191.99996)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (38)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -640.0
+offset_right = 128.0
+offset_bottom = 640.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (38)"]
+shape = SubResource("RectangleShape2D_12")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (39)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-5632.007, -448.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (39)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -768.0
+offset_right = 128.0
+offset_bottom = 768.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (39)"]
+shape = SubResource("RectangleShape2D_16")
+metadata/ushape = true
+
+[node name="DirtRight 1 (40)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-2815.9912, -448.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (40)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -768.0
+offset_right = 128.0
+offset_bottom = 768.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (40)"]
+shape = SubResource("RectangleShape2D_16")
+metadata/ushape = true
+
+[node name="Dirt (59)" type="Node2D" parent="Dirt"]
+position = Vector2(-4223.999, -448.0)
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Dirt (59)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1280.0
+offset_top = -768.0
+offset_right = 1280.0
+offset_bottom = 768.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="DirtLeft 1 (40)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-2559.9854, -191.99996)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (40)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -640.0
+offset_right = 128.0
+offset_bottom = 640.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (40)"]
+shape = SubResource("RectangleShape2D_12")
+metadata/ushape = true
+
+[node name="DirtRight 1 (41)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-2304.004, -191.99996)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (41)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -640.0
+offset_right = 128.0
+offset_bottom = 640.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (41)"]
+shape = SubResource("RectangleShape2D_12")
+metadata/ushape = true
+
+[node name="DirtRight 1 (42)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-1791.9922, -63.999987)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (42)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -384.0
+offset_right = 128.0
+offset_bottom = 384.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (42)"]
+shape = SubResource("RectangleShape2D_13")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (42)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-1535.9863, 192.00006)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (42)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -256.0
+offset_right = 128.0
+offset_bottom = 256.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (42)"]
+shape = SubResource("RectangleShape2D_15")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (41)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-2047.998, -63.999987)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (41)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -384.0
+offset_right = 128.0
+offset_bottom = 384.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (41)"]
+shape = SubResource("RectangleShape2D_13")
+metadata/ushape = true
+
+[node name="DirtRight 1 (43)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-1280.0049, 192.00006)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (43)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -256.0
+offset_right = 128.0
+offset_bottom = 256.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (43)"]
+shape = SubResource("RectangleShape2D_15")
+metadata/ushape = true
+
+[node name="dirt hill left 1 (3)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-1439.9902, -1152.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/dirt hill left 1 (3)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("35")
+
+[node name="PolygonCollider" type="CollisionPolygon2D" parent="Dirt/dirt hill left 1 (3)"]
+polygon = PackedVector2Array(-128.0, -128.0, 128.0, 128.0, 128.0, -128.0)
+metadata/ushape = true
+
+[node name="dirt hill left 1 (4)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-1183.9844, -895.9999)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/dirt hill left 1 (4)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("35")
+
+[node name="PolygonCollider" type="CollisionPolygon2D" parent="Dirt/dirt hill left 1 (4)"]
+polygon = PackedVector2Array(-128.0, -128.0, 128.0, 128.0, 128.0, -128.0)
+metadata/ushape = true
+
+[node name="DirtDown 1 (28)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-1439.9902, -2592.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtDown 1 (28)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("29")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1664.0
+offset_top = -128.0
+offset_right = 1664.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtDown 1 (28)"]
+shape = SubResource("RectangleShape2D_17")
+metadata/ushape = true
+
+[node name="DirtRight 1 (46)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-159.98535, -2848.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (46)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -256.0
+offset_right = 128.0
+offset_bottom = 256.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (46)"]
+shape = SubResource("RectangleShape2D_15")
+metadata/ushape = true
+
+[node name="DirtRight 1 (47)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-928.0029, -3232.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (47)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -512.0
+offset_right = 128.0
+offset_bottom = 512.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (47)"]
+shape = SubResource("RectangleShape2D_18")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (43)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-3743.994, -3103.9999)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (43)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -896.0
+offset_right = 128.0
+offset_bottom = 896.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (43)"]
+shape = SubResource("RectangleShape2D_19")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (45)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-4256.006, -2848.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (45)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -640.0
+offset_right = 128.0
+offset_bottom = 640.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (45)"]
+shape = SubResource("RectangleShape2D_12")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (46)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-415.9912, -2976.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (46)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -256.0
+offset_right = 128.0
+offset_bottom = 256.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (46)"]
+shape = SubResource("RectangleShape2D_15")
+metadata/ushape = true
+
+[node name="Dirt (61)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-3487.9883, -3103.9999)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Dirt (61)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -896.0
+offset_right = 128.0
+offset_bottom = 896.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Dirt (63)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-2463.9893, -3328.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Dirt (63)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -896.0
+offset_top = -640.0
+offset_right = 896.0
+offset_bottom = 640.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="DirtDown 1 (29)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(1632.0068, -639.99996)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtDown 1 (29)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("29")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -384.0
+offset_top = -128.0
+offset_right = 384.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtDown 1 (29)"]
+shape = SubResource("RectangleShape2D_20")
+metadata/ushape = true
+
+[node name="dirt hill left 1 (5)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-928.0029, -639.99996)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/dirt hill left 1 (5)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("35")
+
+[node name="PolygonCollider" type="CollisionPolygon2D" parent="Dirt/dirt hill left 1 (5)"]
+polygon = PackedVector2Array(-128.0, -128.0, 128.0, 128.0, 128.0, -128.0)
+metadata/ushape = true
+
+[node name="DirtRight 1 (48)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(1632.0068, -1152.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (48)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -384.0
+offset_right = 128.0
+offset_bottom = 384.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (48)"]
+shape = SubResource("RectangleShape2D_13")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (44)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(1376.001, -1152.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (44)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -384.0
+offset_right = 128.0
+offset_bottom = 384.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (44)"]
+shape = SubResource("RectangleShape2D_13")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (47)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(1888.0127, -1024.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (47)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -256.0
+offset_right = 128.0
+offset_bottom = 256.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (47)"]
+shape = SubResource("RectangleShape2D_15")
+metadata/ushape = true
+
+[node name="DirtRight 1 (49)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(2143.9941, -1024.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (49)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -256.0
+offset_right = 128.0
+offset_bottom = 256.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (49)"]
+shape = SubResource("RectangleShape2D_15")
+metadata/ushape = true
+
+[node name="DirtRight 1 (50)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(1119.9951, -1279.9999)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (50)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -512.0
+offset_right = 128.0
+offset_bottom = 512.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (50)"]
+shape = SubResource("RectangleShape2D_18")
+metadata/ushape = true
+
+[node name="DirtDown 1 (30)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-415.9912, -639.99996)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtDown 1 (30)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("29")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -384.0
+offset_top = -128.0
+offset_right = 384.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtDown 1 (30)"]
+shape = SubResource("RectangleShape2D_20")
+metadata/ushape = true
+
+[node name="dirt hill left 1 (6)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(1119.9951, -639.99996)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Dirt/dirt hill left 1 (6)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("35")
+
+[node name="PolygonCollider" type="CollisionPolygon2D" parent="Dirt/dirt hill left 1 (6)"]
+polygon = PackedVector2Array(-128.0, -128.0, 128.0, 128.0, 128.0, -128.0)
+metadata/ushape = true
+
+[node name="Dirt (62)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-31.982422, -1408.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Dirt (62)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1024.0
+offset_top = -384.0
+offset_right = 1024.0
+offset_bottom = 384.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Dirt (64)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-1183.9844, -1408.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Dirt (64)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -384.0
+offset_right = 128.0
+offset_bottom = 384.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Dirt (65)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-1439.9902, -1408.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Dirt (65)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Dirt (66)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-415.9912, -895.9999)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Dirt (66)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -640.0
+offset_top = -128.0
+offset_right = 640.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="DirtRight 1 (51)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(0.0, 256.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (51)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (51)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (48)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(1280.0, 256.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (48)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (48)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="DirtLeft 1 (49)" type="StaticBody2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-1024.0, 256.0)
+collision_layer = 512
+collision_mask = 4294967295
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtLeft 1 (49)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("30")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtLeft 1 (49)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="Dirt (67)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(3328.003, 256.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Dirt (67)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1920.0
+offset_top = -128.0
+offset_right = 1920.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Dirt (68)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-512.0, 256.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Dirt (68)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -384.0
+offset_top = -128.0
+offset_right = 384.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="Dirt (69)" type="Node2D" parent="Dirt" groups=["tag:Ground"]]
+position = Vector2(-8832.0, 256.0)
+metadata/ulayer = 9
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/Dirt (69)"]
+z_index = -801
+z_as_relative = false
+texture = ExtResource("27")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -1280.0
+offset_top = -128.0
+offset_right = 1280.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="DirtRight 1 (52)" type="StaticBody2D" parent="Dirt"]
+position = Vector2(-7424.0, 256.0)
+collision_layer = 1
+collision_mask = 4294967039
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="Dirt/DirtRight 1 (52)"]
+z_index = -800
+z_as_relative = false
+texture = ExtResource("32")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Dirt/DirtRight 1 (52)"]
+shape = SubResource("RectangleShape2D_11")
+metadata/ushape = true
+
+[node name="Path" type="Node2D" parent="."]
+position = Vector2(10111.987, -128.00002)
+metadata/ulayer = 9
+
+[node name="Path (20)" type="Node2D" parent="Path"]
+position = Vector2(-628.02734, -2161.9335)
+metadata/ulayer = 0
+
+[node name="PathDefinition" type="Node" parent="Path/Path (20)"]
+script = ExtResource("36")
+m_Points = [NodePath("../Point A/PathPoint"), NodePath("../Point B/PathPoint")]
+m_UseGlobalDelay = false
+m_GlobalDelay = 0.0
+m_ContinueToStart = false
+enabled = true
+metadata/ucomp = true
+
+[node name="Point A" type="Node2D" parent="Path/Path (20)"]
+position = Vector2(596.0, -46.06638)
+metadata/ulayer = 0
+
+[node name="PathPoint" type="Node" parent="Path/Path (20)/Point A"]
+script = ExtResource("37")
+moveType = 0
+delay = 0.0
+speed = 10.0
+smoothTime = 0.3
+acceleration = 1.0
+maxSpeed = 60.0
+enabled = true
+metadata/ucomp = true
+
+[node name="Point B" type="Node2D" parent="Path/Path (20)"]
+position = Vector2(-2220.0, -46.0)
+metadata/ulayer = 0
+
+[node name="PathPoint" type="Node" parent="Path/Path (20)/Point B"]
+script = ExtResource("37")
+moveType = 0
+delay = 0.0
+speed = 7.0
+smoothTime = 0.3
+acceleration = 1.0
+maxSpeed = 60.0
+enabled = true
+metadata/ucomp = true
+
+[node name="Coin" type="Node2D" parent="."]
+position = Vector2(10111.987, -128.00002)
+metadata/ulayer = 9
+
+[node name="Chest Big (2)" type="Area2D" parent="Coin"]
+position = Vector2(-2556.0059, -4288.0)
+collision_layer = 1
+collision_mask = 4294967039
+metadata/utrigger = true
+monitorable = true
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Coin/Chest Big (2)"]
+z_index = -400
+z_as_relative = false
+texture = ExtResource("38")
+offset = Vector2(0.0, -74.5)
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Coin/Chest Big (2)"]
+shape = SubResource("RectangleShape2D_21")
+position = Vector2(0.0, -64.0)
+metadata/ushape = true
+metadata/utrigger_shape = true
+
+[node name="Chest" type="Node" parent="Coin/Chest Big (2)" node_paths=PackedStringArray("m_Animator", "m_Collider2D", "m_SpriteRenderer", "m_SpawnPoint", "m_ParticleSystem")]
+script = ExtResource("39")
+m_Animator = NodePath("../Animator")
+m_Collider2D = NodePath("../BoxCollider")
+m_SpriteRenderer = NodePath("../SpriteRenderer")
+m_UseOnTriggerEnter2D = true
+m_MinimumCoins = 4
+m_MaximumCoins = 6
+m_CoinRigidbody2D = ExtResource("40")
+m_SpawnPoint = NodePath("../Spawn Point")
+m_ParticleSystem = NodePath("../Particle System")
+m_RandomForceYMinimum = 10.0
+m_RandomForceYMaximum = 10.0
+m_RandomForceXMinimum = -10.0
+m_RandomForceXMaximum = 10.0
+enabled = true
+metadata/ucomp = true
+
+[node name="Particle System" type="CPUParticles2D" parent="Coin/Chest Big (2)"]
+position = Vector2(0.0, -50.0)
+z_index = -200
+z_as_relative = false
+texture = ExtResource("41")
+lifetime = 1.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+gravity = Vector2(0, 0.0)
+color_initial_ramp = SubResource("Gradient_22")
+scale_amount_curve = SubResource("Curve_23")
+amount = 85
+explosiveness = 1.0
+one_shot = true
+emitting = false
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 100.0
+direction = Vector2(1, 0)
+spread = 180.0
+metadata/ucollide = [1.0, 0.0, 1.0, 1024]
+metadata/uplay = false
+metadata/uduration = 1.0
+metadata/ucomp = true
+metadata/ulayer = 0
+
+[node name="Spawn Point" type="Node2D" parent="Coin/Chest Big (2)"]
+position = Vector2(0.0, -150.0)
+metadata/ulayer = 0
+
+[node name="Animator" type="AnimationPlayer" parent="Coin/Chest Big (2)"]
+script = ExtResource("20")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Chest Big.json"
+libraries = {
+"": ExtResource("42")
+}
+update_mode = 0
+enabled = true

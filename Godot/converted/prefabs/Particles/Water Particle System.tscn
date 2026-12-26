@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Water/Water Drop.png" id="1"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0.0, 0.267643, 0.417655, 0.59118, 1.0)
+colors = PackedColorArray(0.517647, 0.956863, 0.956863, 1.0, 0.517647, 0.956863, 0.956863, 1.0, 0.341176, 0.788235, 0.905882, 1.0, 0.278431, 0.784314, 0.94902, 1.0, 0.235294, 0.745098, 0.937255, 1.0)
+
+[sub_resource type="Curve" id="Curve_2"]
+_data = [Vector2(0.0, 1.0), -1.0, -1.0, 0, 0, Vector2(1.0, 0.0), -1.0, -1.0, 0, 0]
+point_count = 2
+
+[node name="Water Particle System" type="CPUParticles2D"]
+position = Vector2(1927.0, 612.0)
+z_index = 1000
+z_as_relative = false
+texture = ExtResource("1")
+lifetime = 5.0
+initial_velocity_min = 1300.0
+initial_velocity_max = 1300.0
+scale_amount_min = 0.5
+scale_amount_max = 1.0
+gravity = Vector2(0, 981.0)
+color_initial_ramp = SubResource("Gradient_1")
+scale_amount_curve = SubResource("Curve_2")
+amount = 90
+explosiveness = 1.0
+one_shot = true
+emitting = false
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 300.0
+direction = Vector2(0.0, -1.0)
+spread = 90.0
+metadata/ucollide = [0.5, 0.5, 1.0, 4294966255]
+metadata/uplay = true
+metadata/uduration = 5.0
+metadata/ucomp = true
+metadata/ulayer = 4

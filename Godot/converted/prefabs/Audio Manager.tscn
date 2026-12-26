@@ -1,0 +1,134 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/RedRunner/AudioManager.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Collectable/Coin.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Collectable/Chest.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Enemies/Water splash Fx.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Enemies/Spike.wav" id="5"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Grounded/Grounded_1.wav" id="6"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Grounded/Grounded_2.wav" id="7"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Jump/Jump.wav" id="8"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_1.wav" id="9"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_2.wav" id="10"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_3.wav" id="11"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_4.wav" id="12"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_5.wav" id="13"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_6.wav" id="14"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_7.wav" id="15"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_8.wav" id="16"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_9.wav" id="17"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_10.wav" id="18"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_11.wav" id="19"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_12.wav" id="20"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_13.wav" id="21"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_14.wav" id="22"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_15.wav" id="23"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_16.wav" id="24"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_17.wav" id="25"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_18.wav" id="26"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_19.wav" id="27"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_20.wav" id="28"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Enemies/Mace Slam 2.wav" id="29"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/UI/Click.wav" id="30"]
+[ext_resource type="Script" path="res://scripts/u/u_audio_source.gd" id="31"]
+
+[node name="Audio Manager" type="Node2D"]
+metadata/ulayer = 0
+
+[node name="AudioManager" type="Node" parent="." node_paths=PackedStringArray("m_MusicAudioSource", "m_SoundAudioSource", "m_CoinAudioSource", "m_DieAudioSource", "m_MaceSlamAudioSource", "m_UIAudioSource")]
+script = ExtResource("1")
+m_MusicAudioSource = NodePath("../Music Audio Source/AudioSource")
+m_SoundAudioSource = NodePath("../Sound Audio Source/AudioSource")
+m_CoinAudioSource = NodePath("../Coin Audio Source/AudioSource")
+m_DieAudioSource = NodePath("../Die Audio Source/AudioSource")
+m_MaceSlamAudioSource = NodePath("../Mace Slam Audio Source/AudioSource")
+m_UIAudioSource = NodePath("../UI Audio Source/AudioSource")
+m_CoinSound = ExtResource("2")
+m_ChestSound = ExtResource("3")
+m_WaterSplashSound = ExtResource("4")
+m_SpikeSound = ExtResource("5")
+m_GroundedSounds = [ExtResource("6"), ExtResource("7")]
+m_JumpSound = ExtResource("8")
+m_FootstepSounds = [ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("17"), ExtResource("18"), ExtResource("19"), ExtResource("20"), ExtResource("21"), ExtResource("22"), ExtResource("23"), ExtResource("24"), ExtResource("25"), ExtResource("26"), ExtResource("27"), ExtResource("28")]
+m_MaceSlamSound = ExtResource("29")
+m_ButtonClickSound = ExtResource("30")
+enabled = true
+metadata/ucomp = true
+
+[node name="Sound Audio Source" type="Node2D" parent="."]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Sound Audio Source"]
+script = ExtResource("31")
+metadata/ucomp = true
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = true
+enabled = true
+
+[node name="Music Audio Source" type="Node2D" parent="."]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Music Audio Source"]
+script = ExtResource("31")
+metadata/ucomp = true
+volume = 0.06
+pitch = 1.0
+loop = true
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="Coin Audio Source" type="Node2D" parent="."]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Coin Audio Source"]
+script = ExtResource("31")
+metadata/ucomp = true
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="Mace Slam Audio Source" type="Node2D" parent="."]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Mace Slam Audio Source"]
+script = ExtResource("31")
+metadata/ucomp = true
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="Die Audio Source" type="Node2D" parent="."]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Die Audio Source"]
+script = ExtResource("31")
+metadata/ucomp = true
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="UI Audio Source" type="Node2D" parent="."]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="UI Audio Source"]
+script = ExtResource("31")
+metadata/ucomp = true
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true

@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Water/image 1.png" id="1"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Enemies/Water.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/u/u_animator.gd" id="3"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/image 1_ad2d553846.tres" id="4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(256.0, 210.0)
+
+[node name="Water" type="Area2D"]
+position = Vector2(-4096.0, 672.0)
+collision_layer = 16
+collision_mask = 4294964991
+metadata/utrigger = true
+monitorable = true
+metadata/ulayer = 4
+
+[node name="SpriteRenderer" type="NinePatchRect" parent="."]
+z_index = 1000
+z_as_relative = false
+texture = ExtResource("1")
+region_rect = Rect2(0.0, 0.0, 256.0, 256.0)
+patch_margin_top = 256
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+texture_repeat = 2
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+focus_mode = 0
+metadata/usliced = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+position = Vector2(0.0, 22.0)
+metadata/ushape = true
+metadata/utrigger_shape = true
+
+[node name="Water" type="Node" parent="." node_paths=PackedStringArray("m_Collider2D")]
+script = ExtResource("2")
+m_Collider2D = NodePath("../BoxCollider")
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="."]
+script = ExtResource("3")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/image 1.json"
+libraries = {
+"": ExtResource("4")
+}
+update_mode = 0
+enabled = true

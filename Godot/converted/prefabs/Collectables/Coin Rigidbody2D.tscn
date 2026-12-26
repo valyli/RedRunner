@@ -1,0 +1,117 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Coin/image 1.png" id="1"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Collectables/CoinRigidbody2D.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Star/Star.png" id="3"]
+[ext_resource type="Script" path="res://scripts/u/u_animator.gd" id="4"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Coin_332acf316c.tres" id="5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1"]
+friction = 0.0
+bounce = 0.0
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_2"]
+points = PackedVector2Array(20.0, -60.0, 27.803613, -59.231411, 35.307337, -56.955181, 42.222809, -53.258784, 48.284271, -48.284271, 53.258784, -42.222809, 56.955181, -35.307337, 59.231411, -27.803613, 60.0, -20.0, 60.0, 20.0, 59.231411, 27.803613, 56.955181, 35.307337, 53.258784, 42.222809, 48.284271, 48.284271, 42.222809, 53.258784, 35.307337, 56.955181, 27.803613, 59.231411, 20.0, 60.0, -20.0, 60.0, -27.803613, 59.231411, -35.307337, 56.955181, -42.222809, 53.258784, -48.284271, 48.284271, -53.258784, 42.222809, -56.955181, 35.307337, -59.231411, 27.803613, -60.0, 20.0, -60.0, -20.0, -59.231411, -27.803613, -56.955181, -35.307337, -53.258784, -42.222809, -48.284271, -48.284271, -42.222809, -53.258784, -35.307337, -56.955181, -27.803613, -59.231411, -20.0, -60.0)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_3"]
+points = PackedVector2Array(15.0, -55.0, 22.803613, -54.231411, 30.307337, -51.955181, 37.222809, -48.258784, 43.284271, -43.284271, 48.258784, -37.222809, 51.955181, -30.307337, 54.231411, -22.803613, 55.0, -15.0, 55.0, 15.0, 54.231411, 22.803613, 51.955181, 30.307337, 48.258784, 37.222809, 43.284271, 43.284271, 37.222809, 48.258784, 30.307337, 51.955181, 22.803613, 54.231411, 15.0, 55.0, -15.0, 55.0, -22.803613, 54.231411, -30.307337, 51.955181, -37.222809, 48.258784, -43.284271, 43.284271, -48.258784, 37.222809, -51.955181, 30.307337, -54.231411, 22.803613, -55.0, 15.0, -55.0, -15.0, -54.231411, -22.803613, -51.955181, -30.307337, -48.258784, -37.222809, -43.284271, -43.284271, -37.222809, -48.258784, -30.307337, -51.955181, -22.803613, -54.231411, -15.0, -55.0)
+
+[sub_resource type="Gradient" id="Gradient_4"]
+offsets = PackedFloat32Array(0.0, 0.308827, 0.700008, 1.0)
+colors = PackedColorArray(1.0, 0.92549, 0.309804, 1.0, 1.0, 0.92549, 0.309804, 1.0, 0.988235, 0.796079, 0.192157, 1.0, 1.0, 1.0, 1.0, 1.0)
+
+[sub_resource type="Curve" id="Curve_5"]
+_data = [Vector2(0.0, 1.0), -1.0, -1.0, 0, 0, Vector2(1.0, 0.0), -1.0, -1.0, 0, 0]
+point_count = 2
+
+[node name="Coin Rigidbody2D" type="RigidBody2D"]
+position = Vector2(164.0, -6.0)
+collision_layer = 1
+collision_mask = 4294967039
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 1.0
+angular_damp_mode = 1
+angular_damp = 0.05
+lock_rotation = true
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+metadata/uwatch = true
+
+[node name="_v" type="Node2D" parent="."]
+
+[node name="SpriteRenderer" type="Sprite2D" parent="."]
+z_index = 800
+z_as_relative = false
+texture = ExtResource("1")
+
+[node name="Trigger" type="Area2D" parent="."]
+collision_layer = 1
+collision_mask = 4294967039
+metadata/utrigger = true
+metadata/utrig_of = true
+metadata/ulayer = 0
+
+[node name="BoxCollider" type="CollisionShape2D" parent="Trigger"]
+shape = SubResource("ConvexPolygonShape2D_2")
+metadata/ushape = true
+metadata/utrigger_shape = true
+
+[node name="CoinRigidbody2D" type="Node" parent="." node_paths=PackedStringArray("m_ParticleSystem", "m_SpriteRenderer", "m_Collider2D", "m_Animator", "m_Rigidbody2D", "m_SecondCollider2D")]
+script = ExtResource("2")
+m_ParticleSystem = NodePath("../_v/Particle System")
+m_SpriteRenderer = NodePath("../SpriteRenderer")
+m_Collider2D = NodePath("../Trigger/BoxCollider")
+m_Animator = NodePath("../Animator")
+m_UseOnTriggerEnter2D = true
+m_destructTime = 0.0
+m_Rigidbody2D = NodePath("..")
+m_SecondCollider2D = NodePath("../BoxCollider")
+enabled = true
+metadata/ucomp = true
+
+[node name="BoxCollider" type="CollisionShape2D" parent="."]
+shape = SubResource("ConvexPolygonShape2D_3")
+metadata/ushape = true
+
+[node name="Particle System" type="CPUParticles2D" parent="_v"]
+z_index = -200
+z_as_relative = false
+texture = ExtResource("3")
+lifetime = 1.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+gravity = Vector2(0, 0.0)
+color_initial_ramp = SubResource("Gradient_4")
+scale_amount_curve = SubResource("Curve_5")
+amount = 85
+explosiveness = 1.0
+one_shot = true
+emitting = false
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 100.0
+direction = Vector2(1, 0)
+spread = 180.0
+metadata/ucollide = [1.0, 0.0, 1.0, 1024]
+metadata/uplay = false
+metadata/uduration = 1.0
+metadata/ucomp = true
+metadata/ulayer = 0
+
+[node name="Animator" type="AnimationPlayer" parent="."]
+script = ExtResource("4")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Coin.json"
+libraries = {
+"": ExtResource("5")
+}
+update_mode = 0
+enabled = true

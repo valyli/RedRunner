@@ -1,0 +1,3610 @@
+[gd_scene load_steps=140 format=3]
+
+[ext_resource type="Script" path="res://scripts/u/u_camera.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Utilities/CameraController.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/u/u_px_follow.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Background/Parts/Cloud_1.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Background/Parts/Cloud_2.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Background/Cloud_1_Far.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Background/Cloud_2_Far.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Background/Cloud_1_VeryFar.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Background/Cloud_2_ٰVeryFar-0۱.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Background/Far Bottom Cloud-0۱.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Background/Near Bottom Cloud-0۱.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Background/Far Top Cloud-0۱.png" id="12"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/GameManager.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/AudioManager.gd" id="14"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Collectable/Coin.wav" id="15"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Collectable/Chest.wav" id="16"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Enemies/Water splash Fx.wav" id="17"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Enemies/Spike.wav" id="18"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Grounded/Grounded_1.wav" id="19"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Grounded/Grounded_2.wav" id="20"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Jump/Jump.wav" id="21"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_1.wav" id="22"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_2.wav" id="23"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_3.wav" id="24"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_4.wav" id="25"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_5.wav" id="26"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_6.wav" id="27"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_7.wav" id="28"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_8.wav" id="29"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_9.wav" id="30"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_10.wav" id="31"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_11.wav" id="32"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_12.wav" id="33"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_13.wav" id="34"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_14.wav" id="35"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_15.wav" id="36"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_16.wav" id="37"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_17.wav" id="38"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_18.wav" id="39"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_19.wav" id="40"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Character/Footstep/Footstep_20.wav" id="41"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Enemies/Mace Slam 2.wav" id="42"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/UI/Click.wav" id="43"]
+[ext_resource type="Script" path="res://scripts/u/u_audio_source.gd" id="44"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UIManager.gd" id="45"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Normal_Cursor .png" id="46"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Click_Cursor .png" id="47"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/TerrainGeneration/DefaultTerrainGenerator.gd" id="48"]
+[ext_resource type="Resource" path="res://converted/settings/Generation Settings.tres" id="49"]
+[ext_resource type="Script" path="res://scripts/u/ui/canvas_scaler.gd" id="50"]
+[ext_resource type="Script" path="res://scripts/u/ui/u_rect.gd" id="51"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Star/Star.png" id="52"]
+[ext_resource type="Script" path="res://scripts/u/ui/canvas_group.gd" id="53"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIScreen/InGameScreen.gd" id="54"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Coin/Coin.png" id="55"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UICoinImage.gd" id="56"]
+[ext_resource type="Script" path="res://scripts/u/u_animator.gd" id="57"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Coin Image_39eda86f91.tres" id="58"]
+[ext_resource type="FontFile" path="res://assets/Fonts/baloo/Baloo-Regular.ttf" id="59"]
+[ext_resource type="Script" path="res://scripts/u/ui/content_size_fitter.gd" id="60"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UICoinText.gd" id="61"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Coin Text_9241b12870.tres" id="62"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/Pause/128.png" id="63"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIButton.gd" id="64"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Normal Button_305393aa1b.tres" id="65"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIHighScoreText.gd" id="66"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Coin Text_766bbef64b.tres" id="67"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIScoreText.gd" id="68"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Score Text_83976ebc1b.tres" id="69"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/In-Game Screen_7667ee43f7.tres" id="70"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIScreen/PauseScreen.gd" id="71"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 8.png" id="72"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UISoundButton.gd" id="73"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 20.png" id="74"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 42.png" id="75"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 93.png" id="76"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/256/Asset 15.png" id="77"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Pause Screen_12a8a73a24.tres" id="78"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIScreen/EndScreen.gd" id="79"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/256/Asset 31.png" id="80"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/End Screen_430897271f.tres" id="81"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIScreen/StartScreen.gd" id="82"]
+[ext_resource type="Material" path="res://scripts/u/ui/ui_blur.tres" id="83"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 70.png" id="84"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIShareButtons.gd" id="85"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/128x512.png" id="86"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Share Buttons Background_b255dc05f6.tres" id="87"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 155.png" id="88"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Share Button_305393aa1b.tres" id="89"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 154.png" id="90"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 153.png" id="91"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 144.png" id="92"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 79.png" id="93"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/256/Asset 13.png" id="94"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/RedRunner Logo.png" id="95"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Start Screen_883d12cc17.tres" id="96"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIWindow.gd" id="97"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/Right Arrow Button.png" id="98"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/Shift.png" id="99"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/Up Arrow Button.png" id="100"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/GUI/Buttons/128/Asset 137.png" id="101"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Window_97757d1ec1.tres" id="102"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Main Logo.png" id="103"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIScreen/LoadingScreen.gd" id="104"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/UI/UIImageRandom.gd" id="105"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Pattern/Tree Pattern.png" id="106"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Pattern/Mace Pattern.png" id="107"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Pattern/Coin Pattern.png" id="108"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Pattern/Red Pattern.png" id="109"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Loading_128.png" id="110"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Loading Image_f593f82775.tres" id="111"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Loading Screen_7918854aa6.tres" id="112"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/ObjectPool/ObjectPool.gd" id="113"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Collectables/Coin Rigidbody2D.tscn" id="114"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Characters/RedCharacter.gd" id="115"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Particles/Water Particle System.tscn" id="116"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Particles/Blood Particle System.tscn" id="117"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Skeleton/Skeleton.gd" id="118"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Body.png" id="119"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Eye.png" id="120"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Right Arm.png" id="121"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Right Hand.png" id="122"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Left Arm.png" id="123"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Left Hand.png" id="124"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Left Foot.png" id="125"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Right Foot.png" id="126"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Utilities/GroundCheck.gd" id="127"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Smoke/Smoke 32.png" id="128"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/RedRunner_61120b04af.tres" id="129"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0.0, 0.308827, 0.700008, 1.0)
+colors = PackedColorArray(1.0, 0.92549, 0.309804, 1.0, 1.0, 0.92549, 0.309804, 1.0, 0.988235, 0.796079, 0.192157, 1.0, 1.0, 1.0, 1.0, 1.0)
+
+[sub_resource type="Curve" id="Curve_2"]
+_data = [Vector2(0.0, 1.0), -1.0, -1.0, 0, 0, Vector2(1.0, 0.0), -1.0, -1.0, 0, 0]
+point_count = 2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3"]
+friction = 0.0
+bounce = 0.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4"]
+radius = 60.27992
+height = 140.78695
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5"]
+radius = 64.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6"]
+radius = 13.0
+height = 46.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7"]
+radius = 14.0
+height = 44.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
+size = Vector2(120.0, 10.0)
+
+[sub_resource type="Curve" id="Curve_9"]
+_data = [Vector2(0.0, 0.0), 1.999969, 1.999969, 0, 0, Vector2(0.500008, 1.0), -3.1e-05, -3.1e-05, 0, 0, Vector2(1.0, 0.0), -2.000031, -2.000031, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_10"]
+_data = [Vector2(0.2761, 1.0), 0.0, 0.0, 0, 0, Vector2(1.0, 0.0), -3.210169, -3.210169, 0, 0]
+point_count = 2
+
+[node name="Play" type="Node2D"]
+
+[node name="Main Camera" type="Camera2D" parent="." groups=["tag:MainCamera"]]
+position = Vector2(2371.2074, -1258.4114)
+script = ExtResource("1")
+ortho_size = 9.0
+physics_interpolation_mode = 1
+clear_color = Color(0.368627, 0.945098, 0.92549, 0)
+metadata/ulayer = 13
+metadata/uz = -10.0
+
+[node name="CameraController" type="Node" parent="Main Camera" node_paths=PackedStringArray("m_Camera", "m_Followee")]
+script = ExtResource("2")
+m_Camera = NodePath("..")
+m_Followee = NodePath("../../RedRunner")
+m_MinY = 0.0
+m_MinX = 0.0
+m_FastMoveSpeed = 6.0
+m_Speed = 1.0
+enabled = true
+metadata/ucomp = true
+
+[node name="Cloud 1 Particle System_px" type="CanvasLayer" parent="Main Camera"]
+layer = -140
+follow_viewport_enabled = true
+follow_viewport_scale = 0.311769
+
+[node name="Cloud 1 Particle System" type="Node2D" parent="Main Camera/Cloud 1 Particle System_px"]
+script = ExtResource("3")
+position = Vector2(24400.0, -3930.0)
+rotation = -1.570796
+metadata/ulayer = 11
+metadata/uz = 50.0
+metadata/upx_offset = Vector2(244.0, 39.3)
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Main Camera/Cloud 1 Particle System_px/Cloud 1 Particle System"]
+z_index = -1191
+z_as_relative = false
+texture = ExtResource("4")
+metadata/ufill = PackedVector2Array(84, 32, 166, 32, 166, 48, 166, 48, 84, 48, 84, 32, 70, 48, 181, 48, 181, 64, 181, 64, 70, 64, 70, 48, 21, 64, 235, 64, 235, 80, 235, 80, 21, 80, 21, 64, 7, 80, 249, 80, 249, 96, 249, 96, 7, 96, 7, 80, 0, 96, 256, 96, 256, 160, 256, 160, 0, 160, 0, 96, 3, 160, 253, 160, 253, 176, 253, 176, 3, 176, 3, 160, 15, 176, 241, 176, 241, 192, 241, 192, 15, 192, 15, 176, 36, 192, 220, 192, 220, 208, 220, 208, 36, 208, 36, 192, 84, 208, 166, 208, 166, 224, 166, 224, 84, 224, 84, 208)
+lifetime = 600.0
+initial_velocity_min = 100.0
+initial_velocity_max = 180.0
+scale_amount_min = 5.859375
+scale_amount_max = 13.671875
+gravity = Vector2(0, 0.0)
+amount = 30
+one_shot = false
+emitting = true
+preprocess = 600.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(3081.711, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 5.0
+metadata/ucomp = true
+
+[node name="Cloud 2 Particle System_px" type="CanvasLayer" parent="Main Camera"]
+layer = -140
+follow_viewport_enabled = true
+follow_viewport_scale = 0.311769
+
+[node name="Cloud 2 Particle System" type="Node2D" parent="Main Camera/Cloud 2 Particle System_px"]
+script = ExtResource("3")
+position = Vector2(25400.0, -3510.0)
+rotation = -1.570796
+metadata/ulayer = 11
+metadata/uz = 50.0
+metadata/upx_offset = Vector2(254.0, 35.1)
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Main Camera/Cloud 2 Particle System_px/Cloud 2 Particle System"]
+z_index = -1192
+z_as_relative = false
+texture = ExtResource("5")
+metadata/ufill = PackedVector2Array(70, 32, 194, 32, 194, 48, 194, 48, 70, 48, 70, 32, 55, 48, 209, 48, 209, 64, 209, 64, 55, 64, 55, 48, 21, 64, 235, 64, 235, 80, 235, 80, 21, 80, 21, 64, 6, 80, 250, 80, 250, 96, 250, 96, 6, 96, 6, 80, 0, 96, 256, 96, 256, 160, 256, 160, 0, 160, 0, 96, 7, 160, 249, 160, 249, 176, 249, 176, 7, 176, 7, 160, 22, 176, 234, 176, 234, 192, 234, 192, 22, 192, 22, 176, 55, 192, 207, 192, 207, 208, 207, 208, 55, 208, 55, 192, 70, 208, 192, 208, 192, 224, 192, 224, 70, 224, 70, 208)
+lifetime = 600.0
+initial_velocity_min = 100.0
+initial_velocity_max = 180.0
+scale_amount_min = 5.859375
+scale_amount_max = 13.671875
+gravity = Vector2(0, 0.0)
+amount = 12
+one_shot = false
+emitting = true
+preprocess = 600.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(2782.952, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 5.0
+metadata/ucomp = true
+
+[node name="Cloud 3 Particle System_px" type="CanvasLayer" parent="Main Camera"]
+layer = -140
+follow_viewport_enabled = true
+follow_viewport_scale = 0.311769
+
+[node name="Cloud 3 Particle System" type="Node2D" parent="Main Camera/Cloud 3 Particle System_px"]
+script = ExtResource("3")
+position = Vector2(24850.0, -5260.0)
+rotation = -1.570796
+metadata/ulayer = 11
+metadata/uz = 50.0
+metadata/upx_offset = Vector2(248.5, 52.6)
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Main Camera/Cloud 3 Particle System_px/Cloud 3 Particle System"]
+z_index = -1193
+z_as_relative = false
+texture = ExtResource("4")
+metadata/ufill = PackedVector2Array(84, 32, 166, 32, 166, 48, 166, 48, 84, 48, 84, 32, 70, 48, 181, 48, 181, 64, 181, 64, 70, 64, 70, 48, 21, 64, 235, 64, 235, 80, 235, 80, 21, 80, 21, 64, 7, 80, 249, 80, 249, 96, 249, 96, 7, 96, 7, 80, 0, 96, 256, 96, 256, 160, 256, 160, 0, 160, 0, 96, 3, 160, 253, 160, 253, 176, 253, 176, 3, 176, 3, 160, 15, 176, 241, 176, 241, 192, 241, 192, 15, 192, 15, 176, 36, 192, 220, 192, 220, 208, 220, 208, 36, 208, 36, 192, 84, 208, 166, 208, 166, 224, 166, 224, 84, 224, 84, 208)
+lifetime = 600.0
+initial_velocity_min = 50.0
+initial_velocity_max = 80.0
+scale_amount_min = 15.625
+scale_amount_max = 23.4375
+gravity = Vector2(0, 0.0)
+amount = 3
+one_shot = false
+emitting = true
+preprocess = 600.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(2931.5231, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 5.0
+metadata/ucomp = true
+
+[node name="Cloud 1 Far Particle System_px" type="CanvasLayer" parent="Main Camera"]
+layer = -151
+follow_viewport_enabled = true
+follow_viewport_scale = 0.255548
+
+[node name="Cloud 1 Far Particle System" type="Node2D" parent="Main Camera/Cloud 1 Far Particle System_px"]
+script = ExtResource("3")
+position = Vector2(24400.0, -3990.0)
+rotation = -1.570796
+metadata/ulayer = 11
+metadata/uz = 61.0
+metadata/upx_offset = Vector2(244.0, 39.9)
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Main Camera/Cloud 1 Far Particle System_px/Cloud 1 Far Particle System"]
+z_index = -1195
+z_as_relative = false
+texture = ExtResource("6")
+metadata/ufill = PackedVector2Array(84, 32, 166, 32, 166, 48, 166, 48, 84, 48, 84, 32, 70, 48, 181, 48, 181, 64, 181, 64, 70, 64, 70, 48, 21, 64, 235, 64, 235, 80, 235, 80, 21, 80, 21, 64, 7, 80, 249, 80, 249, 96, 249, 96, 7, 96, 7, 80, 0, 96, 256, 96, 256, 160, 256, 160, 0, 160, 0, 96, 3, 160, 253, 160, 253, 176, 253, 176, 3, 176, 3, 160, 15, 176, 241, 176, 241, 192, 241, 192, 15, 192, 15, 176, 36, 192, 220, 192, 220, 208, 220, 208, 36, 208, 36, 192, 84, 208, 166, 208, 166, 224, 166, 224, 84, 224, 84, 208)
+lifetime = 600.0
+initial_velocity_min = 80.0
+initial_velocity_max = 120.0
+scale_amount_min = 3.90625
+scale_amount_max = 9.765625
+gravity = Vector2(0, 0.0)
+amount = 12
+one_shot = false
+emitting = true
+preprocess = 600.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(1839.474, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 5.0
+metadata/ucomp = true
+
+[node name="Cloud 2 Far Particle System_px" type="CanvasLayer" parent="Main Camera"]
+layer = -151
+follow_viewport_enabled = true
+follow_viewport_scale = 0.255548
+
+[node name="Cloud 2 Far Particle System" type="Node2D" parent="Main Camera/Cloud 2 Far Particle System_px"]
+script = ExtResource("3")
+position = Vector2(25400.0, -2500.0)
+rotation = -1.570796
+metadata/ulayer = 11
+metadata/uz = 61.0
+metadata/upx_offset = Vector2(254.0, 25.0)
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Main Camera/Cloud 2 Far Particle System_px/Cloud 2 Far Particle System"]
+z_index = -1195
+z_as_relative = false
+texture = ExtResource("7")
+metadata/ufill = PackedVector2Array(70, 32, 194, 32, 194, 48, 194, 48, 70, 48, 70, 32, 55, 48, 209, 48, 209, 64, 209, 64, 55, 64, 55, 48, 21, 64, 235, 64, 235, 80, 235, 80, 21, 80, 21, 64, 6, 80, 250, 80, 250, 96, 250, 96, 6, 96, 6, 80, 0, 96, 256, 96, 256, 160, 256, 160, 0, 160, 0, 96, 7, 160, 249, 160, 249, 176, 249, 176, 7, 176, 7, 160, 22, 176, 234, 176, 234, 192, 234, 192, 22, 192, 22, 176, 55, 192, 207, 192, 207, 208, 207, 208, 55, 208, 55, 192, 70, 208, 192, 208, 192, 224, 192, 224, 70, 224, 70, 208)
+lifetime = 600.0
+initial_velocity_min = 80.0
+initial_velocity_max = 120.0
+scale_amount_min = 3.90625
+scale_amount_max = 9.765625
+gravity = Vector2(0, 0.0)
+amount = 12
+one_shot = false
+emitting = true
+preprocess = 600.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(1754.245, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 5.0
+metadata/ucomp = true
+
+[node name="Cloud 1 Very Far Particle System_px" type="CanvasLayer" parent="Main Camera"]
+layer = -171
+follow_viewport_enabled = true
+follow_viewport_scale = 0.19245
+
+[node name="Cloud 1 Very Far Particle System" type="Node2D" parent="Main Camera/Cloud 1 Very Far Particle System_px"]
+script = ExtResource("3")
+position = Vector2(24400.0, -2700.0)
+rotation = -1.570796
+metadata/ulayer = 11
+metadata/uz = 81.0
+metadata/upx_offset = Vector2(244.0, 27.0)
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Main Camera/Cloud 1 Very Far Particle System_px/Cloud 1 Very Far Particle System"]
+z_index = -1199
+z_as_relative = false
+texture = ExtResource("8")
+metadata/ufill = PackedVector2Array(84, 32, 166, 32, 166, 48, 166, 48, 84, 48, 84, 32, 70, 48, 181, 48, 181, 64, 181, 64, 70, 64, 70, 48, 21, 64, 235, 64, 235, 80, 235, 80, 21, 80, 21, 64, 7, 80, 249, 80, 249, 96, 249, 96, 7, 96, 7, 80, 0, 96, 256, 96, 256, 160, 256, 160, 0, 160, 0, 96, 3, 160, 253, 160, 253, 176, 253, 176, 3, 176, 3, 160, 15, 176, 241, 176, 241, 192, 241, 192, 15, 192, 15, 176, 36, 192, 220, 192, 220, 208, 220, 208, 36, 208, 36, 192, 84, 208, 166, 208, 166, 224, 166, 224, 84, 224, 84, 208)
+lifetime = 600.0
+initial_velocity_min = 80.0
+initial_velocity_max = 120.0
+scale_amount_min = 3.90625
+scale_amount_max = 7.8125
+gravity = Vector2(0, 0.0)
+amount = 12
+one_shot = false
+emitting = true
+preprocess = 600.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(1918.6935, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 5.0
+metadata/ucomp = true
+
+[node name="Cloud 2 Very Far Particle System_px" type="CanvasLayer" parent="Main Camera"]
+layer = -171
+follow_viewport_enabled = true
+follow_viewport_scale = 0.19245
+
+[node name="Cloud 2 Very Far Particle System" type="Node2D" parent="Main Camera/Cloud 2 Very Far Particle System_px"]
+script = ExtResource("3")
+position = Vector2(25400.0, -3420.0)
+rotation = -1.570796
+metadata/ulayer = 11
+metadata/uz = 81.0
+metadata/upx_offset = Vector2(254.0, 34.2)
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Main Camera/Cloud 2 Very Far Particle System_px/Cloud 2 Very Far Particle System"]
+z_index = -1199
+z_as_relative = false
+texture = ExtResource("9")
+metadata/ufill = PackedVector2Array(70, 32, 194, 32, 194, 48, 194, 48, 70, 48, 70, 32, 55, 48, 209, 48, 209, 64, 209, 64, 55, 64, 55, 48, 21, 64, 235, 64, 235, 80, 235, 80, 21, 80, 21, 64, 6, 80, 250, 80, 250, 96, 250, 96, 6, 96, 6, 80, 0, 96, 256, 96, 256, 160, 256, 160, 0, 160, 0, 96, 7, 160, 249, 160, 249, 176, 249, 176, 7, 176, 7, 160, 22, 176, 234, 176, 234, 192, 234, 192, 22, 192, 22, 176, 55, 192, 207, 192, 207, 208, 207, 208, 55, 208, 55, 192, 70, 208, 192, 208, 192, 224, 192, 224, 70, 224, 70, 208)
+lifetime = 600.0
+initial_velocity_min = 80.0
+initial_velocity_max = 120.0
+scale_amount_min = 3.90625
+scale_amount_max = 7.8125
+gravity = Vector2(0, 0.0)
+amount = 12
+one_shot = false
+emitting = true
+preprocess = 600.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(2135.2606, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 5.0
+metadata/ucomp = true
+
+[node name="Mint Particle System_px" type="CanvasLayer" parent="Main Camera"]
+layer = -190
+follow_viewport_enabled = true
+follow_viewport_scale = 0.141713
+
+[node name="Mint Particle System" type="Node2D" parent="Main Camera/Mint Particle System_px"]
+script = ExtResource("3")
+position = Vector2(26800.0, 4660.0)
+rotation = -1.570796
+metadata/ulayer = 11
+metadata/uz = 110.0
+metadata/upx_offset = Vector2(268.0, -46.6)
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Main Camera/Mint Particle System_px/Mint Particle System"]
+z_index = -1199
+z_as_relative = false
+texture = ExtResource("10")
+metadata/ufill = PackedVector2Array(145, 64, 383, 64, 383, 96, 383, 96, 145, 96, 145, 64, 113, 96, 415, 96, 415, 128, 415, 128, 113, 128, 113, 96, 47, 128, 465, 128, 465, 160, 465, 160, 47, 160, 47, 128, 16, 160, 496, 160, 496, 192, 496, 192, 16, 192, 16, 160, 1, 192, 511, 192, 511, 224, 511, 224, 1, 224, 1, 192, 0, 224, 512, 224, 512, 288, 512, 288, 0, 288, 0, 224, 1, 288, 511, 288, 511, 320, 511, 320, 1, 320, 1, 288, 17, 320, 495, 320, 495, 352, 495, 352, 17, 352, 17, 320, 49, 352, 463, 352, 463, 384, 463, 384, 49, 384, 49, 352, 113, 384, 411, 384, 411, 416, 411, 416, 113, 416, 113, 384, 145, 416, 379, 416, 379, 448, 379, 448, 145, 448, 145, 416)
+lifetime = 600.0
+initial_velocity_min = 80.0
+initial_velocity_max = 100.0
+scale_amount_min = 15.625
+scale_amount_max = 19.53125
+gravity = Vector2(0, 0.0)
+amount = 120
+one_shot = false
+emitting = true
+preprocess = 600.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(1.0, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 60.0
+metadata/ucomp = true
+
+[node name="Mint 2 Particle System_px" type="CanvasLayer" parent="Main Camera"]
+layer = -175
+follow_viewport_enabled = true
+follow_viewport_scale = 0.183394
+
+[node name="Mint 2 Particle System" type="Node2D" parent="Main Camera/Mint 2 Particle System_px"]
+script = ExtResource("3")
+position = Vector2(26800.0, 3711.0)
+rotation = -1.570796
+metadata/ulayer = 11
+metadata/uz = 85.0
+metadata/upx_offset = Vector2(268.0, -37.11)
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Main Camera/Mint 2 Particle System_px/Mint 2 Particle System"]
+z_index = -1195
+z_as_relative = false
+texture = ExtResource("11")
+metadata/ufill = PackedVector2Array(145, 64, 383, 64, 383, 96, 383, 96, 145, 96, 145, 64, 113, 96, 415, 96, 415, 128, 415, 128, 113, 128, 113, 96, 47, 128, 465, 128, 465, 160, 465, 160, 47, 160, 47, 128, 16, 160, 496, 160, 496, 192, 496, 192, 16, 192, 16, 160, 1, 192, 511, 192, 511, 224, 511, 224, 1, 224, 1, 192, 0, 224, 512, 224, 512, 288, 512, 288, 0, 288, 0, 224, 1, 288, 511, 288, 511, 320, 511, 320, 1, 320, 1, 288, 17, 320, 495, 320, 495, 352, 495, 352, 17, 352, 17, 320, 49, 352, 463, 352, 463, 384, 463, 384, 49, 384, 49, 352, 113, 384, 411, 384, 411, 416, 411, 416, 113, 416, 113, 384, 145, 416, 379, 416, 379, 448, 379, 448, 145, 448, 145, 416)
+lifetime = 400.0
+initial_velocity_min = 100.0
+initial_velocity_max = 150.0
+scale_amount_min = 9.765625
+scale_amount_max = 11.71875
+gravity = Vector2(0, 0.0)
+amount = 80
+one_shot = false
+emitting = true
+preprocess = 400.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(1.0, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 60.0
+metadata/ucomp = true
+
+[node name="Sky Waves Particle System_px" type="CanvasLayer" parent="Main Camera"]
+layer = -190
+follow_viewport_enabled = true
+follow_viewport_scale = 0.119911
+
+[node name="Sky Waves Particle System" type="Node2D" parent="Main Camera/Sky Waves Particle System_px"]
+script = ExtResource("3")
+position = Vector2(26800.0, -9490.0)
+rotation = -1.570796
+metadata/ulayer = 11
+metadata/uz = 130.0
+metadata/upx_offset = Vector2(268.0, 94.9)
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Main Camera/Sky Waves Particle System_px/Sky Waves Particle System"]
+z_index = -1201
+z_as_relative = false
+texture = ExtResource("12")
+metadata/ufill = PackedVector2Array(145, 64, 383, 64, 383, 96, 383, 96, 145, 96, 145, 64, 113, 96, 415, 96, 415, 128, 415, 128, 113, 128, 113, 96, 47, 128, 465, 128, 465, 160, 465, 160, 47, 160, 47, 128, 16, 160, 496, 160, 496, 192, 496, 192, 16, 192, 16, 160, 1, 192, 511, 192, 511, 224, 511, 224, 1, 224, 1, 192, 0, 224, 512, 224, 512, 288, 512, 288, 0, 288, 0, 224, 1, 288, 511, 288, 511, 320, 511, 320, 1, 320, 1, 288, 17, 320, 495, 320, 495, 352, 495, 352, 17, 352, 17, 320, 49, 352, 463, 352, 463, 384, 463, 384, 49, 384, 49, 352, 113, 384, 411, 384, 411, 416, 411, 416, 113, 416, 113, 384, 145, 416, 379, 416, 379, 448, 379, 448, 145, 448, 145, 416)
+lifetime = 700.0
+initial_velocity_min = 80.0
+initial_velocity_max = 100.0
+scale_amount_min = 15.625
+scale_amount_max = 19.53125
+gravity = Vector2(0, 0.0)
+amount = 70
+one_shot = false
+emitting = true
+preprocess = 700.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(139.45665, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 60.0
+metadata/ucomp = true
+
+[node name="Parallax Camera Far" type="Node2D" parent="Main Camera"]
+metadata/ulayer = 0
+
+[node name="Back UI Camera" type="Node2D" parent="Main Camera"]
+metadata/ulayer = 0
+metadata/uz = 10.0
+
+[node name="UI Camera" type="Node2D" parent="Main Camera"]
+metadata/ulayer = 0
+
+[node name="Managers" type="Node2D" parent="."]
+metadata/ulayer = 0
+
+[node name="Game Manager" type="Node2D" parent="Managers"]
+metadata/ulayer = 0
+
+[node name="GameManager" type="Node" parent="Managers/Game Manager" node_paths=PackedStringArray("m_MainCharacter")]
+script = ExtResource("13")
+m_MainCharacter = NodePath("../../../RedRunner/RedCharacter")
+m_ShareText = "I have played Red Runner game and enjoyed! this is really amazing!\n\n\nGet it now!"
+m_ShareUrl = "https://bayat.itch.io/red-runner"
+enabled = true
+metadata/ucomp = true
+
+[node name="Audio Manager" type="Node2D" parent="Managers"]
+metadata/ulayer = 0
+
+[node name="AudioManager" type="Node" parent="Managers/Audio Manager" node_paths=PackedStringArray("m_MusicAudioSource", "m_SoundAudioSource", "m_CoinAudioSource", "m_DieAudioSource", "m_MaceSlamAudioSource", "m_UIAudioSource")]
+script = ExtResource("14")
+m_MusicAudioSource = NodePath("../Music Audio Source/AudioSource")
+m_SoundAudioSource = NodePath("../Sound Audio Source/AudioSource")
+m_CoinAudioSource = NodePath("../Coin Audio Source/AudioSource")
+m_DieAudioSource = NodePath("../Die Audio Source/AudioSource")
+m_MaceSlamAudioSource = NodePath("../Mace Slam Audio Source/AudioSource")
+m_UIAudioSource = NodePath("../UI Audio Source/AudioSource")
+m_CoinSound = ExtResource("15")
+m_ChestSound = ExtResource("16")
+m_WaterSplashSound = ExtResource("17")
+m_SpikeSound = ExtResource("18")
+m_GroundedSounds = [ExtResource("19"), ExtResource("20")]
+m_JumpSound = ExtResource("21")
+m_FootstepSounds = [ExtResource("22"), ExtResource("23"), ExtResource("24"), ExtResource("25"), ExtResource("26"), ExtResource("27"), ExtResource("28"), ExtResource("29"), ExtResource("30"), ExtResource("31"), ExtResource("32"), ExtResource("33"), ExtResource("34"), ExtResource("35"), ExtResource("36"), ExtResource("37"), ExtResource("38"), ExtResource("39"), ExtResource("40"), ExtResource("41")]
+m_MaceSlamSound = ExtResource("42")
+m_ButtonClickSound = ExtResource("43")
+enabled = true
+metadata/ucomp = true
+
+[node name="Sound Audio Source" type="Node2D" parent="Managers/Audio Manager"]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Managers/Audio Manager/Sound Audio Source"]
+script = ExtResource("44")
+metadata/ucomp = true
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = true
+enabled = true
+
+[node name="Music Audio Source" type="Node2D" parent="Managers/Audio Manager"]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Managers/Audio Manager/Music Audio Source"]
+script = ExtResource("44")
+metadata/ucomp = true
+volume = 0.06
+pitch = 1.0
+loop = true
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="Coin Audio Source" type="Node2D" parent="Managers/Audio Manager"]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Managers/Audio Manager/Coin Audio Source"]
+script = ExtResource("44")
+metadata/ucomp = true
+volume = 0.5
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="Mace Slam Audio Source" type="Node2D" parent="Managers/Audio Manager"]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Managers/Audio Manager/Mace Slam Audio Source"]
+script = ExtResource("44")
+metadata/ucomp = true
+stream = ExtResource("42")
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="Die Audio Source" type="Node2D" parent="Managers/Audio Manager"]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Managers/Audio Manager/Die Audio Source"]
+script = ExtResource("44")
+metadata/ucomp = true
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="UI Audio Source" type="Node2D" parent="Managers/Audio Manager"]
+metadata/ulayer = 0
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="Managers/Audio Manager/UI Audio Source"]
+script = ExtResource("44")
+metadata/ucomp = true
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="UI Manager" type="Node2D" parent="Managers"]
+metadata/ulayer = 0
+
+[node name="UIManager" type="Node" parent="Managers/UI Manager"]
+script = ExtResource("45")
+m_Screens = [NodePath("../../../Canvas/_root/Loading Screen/LoadingScreen"), NodePath("../../../Canvas/_root/Start Screen/StartScreen"), NodePath("../../../Canvas/_root/End Screen/EndScreen"), NodePath("../../../Canvas/_root/Pause Screen/PauseScreen"), NodePath("../../../Canvas/_root/In-Game Screen/InGameScreen")]
+m_CursorDefaultTexture = ExtResource("46")
+m_CursorClickTexture = ExtResource("47")
+m_CursorHideDelay = 3.0
+enabled = true
+metadata/ucomp = true
+
+[node name="Terrain Generator" type="Node2D" parent="Managers"]
+metadata/ulayer = 0
+
+[node name="DefaultTerrainGenerator" type="Node" parent="Managers/Terrain Generator" node_paths=PackedStringArray("m_Character")]
+script = ExtResource("48")
+m_Settings = ExtResource("49")
+m_DestroyRange = 100.0
+m_GenerateRange = 400.0
+m_BackgroundGenerateRange = 600.0
+m_Character = NodePath("../../../RedRunner/RedCharacter")
+enabled = true
+metadata/ucomp = true
+
+[node name="Back Canvas" type="CanvasLayer" parent="."]
+layer = 10
+metadata/ulayer = 12
+
+[node name="_root" type="Control" parent="Back Canvas"]
+mouse_filter = 2
+metadata/ucanvas_root = true
+
+[node name="CanvasScaler" type="Node" parent="Back Canvas"]
+script = ExtResource("50")
+m_UiScaleMode = 1
+m_ReferencePixelsPerUnit = 100
+m_ScaleFactor = 1
+m_ReferenceResolution = Vector2(800.0, 600.0)
+m_ScreenMatchMode = 0
+m_MatchWidthOrHeight = 0.5
+m_PhysicalUnit = 3
+m_FallbackScreenDPI = 96
+m_DefaultSpriteDPI = 96
+m_DynamicPixelsPerUnit = 1
+m_PresetInfoIsWorld = 0
+enabled = true
+metadata/ucomp = true
+
+[node name="Coin Particle System" type="Control" parent="Back Canvas/_root"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 1.0)
+anchor_max = Vector2(0.0, 1.0)
+anchored_position = Vector2(45.7334, -44.71216)
+size_delta = Vector2(100.0, 100.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 0.0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = -4.2666
+offset_right = 95.7334
+offset_top = -5.28784
+offset_bottom = 94.71216
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 12
+
+[node name="ParticleSystem" type="CPUParticles2D" parent="Back Canvas/_root/Coin Particle System"]
+z_index = -200
+z_as_relative = false
+texture = ExtResource("52")
+lifetime = 1.0
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+scale_amount_min = 4.6875
+scale_amount_max = 4.6875
+gravity = Vector2(0, 0.0)
+color_initial_ramp = SubResource("Gradient_1")
+scale_amount_curve = SubResource("Curve_2")
+amount = 25
+explosiveness = 1.0
+one_shot = true
+emitting = false
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 100.0
+direction = Vector2(1, 0)
+spread = 180.0
+metadata/uduration = 1.0
+metadata/ucomp = true
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+layer = 20
+metadata/ulayer = 5
+
+[node name="_root" type="Control" parent="Canvas"]
+mouse_filter = 2
+metadata/ucanvas_root = true
+
+[node name="CanvasScaler" type="Node" parent="Canvas"]
+script = ExtResource("50")
+m_UiScaleMode = 1
+m_ReferencePixelsPerUnit = 100
+m_ScaleFactor = 1
+m_ReferenceResolution = Vector2(800.0, 600.0)
+m_ScreenMatchMode = 0
+m_MatchWidthOrHeight = 0.5
+m_PhysicalUnit = 3
+m_FallbackScreenDPI = 96
+m_DefaultSpriteDPI = 96
+m_DynamicPixelsPerUnit = 1
+m_PresetInfoIsWorld = 0
+enabled = true
+metadata/ucomp = true
+
+[node name="In-Game Screen" type="Control" parent="Canvas/_root"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 5
+
+[node name="CanvasGroup" type="Node" parent="Canvas/_root/In-Game Screen"]
+script = ExtResource("53")
+alpha = 1.0
+interactable = true
+blocks_raycasts = true
+ignore_parent_groups = false
+metadata/ucomp = true
+
+[node name="InGameScreen" type="Node" parent="Canvas/_root/In-Game Screen" node_paths=PackedStringArray("m_Animator", "m_CanvasGroup", "PauseButton")]
+script = ExtResource("54")
+ScreenInfo = 4
+m_Animator = NodePath("../Animator")
+m_CanvasGroup = NodePath("../CanvasGroup")
+PauseButton = NodePath("../Pause Button/UIButton")
+enabled = true
+metadata/ucomp = true
+
+[node name="Coin Panel" type="Control" parent="Canvas/_root/In-Game Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 1.0)
+anchor_max = Vector2(0.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(100.0, 100.0)
+pivot = Vector2(0.0, 1.0)
+anchor_left = 0.0
+anchor_right = 0.0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_right = 100.0
+offset_top = -0.0
+offset_bottom = 100.0
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 5
+
+[node name="Coin Image" type="TextureRect" parent="Canvas/_root/In-Game Screen/Coin Panel"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(-5.899994, 7.299988)
+size_delta = Vector2(53.0, 53.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -32.399994
+offset_right = 20.600006
+offset_top = -33.799988
+offset_bottom = 19.200012
+rotation = -0.113446
+focus_mode = 0
+mouse_filter = 0
+visible = false
+metadata/ugraphic_disabled = true
+texture = ExtResource("55")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="UICoinImage" type="Node" parent="Canvas/_root/In-Game Screen/Coin Panel/Coin Image" node_paths=PackedStringArray("m_ParticleSystem")]
+script = ExtResource("56")
+m_ParticleSystem = NodePath("../../../../../../Back Canvas/_root/Coin Particle System/ParticleSystem")
+enabled = false
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/In-Game Screen/Coin Panel/Coin Image"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Coin Image.json"
+libraries = {
+"": ExtResource("58")
+}
+update_mode = 0
+enabled = true
+
+[node name="Text" type="Label" parent="Canvas/_root/In-Game Screen/Coin Panel"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.5)
+anchor_max = Vector2(0.0, 0.5)
+anchored_position = Vector2(83.900024, 8.499985)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.0, 0.5)
+anchor_left = 0.0
+anchor_right = 0.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 83.900024
+offset_right = 83.900024
+offset_top = -8.499985
+offset_bottom = -8.499985
+focus_mode = 0
+mouse_filter = 0
+visible = false
+metadata/ugraphic_disabled = true
+theme_override_fonts/font = ExtResource("59")
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 0
+vertical_alignment = 0
+text = "x 28"
+autowrap_mode = 3
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.185)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/shadow_outline_size = 0
+metadata/ufit = true
+metadata/ulayer = 5
+
+[node name="ContentSizeFitter" type="Node" parent="Canvas/_root/In-Game Screen/Coin Panel/Text"]
+script = ExtResource("60")
+m_HorizontalFit = 2
+m_VerticalFit = 2
+enabled = true
+metadata/ucomp = true
+
+[node name="UICoinText" type="Node" parent="Canvas/_root/In-Game Screen/Coin Panel/Text"]
+script = ExtResource("61")
+m_CoinTextFormat = "x {0}"
+enabled = false
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/In-Game Screen/Coin Panel/Text"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Coin Text.json"
+libraries = {
+"": ExtResource("62")
+}
+update_mode = 0
+enabled = true
+
+[node name="Pause Button" type="TextureRect" parent="Canvas/_root/In-Game Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(1.0, 1.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(-46.69995, -44.900024)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = -78.69995
+offset_right = -14.69995
+offset_top = 12.900024
+offset_bottom = 76.900024
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("63")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/In-Game Screen/Pause Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.95
+offset_right = 1.95
+offset_top = 3.72
+offset_bottom = 3.72
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("63")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/In-Game Screen/Pause Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = []
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/In-Game Screen/Pause Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="High Score Text" type="Label" parent="Canvas/_root/In-Game Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 1.0)
+anchor_max = Vector2(0.5, 1.0)
+anchored_position = Vector2(-8e-06, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 1.0)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = -8e-06
+offset_right = -8e-06
+offset_top = -0.0
+offset_bottom = -0.0
+scale = Vector2(1.000055, 1.000055)
+focus_mode = 0
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("59")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "0"
+autowrap_mode = 3
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.185)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/shadow_outline_size = 0
+metadata/ufit = true
+metadata/ulayer = 5
+
+[node name="ContentSizeFitter" type="Node" parent="Canvas/_root/In-Game Screen/High Score Text"]
+script = ExtResource("60")
+m_HorizontalFit = 2
+m_VerticalFit = 2
+enabled = true
+metadata/ucomp = true
+
+[node name="UIHighScoreText" type="Node" parent="Canvas/_root/In-Game Screen/High Score Text"]
+script = ExtResource("66")
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/In-Game Screen/High Score Text"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Coin Text.json"
+libraries = {
+"": ExtResource("67")
+}
+update_mode = 0
+enabled = true
+
+[node name="Score Text" type="Label" parent="Canvas/_root/In-Game Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 1.0)
+anchor_max = Vector2(0.5, 1.0)
+anchored_position = Vector2(0.0, -61.478027)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = 61.478027
+offset_bottom = 61.478027
+scale = Vector2(1.000055, 1.000055)
+focus_mode = 0
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("59")
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "0"
+autowrap_mode = 3
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.185)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/shadow_outline_size = 0
+metadata/ufit = true
+metadata/ulayer = 5
+
+[node name="ContentSizeFitter" type="Node" parent="Canvas/_root/In-Game Screen/Score Text"]
+script = ExtResource("60")
+m_HorizontalFit = 2
+m_VerticalFit = 2
+enabled = true
+metadata/ucomp = true
+
+[node name="UIScoreText" type="Node" parent="Canvas/_root/In-Game Screen/Score Text"]
+script = ExtResource("68")
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/In-Game Screen/Score Text"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Score Text.json"
+libraries = {
+"": ExtResource("69")
+}
+update_mode = 0
+enabled = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/In-Game Screen"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/In-Game Screen.json"
+libraries = {
+"": ExtResource("70")
+}
+update_mode = 2
+enabled = true
+
+[node name="Pause Screen" type="Control" parent="Canvas/_root"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 5
+
+[node name="CanvasGroup" type="Node" parent="Canvas/_root/Pause Screen"]
+script = ExtResource("53")
+alpha = 1.0
+interactable = true
+blocks_raycasts = true
+ignore_parent_groups = false
+metadata/ucomp = true
+
+[node name="PauseScreen" type="Node" parent="Canvas/_root/Pause Screen" node_paths=PackedStringArray("m_Animator", "m_CanvasGroup", "ResumeButton", "HomeButton", "SoundButton", "ExitButton")]
+script = ExtResource("71")
+ScreenInfo = 3
+m_Animator = NodePath("../Animator")
+m_CanvasGroup = NodePath("../CanvasGroup")
+ResumeButton = NodePath("../Resume Button/UIButton")
+HomeButton = NodePath("../Home Button/UIButton")
+SoundButton = NodePath("../Sound Button/UISoundButton")
+ExitButton = NodePath("../Exit Button/UIButton")
+enabled = true
+metadata/ucomp = true
+
+[node name="Backdrop" type="ColorRect" parent="Canvas/_root/Pause Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(0, 0, 0, 0.191)
+color = Color(1, 1, 1, 1)
+metadata/ulayer = 5
+
+[node name="Sound Button" type="TextureRect" parent="Canvas/_root/Pause Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(-83.51264, -28.778004)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -115.51264
+offset_right = -51.51264
+offset_top = -3.221996
+offset_bottom = 60.778004
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("72")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Pause Screen/Sound Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.81
+offset_right = -2.81
+offset_top = 5.0
+offset_bottom = 5.0
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("72")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UISoundButton" type="Node" parent="Canvas/_root/Pause Screen/Sound Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("73")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = []
+m_DisabledSoundSprite = ExtResource("74")
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Pause Screen/Sound Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Home Button" type="TextureRect" parent="Canvas/_root/Pause Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(83.51264, -28.778004)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 51.51264
+offset_right = 115.51264
+offset_top = -3.221996
+offset_bottom = 60.778004
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("75")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Pause Screen/Home Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.09
+offset_right = 2.09
+offset_top = 4.33
+offset_bottom = 4.33
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("75")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Pause Screen/Home Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = []
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Pause Screen/Home Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Exit Button" type="TextureRect" parent="Canvas/_root/Pause Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(0.0, -134.0)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_right = 32.0
+offset_top = 102.0
+offset_bottom = 166.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("76")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Pause Screen/Exit Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = 5.03
+offset_bottom = 5.03
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("76")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Pause Screen/Exit Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = []
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Pause Screen/Exit Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Resume Button" type="TextureRect" parent="Canvas/_root/Pause Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(128.0, 128.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_right = 64.0
+offset_top = -64.0
+offset_bottom = 64.0
+scale = Vector2(1.002087, 1.002087)
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("77")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Pause Screen/Resume Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = 7.2
+offset_bottom = 7.2
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("77")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Pause Screen/Resume Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = []
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Pause Screen/Resume Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Pause Screen"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Pause Screen.json"
+libraries = {
+"": ExtResource("78")
+}
+update_mode = 2
+enabled = true
+
+[node name="End Screen" type="Control" parent="Canvas/_root"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 5
+
+[node name="CanvasGroup" type="Node" parent="Canvas/_root/End Screen"]
+script = ExtResource("53")
+alpha = 1.0
+interactable = true
+blocks_raycasts = true
+ignore_parent_groups = false
+metadata/ucomp = true
+
+[node name="EndScreen" type="Node" parent="Canvas/_root/End Screen" node_paths=PackedStringArray("m_Animator", "m_CanvasGroup", "ResetButton", "HomeButton", "ExitButton")]
+script = ExtResource("79")
+ScreenInfo = 2
+m_Animator = NodePath("../Animator")
+m_CanvasGroup = NodePath("../CanvasGroup")
+ResetButton = NodePath("../Reset Button/UIButton")
+HomeButton = NodePath("../Home Button/UIButton")
+ExitButton = NodePath("../Exit Button/UIButton")
+enabled = true
+metadata/ucomp = true
+
+[node name="Backdrop" type="ColorRect" parent="Canvas/_root/End Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(0, 0, 0, 0.191)
+color = Color(1, 1, 1, 1)
+metadata/ulayer = 5
+
+[node name="Home Button" type="TextureRect" parent="Canvas/_root/End Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(64.0, -130.0)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_right = 96.0
+offset_top = 98.0
+offset_bottom = 162.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("75")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/End Screen/Home Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.09
+offset_right = 2.09
+offset_top = 4.33
+offset_bottom = 4.33
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("75")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/End Screen/Home Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = []
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/End Screen/Home Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Exit Button" type="TextureRect" parent="Canvas/_root/End Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(-64.0, -130.0)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_right = -32.0
+offset_top = 98.0
+offset_bottom = 162.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("76")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/End Screen/Exit Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.81
+offset_right = -2.81
+offset_top = 5.0
+offset_bottom = 5.0
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("76")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/End Screen/Exit Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = []
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/End Screen/Exit Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Reset Button" type="TextureRect" parent="Canvas/_root/End Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(128.0, 128.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_right = 64.0
+offset_top = -64.0
+offset_bottom = 64.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("80")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/End Screen/Reset Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = 7.2
+offset_bottom = 7.2
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("80")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/End Screen/Reset Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = []
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/End Screen/Reset Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/End Screen"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/End Screen.json"
+libraries = {
+"": ExtResource("81")
+}
+update_mode = 2
+enabled = true
+
+[node name="Start Screen" type="Control" parent="Canvas/_root"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 5
+
+[node name="CanvasGroup" type="Node" parent="Canvas/_root/Start Screen"]
+script = ExtResource("53")
+alpha = 1.0
+interactable = true
+blocks_raycasts = true
+ignore_parent_groups = false
+metadata/ucomp = true
+
+[node name="StartScreen" type="Node" parent="Canvas/_root/Start Screen" node_paths=PackedStringArray("m_Animator", "m_CanvasGroup", "PlayButton", "HelpButton", "InfoButton", "ExitButton")]
+script = ExtResource("82")
+ScreenInfo = 1
+m_Animator = NodePath("../Animator")
+m_CanvasGroup = NodePath("../CanvasGroup")
+PlayButton = NodePath("../Play Button/UIButton")
+HelpButton = NodePath("../Help Button/UIButton")
+InfoButton = NodePath("../Info Button/UIButton")
+ExitButton = NodePath("../Exit Button/UIButton")
+enabled = true
+metadata/ucomp = true
+
+[node name="Backdrop" type="ColorRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 0
+material = ExtResource("83")
+color = Color(1, 1, 1, 1)
+metadata/ulayer = 5
+
+[node name="Share Button" type="TextureRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(64.0, -149.69)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_right = 96.0
+offset_top = 117.69
+offset_bottom = 181.69
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("84")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Start Screen/Share Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.09
+offset_right = 2.09
+offset_top = 4.33
+offset_bottom = 4.33
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("84")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Start Screen/Share Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 3, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = [{"target": NodePath("../UIShareButtons"), "method": "Toggle", "mode": 1, "arg": null, "state": 2}]
+enabled = true
+metadata/ucomp = true
+
+[node name="UIShareButtons" type="Node" parent="Canvas/_root/Start Screen/Share Button" node_paths=PackedStringArray("m_ShareBackground")]
+script = ExtResource("85")
+m_ShareBackground = NodePath("../../Share Buttons Background/Animator")
+m_ShareButtons = [NodePath("../../Share Google Plus Button/Animator"), NodePath("../../Share Twitter Button/Animator"), NodePath("../../Share Facebook Button/Animator")]
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Start Screen/Share Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Share Buttons Background" type="TextureRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(101.3, -149.69)
+size_delta = Vector2(256.0, 64.0)
+pivot = Vector2(0.0, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 101.3
+offset_right = 357.3
+offset_top = 117.69
+offset_bottom = 181.69
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(0.257353, 0.257353, 0.257353, 0.741)
+texture = ExtResource("86")
+expand_mode = 1
+stretch_mode = 5
+metadata/ulayer = 5
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Start Screen/Share Buttons Background"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Share Buttons Background.json"
+libraries = {
+"": ExtResource("87")
+}
+update_mode = 2
+enabled = true
+
+[node name="Share Google Plus Button" type="TextureRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(148.80005, -149.69)
+size_delta = Vector2(52.799988, 52.799988)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 122.400056
+offset_right = 175.200044
+offset_top = 123.290006
+offset_bottom = 176.089994
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("88")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Start Screen/Share Google Plus Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.81
+offset_right = -2.81
+offset_top = 5.0
+offset_bottom = 5.0
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("88")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Start Screen/Share Google Plus Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 3, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = [{"target": NodePath("../../../../../Managers/Game Manager/GameManager"), "method": "ShareOnGooglePlus", "mode": 1, "arg": null, "state": 2}]
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Start Screen/Share Google Plus Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Share Button.json"
+libraries = {
+"": ExtResource("89")
+}
+update_mode = 2
+enabled = true
+
+[node name="Share Twitter Button" type="TextureRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(232.0, -149.69)
+size_delta = Vector2(52.799988, 52.799988)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 205.600006
+offset_right = 258.399994
+offset_top = 123.290006
+offset_bottom = 176.089994
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("90")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Start Screen/Share Twitter Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.81
+offset_right = -2.81
+offset_top = 5.0
+offset_bottom = 5.0
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("90")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Start Screen/Share Twitter Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 3, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = [{"target": NodePath("../../../../../Managers/Game Manager/GameManager"), "method": "ShareOnTwitter", "mode": 1, "arg": null, "state": 2}]
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Start Screen/Share Twitter Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Share Button.json"
+libraries = {
+"": ExtResource("89")
+}
+update_mode = 2
+enabled = true
+
+[node name="Share Facebook Button" type="TextureRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(313.9, -149.69)
+size_delta = Vector2(52.799988, 52.799988)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 287.500006
+offset_right = 340.299994
+offset_top = 123.290006
+offset_bottom = 176.089994
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("91")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Start Screen/Share Facebook Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.81
+offset_right = -2.81
+offset_top = 5.0
+offset_bottom = 5.0
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("91")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Start Screen/Share Facebook Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 3, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = [{"target": NodePath("../../../../../Managers/Game Manager/GameManager"), "method": "ShareOnFacebook", "mode": 1, "arg": null, "state": 2}]
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Start Screen/Share Facebook Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Share Button.json"
+libraries = {
+"": ExtResource("89")
+}
+update_mode = 2
+enabled = true
+
+[node name="Exit Button" type="TextureRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(-64.0, -149.69)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_right = -32.0
+offset_top = 117.69
+offset_bottom = 181.69
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("76")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Start Screen/Exit Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.81
+offset_right = -2.81
+offset_top = 5.0
+offset_bottom = 5.0
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("76")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Start Screen/Exit Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = []
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Start Screen/Exit Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Info Button" type="TextureRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(140.0, -55.0)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 108.0
+offset_right = 172.0
+offset_top = 23.0
+offset_bottom = 87.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("92")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Start Screen/Info Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.09
+offset_right = 2.09
+offset_top = 4.33
+offset_bottom = 4.33
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("92")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Start Screen/Info Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = [{"target": NodePath("../../../../../Managers/UI Manager/UIManager"), "method": "OpenWindow", "mode": 2, "arg": NodePath("../../../Windows/Info Window/UIWindow"), "state": 2}]
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Start Screen/Info Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Help Button" type="TextureRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(-140.0, -55.0)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -172.0
+offset_right = -108.0
+offset_top = 23.0
+offset_bottom = 87.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("93")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Start Screen/Help Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.81
+offset_right = -2.81
+offset_top = 5.0
+offset_bottom = 5.0
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("93")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Start Screen/Help Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = [{"target": NodePath("../../../../../Managers/UI Manager/UIManager"), "method": "OpenWindow", "mode": 2, "arg": NodePath("../../../Windows/Help Window/UIWindow"), "state": 2}]
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Start Screen/Help Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Play Button" type="TextureRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(0.0, -30.0)
+size_delta = Vector2(128.0, 128.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_right = 64.0
+offset_top = -34.0
+offset_bottom = 94.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("94")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Start Screen/Play Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = 7.2
+offset_bottom = 7.2
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("94")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Start Screen/Play Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 0, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = []
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Start Screen/Play Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Logo Image" type="TextureRect" parent="Canvas/_root/Start Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(-6e-06, 125.0)
+size_delta = Vector2(350.0, 350.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -175.000006
+offset_right = 174.999994
+offset_top = -300.0
+offset_bottom = 50.0
+focus_mode = 0
+mouse_filter = 2
+texture = ExtResource("95")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Start Screen"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Start Screen.json"
+libraries = {
+"": ExtResource("96")
+}
+update_mode = 2
+enabled = true
+
+[node name="Windows" type="Control" parent="Canvas/_root"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 5
+
+[node name="Help Window" type="Control" parent="Canvas/_root/Windows"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 5
+
+[node name="CanvasGroup" type="Node" parent="Canvas/_root/Windows/Help Window"]
+script = ExtResource("53")
+alpha = 1.0
+interactable = false
+blocks_raycasts = false
+ignore_parent_groups = false
+metadata/ucomp = true
+
+[node name="UIWindow" type="Node" parent="Canvas/_root/Windows/Help Window" node_paths=PackedStringArray("m_Animator", "m_CanvasGroup")]
+script = ExtResource("97")
+m_Animator = NodePath("../Animator")
+m_CanvasGroup = NodePath("../CanvasGroup")
+m_OnOpened = []
+m_OnClosed = []
+m_OnOpen = []
+m_OnClose = []
+m_Open = false
+enabled = true
+metadata/ucomp = true
+
+[node name="Background" type="NinePatchRect" parent="Canvas/_root/Windows/Help Window"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(400.0, 350.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_right = 200.0
+offset_top = -175.0
+offset_bottom = 175.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("86")
+region_rect = Rect2(0.0, 0.0, 512.0, 128.0)
+patch_margin_left = 40
+patch_margin_right = 40
+patch_margin_top = 40
+patch_margin_bottom = 40
+metadata/ulayer = 5
+
+[node name="Shadow" type="NinePatchRect" parent="Canvas/_root/Windows/Help Window/Background"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = 10.0
+offset_bottom = 10.0
+self_modulate = Color(0.0, 0.0, 0.0, 0.294)
+metadata/ushadow = true
+texture = ExtResource("86")
+region_rect = Rect2(0.0, 0.0, 512.0, 128.0)
+patch_margin_left = 40
+patch_margin_right = 40
+patch_margin_top = 40
+patch_margin_bottom = 40
+
+[node name="Key Image" type="TextureRect" parent="Canvas/_root/Windows/Help Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(-129.79999, 111.0)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -161.79999
+offset_right = -97.79999
+offset_top = -143.0
+offset_bottom = -79.0
+scale = Vector2(-1.0, 1.0)
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("98")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Key Image 2" type="TextureRect" parent="Canvas/_root/Windows/Help Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(-61.0, 111.0)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -93.0
+offset_right = -29.0
+offset_top = -143.0
+offset_bottom = -79.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("98")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Text" type="Label" parent="Canvas/_root/Windows/Help Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(124.99997, 118.0)
+size_delta = Vector2(61.399994, 50.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 94.299973
+offset_right = 155.699967
+offset_top = -143.0
+offset_bottom = -93.0
+scale = Vector2(0.999964, 0.999964)
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(0.270588, 0.282353, 0.301961, 1)
+theme_override_fonts/font = ExtResource("59")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 0
+vertical_alignment = 1
+text = "Run"
+autowrap_mode = 3
+metadata/ulayer = 5
+
+[node name="Key Image 3" type="TextureRect" parent="Canvas/_root/Windows/Help Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(-97.8, 7.0)
+size_delta = Vector2(128.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -161.8
+offset_right = -33.8
+offset_top = -39.0
+offset_bottom = 25.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("99")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Text" type="Label" parent="Canvas/_root/Windows/Help Window/Background/Key Image 3"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(-1.5e-05, 7.1)
+size_delta = Vector2(0.0, -14.21)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = -1.5e-05
+offset_right = -1.5e-05
+offset_top = 0.005
+offset_bottom = -14.205
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(0.270588, 0.282353, 0.301961, 1)
+theme_override_fonts/font = ExtResource("59")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Space"
+autowrap_mode = 3
+metadata/ulayer = 5
+
+[node name="Key Image 2 2" type="TextureRect" parent="Canvas/_root/Windows/Help Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(3.0, 7.0)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -29.0
+offset_right = 35.0
+offset_top = -39.0
+offset_bottom = 25.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("100")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Text 2" type="Label" parent="Canvas/_root/Windows/Help Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(130.55, 14.0)
+size_delta = Vector2(72.51, 50.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 94.295
+offset_right = 166.805
+offset_top = -39.0
+offset_bottom = 11.0
+scale = Vector2(0.999947, 0.999947)
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(0.270588, 0.282353, 0.301961, 1)
+theme_override_fonts/font = ExtResource("59")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 0
+vertical_alignment = 1
+text = "Jump"
+autowrap_mode = 3
+metadata/ulayer = 5
+
+[node name="Key Image 4" type="TextureRect" parent="Canvas/_root/Windows/Help Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(-100.8, -105.0)
+size_delta = Vector2(128.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -164.8
+offset_right = -36.8
+offset_top = 73.0
+offset_bottom = 137.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("99")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Text" type="Label" parent="Canvas/_root/Windows/Help Window/Background/Key Image 4"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(-1.5e-05, 7.1)
+size_delta = Vector2(0.0, -14.21)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = -1.5e-05
+offset_right = -1.5e-05
+offset_top = 0.005
+offset_bottom = -14.205
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(0.270588, 0.282353, 0.301961, 1)
+theme_override_fonts/font = ExtResource("59")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Shift"
+autowrap_mode = 3
+metadata/ulayer = 5
+
+[node name="Text 3" type="Label" parent="Canvas/_root/Windows/Help Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(125.0, -102.0)
+size_delta = Vector2(61.399994, 50.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 94.300003
+offset_right = 155.699997
+offset_top = 77.0
+offset_bottom = 127.0
+scale = Vector2(0.999974, 0.999974)
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(0.270588, 0.282353, 0.301961, 1)
+theme_override_fonts/font = ExtResource("59")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 0
+vertical_alignment = 1
+text = "Roll"
+autowrap_mode = 3
+metadata/ulayer = 5
+
+[node name="Close Button" type="TextureRect" parent="Canvas/_root/Windows/Help Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(1.0, 1.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(-12.300003, -12.000015)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = -44.300003
+offset_right = 19.699997
+offset_top = -19.999985
+offset_bottom = 44.000015
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("101")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Windows/Help Window/Background/Close Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.09
+offset_right = 2.09
+offset_top = 4.33
+offset_bottom = 4.33
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("101")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Windows/Help Window/Background/Close Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 3, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = [{"target": NodePath("../../../../../../../Managers/UI Manager/UIManager"), "method": "CloseActiveWindow", "mode": 1, "arg": null, "state": 2}]
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Windows/Help Window/Background/Close Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Windows/Help Window"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Window.json"
+libraries = {
+"": ExtResource("102")
+}
+update_mode = 2
+enabled = true
+
+[node name="Info Window" type="Control" parent="Canvas/_root/Windows"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(-0.000244, -0.000183)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = -0.000244
+offset_right = -0.000244
+offset_top = 0.000183
+offset_bottom = 0.000183
+scale = Vector2(0.999991, 0.999991)
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 5
+
+[node name="CanvasGroup" type="Node" parent="Canvas/_root/Windows/Info Window"]
+script = ExtResource("53")
+alpha = 1.0
+interactable = false
+blocks_raycasts = false
+ignore_parent_groups = false
+metadata/ucomp = true
+
+[node name="UIWindow" type="Node" parent="Canvas/_root/Windows/Info Window" node_paths=PackedStringArray("m_Animator", "m_CanvasGroup")]
+script = ExtResource("97")
+m_Animator = NodePath("../Animator")
+m_CanvasGroup = NodePath("../CanvasGroup")
+m_OnOpened = []
+m_OnClosed = []
+m_OnOpen = []
+m_OnClose = []
+m_Open = false
+enabled = true
+metadata/ucomp = true
+
+[node name="Background" type="NinePatchRect" parent="Canvas/_root/Windows/Info Window"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(700.0, 350.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_right = 350.0
+offset_top = -175.0
+offset_bottom = 175.0
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(0.137255, 0.262745, 0.309804, 1)
+texture = ExtResource("86")
+region_rect = Rect2(0.0, 0.0, 512.0, 128.0)
+patch_margin_left = 40
+patch_margin_right = 40
+patch_margin_top = 40
+patch_margin_bottom = 40
+metadata/ulayer = 5
+
+[node name="Shadow" type="NinePatchRect" parent="Canvas/_root/Windows/Info Window/Background"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = 10.0
+offset_bottom = 10.0
+self_modulate = Color(0.0, 0.0, 0.0, 0.294)
+metadata/ushadow = true
+texture = ExtResource("86")
+region_rect = Rect2(0.0, 0.0, 512.0, 128.0)
+patch_margin_left = 40
+patch_margin_right = 40
+patch_margin_top = 40
+patch_margin_bottom = 40
+
+[node name="Logo" type="TextureRect" parent="Canvas/_root/Windows/Info Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(2.5e-05, 0.0)
+size_delta = Vector2(512.0, 256.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -255.999975
+offset_right = 256.000025
+offset_top = -128.0
+offset_bottom = 128.0
+scale = Vector2(0.999895, 0.999895)
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("103")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Close Button" type="TextureRect" parent="Canvas/_root/Windows/Info Window/Background"]
+script = ExtResource("51")
+anchor_min = Vector2(1.0, 1.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(-16.899994, -13.899963)
+size_delta = Vector2(64.0, 64.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = -48.899994
+offset_right = 15.100006
+offset_top = -18.100037
+offset_bottom = 45.899963
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("101")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Windows/Info Window/Background/Close Button"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.09
+offset_right = 2.09
+offset_top = 4.33
+offset_bottom = 4.33
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("101")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UIButton" type="Node" parent="Canvas/_root/Windows/Info Window/Background/Close Button" node_paths=PackedStringArray("m_TargetGraphic")]
+script = ExtResource("64")
+m_Navigation = {"m_Mode": 3, "m_WrapAround": 0, "m_SelectOnUp": null, "m_SelectOnDown": null, "m_SelectOnLeft": null, "m_SelectOnRight": null}
+m_Transition = 3
+m_Colors = {"m_NormalColor": Color(1, 1, 1, 1), "m_HighlightedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_PressedColor": Color(0.784314, 0.784314, 0.784314, 1), "m_SelectedColor": Color(0.960784, 0.960784, 0.960784, 1), "m_DisabledColor": Color(0.784314, 0.784314, 0.784314, 0.501961), "m_ColorMultiplier": 1, "m_FadeDuration": 0.1}
+m_SpriteState = {"m_HighlightedSprite": null, "m_PressedSprite": null, "m_SelectedSprite": null, "m_DisabledSprite": null}
+m_AnimationTriggers = {"m_NormalTrigger": "Normal", "m_HighlightedTrigger": "Highlighted", "m_PressedTrigger": "Pressed", "m_SelectedTrigger": "Highlighted", "m_DisabledTrigger": "Disabled"}
+m_Interactable = 1
+m_TargetGraphic = NodePath("..")
+m_OnClick = [{"target": NodePath("../../../../../../../Managers/UI Manager/UIManager"), "method": "CloseActiveWindow", "mode": 1, "arg": null, "state": 2}]
+enabled = true
+metadata/ucomp = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Windows/Info Window/Background/Close Button"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Normal Button.json"
+libraries = {
+"": ExtResource("65")
+}
+update_mode = 2
+enabled = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Windows/Info Window"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Window.json"
+libraries = {
+"": ExtResource("102")
+}
+update_mode = 2
+enabled = true
+
+[node name="Loading Screen" type="Control" parent="Canvas/_root"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+scale = Vector2(1.000055, 1.000055)
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 5
+
+[node name="CanvasGroup" type="Node" parent="Canvas/_root/Loading Screen"]
+script = ExtResource("53")
+alpha = 1.0
+interactable = true
+blocks_raycasts = true
+ignore_parent_groups = false
+metadata/ucomp = true
+
+[node name="LoadingScreen" type="Node" parent="Canvas/_root/Loading Screen" node_paths=PackedStringArray("m_Animator", "m_CanvasGroup")]
+script = ExtResource("104")
+ScreenInfo = 0
+m_Animator = NodePath("../Animator")
+m_CanvasGroup = NodePath("../CanvasGroup")
+enabled = true
+metadata/ucomp = true
+
+[node name="Pattern" type="Control" parent="Canvas/_root/Loading Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 2
+metadata/ulayer = 5
+
+[node name="UIImageRandom" type="Node" parent="Canvas/_root/Loading Screen/Pattern" node_paths=PackedStringArray("m_ColorImage", "m_PatternImage")]
+script = ExtResource("105")
+m_RandomItems = [{"color": Color(0.552941, 0.988235, 0.552941, 0.823529), "sprite": ExtResource("106")}, {"color": Color(0.266667, 0.266667, 0.266667, 0.235294), "sprite": ExtResource("107")}, {"color": Color(1, 0.92549, 0.701961, 0.627451), "sprite": ExtResource("108")}, {"color": Color(0.776471, 0.196078, 0.196078, 0.431373), "sprite": ExtResource("109")}]
+m_ColorImage = NodePath("../Color Image")
+m_PatternImage = NodePath("../Pattern Image")
+enabled = true
+metadata/ucomp = true
+
+[node name="Color Image" type="ColorRect" parent="Canvas/_root/Loading Screen/Pattern"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(0.776471, 0.196078, 0.196078, 1)
+color = Color(1, 1, 1, 1)
+metadata/ulayer = 5
+
+[node name="Pattern Image" type="NinePatchRect" parent="Canvas/_root/Loading Screen/Pattern"]
+script = ExtResource("51")
+anchor_min = Vector2(0.0, 0.0)
+anchor_max = Vector2(1.0, 1.0)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(0.0, 0.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -0.0
+offset_bottom = -0.0
+focus_mode = 0
+mouse_filter = 0
+self_modulate = Color(1, 1, 1, 0.431373)
+texture = ExtResource("109")
+region_rect = Rect2(0.0, 0.0, 172.0, 126.0)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+metadata/ulayer = 5
+
+[node name="Loading Image" type="TextureRect" parent="Canvas/_root/Loading Screen"]
+script = ExtResource("51")
+anchor_min = Vector2(0.5, 0.5)
+anchor_max = Vector2(0.5, 0.5)
+anchored_position = Vector2(0.0, 0.0)
+size_delta = Vector2(128.0, 128.0)
+pivot = Vector2(0.5, 0.5)
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_right = 64.0
+offset_top = -64.0
+offset_bottom = 64.0
+focus_mode = 0
+mouse_filter = 0
+texture = ExtResource("110")
+expand_mode = 1
+stretch_mode = 0
+metadata/ulayer = 5
+
+[node name="Shadow" type="TextureRect" parent="Canvas/_root/Loading Screen/Loading Image"]
+show_behind_parent = true
+mouse_filter = 2
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.27
+offset_right = -7.27
+offset_top = 9.36
+offset_bottom = 9.36
+self_modulate = Color(0.0, 0.0, 0.0, 0.203)
+metadata/ushadow = true
+texture = ExtResource("110")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Loading Screen/Loading Image"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Loading Image.json"
+libraries = {
+"": ExtResource("111")
+}
+update_mode = 2
+enabled = true
+
+[node name="Animator" type="AnimationPlayer" parent="Canvas/_root/Loading Screen"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Loading Screen.json"
+libraries = {
+"": ExtResource("112")
+}
+update_mode = 2
+enabled = true
+
+[node name="EventSystem" type="Node2D" parent="."]
+metadata/ulayer = 0
+
+[node name="ObjectPool" type="Node2D" parent="."]
+position = Vector2(2529.008, -2149.827)
+metadata/ulayer = 9
+
+[node name="ObjectPool" type="Node" parent="ObjectPool"]
+script = ExtResource("113")
+m_pools = [{"m_tag": 2, "m_prefab": ExtResource("114"), "m_size": 20}]
+enabled = true
+metadata/ucomp = true
+
+[node name="RedRunner" type="RigidBody2D" parent="." groups=["tag:Player"]]
+position = Vector2(724.0, -1259.0)
+collision_layer = 1024
+collision_mask = 4294964223
+mass = 1.0
+gravity_scale = 1.5
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+lock_rotation = true
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+physics_material_override = SubResource("PhysicsMaterial_3")
+metadata/ulayer = 10
+metadata/uwatch = true
+
+[node name="_v" type="Node2D" parent="RedRunner"]
+
+[node name="RedCharacter" type="Node" parent="RedRunner" node_paths=PackedStringArray("m_Rigidbody2D", "m_Collider2D", "m_Animator", "m_GroundCheck", "m_RunParticleSystem", "m_JumpParticleSystem", "m_Skeleton", "m_MainAudioSource", "m_FootstepAudioSource", "m_JumpAndGroundedAudioSource")]
+script = ExtResource("115")
+m_MaxRunSpeed = 9.0
+m_RunSmoothTime = 5.0
+m_RunSpeed = 4.5
+m_WalkSpeed = 1.75
+m_JumpStrength = 12.0
+m_Actions = ["Left Punch", "Left Punch", "Right Punch", "Kick"]
+m_CurrentActionIndex = 0
+m_Rigidbody2D = NodePath("..")
+m_Collider2D = NodePath("../CapsuleCollider")
+m_Animator = NodePath("../Animator")
+m_GroundCheck = NodePath("../_v/Ground Check/GroundCheck")
+m_RunParticleSystem = NodePath("../_v/Run Particle System")
+m_JumpParticleSystem = NodePath("../_v/Jump Particle System")
+m_WaterParticleSystem = ExtResource("116")
+m_BloodParticleSystem = ExtResource("117")
+m_Skeleton = NodePath("../Skeleton")
+m_RollSpeed = 8.0
+m_RollDuration = 0.4
+m_RollCooldown = 0.8
+m_MainAudioSource = NodePath("../_v/Main Audio Source/AudioSource")
+m_FootstepAudioSource = NodePath("../_v/Footstep Audio Source/AudioSource")
+m_JumpAndGroundedAudioSource = NodePath("../_v/Jump & Land Audio Source/AudioSource")
+m_OnCharacterDead = [{"target": NodePath("../../Managers/UI Manager/UIManager"), "method": "OpenScreen", "mode": 2, "arg": null, "state": 2}]
+enabled = true
+metadata/ucomp = true
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="RedRunner"]
+shape = SubResource("CapsuleShape2D_4")
+position = Vector2(1.114106, 6.771249)
+metadata/ushape = true
+
+[node name="Skeleton" type="Node" parent="RedRunner" node_paths=PackedStringArray("m_Body", "m_RightFoot", "m_LeftFoot", "m_RightHand", "m_LeftHand", "m_RightArm", "m_LeftArm", "m_LeftEye", "m_RightEye")]
+script = ExtResource("118")
+m_Body = NodePath("../_v/Body")
+m_RightFoot = NodePath("../_v/Right Foot")
+m_LeftFoot = NodePath("../_v/Left Foot")
+m_RightHand = NodePath("../_v/Body/_v/Right Arm/_v/Right Hand")
+m_LeftHand = NodePath("../_v/Body/_v/Left Arm/_v/Left Hand")
+m_RightArm = NodePath("../_v/Body/_v/Right Arm")
+m_LeftArm = NodePath("../_v/Body/_v/Left Arm")
+m_LeftEye = NodePath("../_v/Body/_v/Left Eye")
+m_RightEye = NodePath("../_v/Body/_v/Right Eye")
+m_IsActive = false
+enabled = true
+metadata/ucomp = true
+
+[node name="Body" type="RigidBody2D" parent="RedRunner/_v" groups=["tag:Player"]]
+position = Vector2(0.0, -2.367915)
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_3")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="_v" type="Node2D" parent="RedRunner/_v/Body"]
+
+[node name="SpriteRenderer" type="Sprite2D" parent="RedRunner/_v/Body"]
+z_index = 403
+z_as_relative = false
+texture = ExtResource("119")
+
+[node name="CircleCollider" type="CollisionShape2D" parent="RedRunner/_v/Body"]
+shape = SubResource("CircleShape2D_5")
+metadata/ushape = true
+
+[node name="Left Eye" type="Sprite2D" parent="RedRunner/_v/Body/_v" groups=["tag:Player"]]
+position = Vector2(41.1, -16.3)
+z_index = 404
+z_as_relative = false
+texture = ExtResource("120")
+metadata/ulayer = 10
+
+[node name="Right Eye" type="Sprite2D" parent="RedRunner/_v/Body/_v" groups=["tag:Player"]]
+position = Vector2(-14.2, -16.3)
+z_index = 404
+z_as_relative = false
+texture = ExtResource("120")
+metadata/ulayer = 10
+
+[node name="Right Arm" type="RigidBody2D" parent="RedRunner/_v/Body/_v" groups=["tag:Player"]]
+position = Vector2(-55.1, 4.279011)
+rotation = 0.134879
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_3")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="_v" type="Node2D" parent="RedRunner/_v/Body/_v/Right Arm"]
+
+[node name="SpriteRenderer" type="Sprite2D" parent="RedRunner/_v/Body/_v/Right Arm"]
+z_index = 405
+z_as_relative = false
+texture = ExtResource("121")
+offset = Vector2(0.0, 12.42)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="RedRunner/_v/Body/_v/Right Arm"]
+shape = SubResource("CapsuleShape2D_6")
+position = Vector2(0.0, 12.419997)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="RedRunner/_v/Body/_v/Right Arm"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../..")
+
+[node name="Right Hand" type="RigidBody2D" parent="RedRunner/_v/Body/_v/Right Arm/_v" groups=["tag:Player"]]
+position = Vector2(0.0, 23.6)
+rotation = -0.355855
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_3")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="SpriteRenderer" type="Sprite2D" parent="RedRunner/_v/Body/_v/Right Arm/_v/Right Hand"]
+z_index = 405
+z_as_relative = false
+texture = ExtResource("122")
+offset = Vector2(0.0, 12.42)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="RedRunner/_v/Body/_v/Right Arm/_v/Right Hand"]
+shape = SubResource("CapsuleShape2D_6")
+position = Vector2(-1.2e-05, 12.419999)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="RedRunner/_v/Body/_v/Right Arm/_v/Right Hand"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../..")
+
+[node name="Left Arm" type="RigidBody2D" parent="RedRunner/_v/Body/_v" groups=["tag:Player"]]
+position = Vector2(54.1, 4.3)
+rotation = 0.000105
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_3")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="_v" type="Node2D" parent="RedRunner/_v/Body/_v/Left Arm"]
+
+[node name="SpriteRenderer" type="Sprite2D" parent="RedRunner/_v/Body/_v/Left Arm"]
+z_index = 400
+z_as_relative = false
+texture = ExtResource("123")
+offset = Vector2(0.0, 12.42)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="RedRunner/_v/Body/_v/Left Arm"]
+shape = SubResource("CapsuleShape2D_6")
+position = Vector2(0.0, 12.419973)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="RedRunner/_v/Body/_v/Left Arm"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../..")
+
+[node name="Left Hand" type="RigidBody2D" parent="RedRunner/_v/Body/_v/Left Arm/_v" groups=["tag:Player"]]
+position = Vector2(0.0, 23.6)
+rotation = -0.263824
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_3")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="SpriteRenderer" type="Sprite2D" parent="RedRunner/_v/Body/_v/Left Arm/_v/Left Hand"]
+z_index = 400
+z_as_relative = false
+texture = ExtResource("124")
+offset = Vector2(0.0, 12.42)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="RedRunner/_v/Body/_v/Left Arm/_v/Left Hand"]
+shape = SubResource("CapsuleShape2D_6")
+position = Vector2(1.8e-05, 12.419997)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="RedRunner/_v/Body/_v/Left Arm/_v/Left Hand"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../..")
+
+[node name="Right Foot" type="RigidBody2D" parent="RedRunner/_v" groups=["tag:Player"]]
+position = Vector2(-25.0, 49.3)
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_3")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="SpriteRenderer" type="Sprite2D" parent="RedRunner/_v/Right Foot"]
+z_index = 402
+z_as_relative = false
+texture = ExtResource("125")
+offset = Vector2(0.0, 11.88)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="RedRunner/_v/Right Foot"]
+shape = SubResource("CapsuleShape2D_7")
+position = Vector2(0.0, 11.879996)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="RedRunner/_v/Right Foot"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../Body")
+
+[node name="Left Foot" type="RigidBody2D" parent="RedRunner/_v" groups=["tag:Player"]]
+position = Vector2(25.0, 49.3)
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_3")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="SpriteRenderer" type="Sprite2D" parent="RedRunner/_v/Left Foot"]
+z_index = 401
+z_as_relative = false
+texture = ExtResource("126")
+offset = Vector2(0.0, 11.88)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="RedRunner/_v/Left Foot"]
+shape = SubResource("CapsuleShape2D_7")
+position = Vector2(0.0, 11.879996)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="RedRunner/_v/Left Foot"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../Body")
+
+[node name="Ground Check" type="Area2D" parent="RedRunner/_v" groups=["tag:Player"]]
+position = Vector2(0.0, 88.1)
+collision_layer = 1
+collision_mask = 4294967039
+metadata/utrigger = true
+monitorable = true
+metadata/ulayer = 0
+
+[node name="BoxCollider" type="CollisionShape2D" parent="RedRunner/_v/Ground Check"]
+shape = SubResource("RectangleShape2D_8")
+metadata/ushape = true
+metadata/utrigger_shape = true
+
+[node name="GroundCheck" type="Node" parent="RedRunner/_v/Ground Check" node_paths=PackedStringArray("m_Collider2D")]
+script = ExtResource("127")
+m_Collider2D = NodePath("../BoxCollider")
+m_RayDistance = 0.25
+enabled = true
+metadata/ucomp = true
+
+[node name="Run Particle System" type="CPUParticles2D" parent="RedRunner/_v" groups=["tag:Player"]]
+position = Vector2(0.0, 88.1)
+rotation = -1.570796
+z_index = 1000
+z_as_relative = false
+texture = ExtResource("128")
+lifetime = 1.5
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+scale_amount_min = 1.939394
+scale_amount_max = 1.939394
+gravity = Vector2(0, 0.0)
+scale_amount_curve = SubResource("Curve_9")
+amount = 15
+one_shot = true
+emitting = false
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(5.0, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 1.0
+metadata/ucomp = true
+metadata/ulayer = 10
+
+[node name="Jump Particle System" type="CPUParticles2D" parent="RedRunner/_v" groups=["tag:Player"]]
+position = Vector2(0.699997, 88.100004)
+z_index = 1000
+z_as_relative = false
+texture = ExtResource("128")
+lifetime = 0.5
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 1.939394
+scale_amount_max = 1.939394
+gravity = Vector2(0, -98.1)
+scale_amount_curve = SubResource("Curve_10")
+amount = 8
+explosiveness = 1.0
+one_shot = true
+emitting = false
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(63.89171, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 1.0
+metadata/ucomp = true
+metadata/ulayer = 10
+
+[node name="Main Audio Source" type="Node2D" parent="RedRunner/_v"]
+metadata/ulayer = 10
+
+[node name="AudioSource" type="AudioStreamPlayer2D" parent="RedRunner/_v/Main Audio Source"]
+script = ExtResource("44")
+metadata/ucomp = true
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+max_distance = 50000.0
+attenuation = 2.0
+
+[node name="Footstep Audio Source" type="Node2D" parent="RedRunner/_v"]
+metadata/ulayer = 10
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="RedRunner/_v/Footstep Audio Source"]
+script = ExtResource("44")
+metadata/ucomp = true
+volume = 0.5
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="Jump & Land Audio Source" type="Node2D" parent="RedRunner/_v" groups=["tag:Player"]]
+metadata/ulayer = 10
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="RedRunner/_v/Jump & Land Audio Source"]
+script = ExtResource("44")
+metadata/ucomp = true
+volume = 0.5
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="Animator" type="AnimationPlayer" parent="RedRunner"]
+script = ExtResource("57")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/RedRunner.json"
+libraries = {
+"": ExtResource("129")
+}
+update_mode = 1
+enabled = true

@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Background/Block_2.png" id="1"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/TerrainGeneration/BackgroundBlock.gd" id="2"]
+
+[node name="Block_2" type="Node2D"]
+position = Vector2(-16820.0, 4500.0)
+metadata/ulayer = 11
+metadata/uz = 80.0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="."]
+z_index = -1198
+z_as_relative = false
+texture = ExtResource("1")
+offset = Vector2(516.285574, -1024.0)
+scale = Vector2(3.966797, 3.966797)
+
+[node name="BackgroundBlock" type="Node" parent="."]
+script = ExtResource("2")
+m_Width = 100.0
+m_Probability = 1.0
+m_MinWidth = 150.0
+m_MaxWidth = 250.0
+enabled = true
+metadata/ucomp = true

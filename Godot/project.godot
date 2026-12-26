@@ -1,0 +1,39 @@
+; Engine configuration file.
+; EXP-0078：RedRunner（Unity 6）整款迁移到 Godot 4.8。
+; 渲染器默认 Mobile；要出 Compatibility 包时把 [rendering] 里两行 rendering_method 改成 "gl_compatibility"
+; （tools/godot_apk_port.sh compat 会自动改），其余设置两种渲染器通用。
+config_version=5
+
+[application]
+config/name="RedRunner Godot"
+run/main_scene="res://converted/scenes/Play.tscn"
+config/features=PackedStringArray("4.8", "Mobile")
+config/icon="res://assets/Sprites/RedRunner/Icons/Icon_128.png"
+
+[autoload]
+
+U="*res://scripts/u/u.gd"
+Bench="*res://scripts/bench/bench.gd"
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/handheld/orientation=6
+window/vsync/vsync_mode=1
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[physics]
+common/physics_ticks_per_second=50
+; Unity Maximum Allowed Timestep 0.3333 秒 = 50Hz 下最多 17 步
+common/max_physics_steps_per_frame=17
+common/physics_interpolation=true
+2d/default_gravity=981.0
+2d/default_linear_damp=0.0
+2d/default_angular_damp=0.0
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+textures/canvas_textures/default_texture_filter=1

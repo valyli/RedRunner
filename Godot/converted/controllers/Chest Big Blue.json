@@ -1,0 +1,69 @@
+{
+ "params": [
+  {
+   "name": "Open",
+   "type": 4,
+   "default": false
+  }
+ ],
+ "layers": [
+  {
+   "name": "Base Layer",
+   "default": "Empty State",
+   "states": {
+    "Empty State": {
+     "motion": null,
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Open",
+       "conds": [
+        [
+         1,
+         "Open",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.75,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Open": {
+     "motion": "Open",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Empty State",
+       "conds": [
+        [
+         2,
+         "Open",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.3333333,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    }
+   },
+   "any": [],
+   "weight": 0.0
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Water/Water Drop.png" id="1"]
+
+[sub_resource type="Curve" id="Curve_1"]
+_data = [Vector2(0.0, 1.0), -1.0, -1.0, 0, 0, Vector2(1.0, 0.0), -1.0, -1.0, 0, 0]
+point_count = 2
+
+[node name="Blood Particle System" type="CPUParticles2D"]
+position = Vector2(-4.0, 306.0)
+z_index = 1000
+z_as_relative = false
+texture = ExtResource("1")
+lifetime = 3.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+scale_amount_min = 0.5
+scale_amount_max = 1.0
+gravity = Vector2(0, 981.0)
+color = Color(0.937255, 0.329412, 0.309804, 1)
+scale_amount_curve = SubResource("Curve_1")
+amount = 8
+explosiveness = 1.0
+one_shot = true
+emitting = false
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 100.0
+direction = Vector2(1, 0)
+spread = 180.0
+metadata/ucollide = [0.5, 0.5, 1.0, 4294967279]
+metadata/uplay = true
+metadata/uduration = 3.0
+metadata/ucomp = true
+metadata/ulayer = 4

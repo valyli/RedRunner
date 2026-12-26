@@ -1,0 +1,49 @@
+[gd_resource type="AnimationLibrary" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Enemies/Mace Smile/Mace Smile_0.tres" id="1"]
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Enemies/Mace Smile/Mace Smile_1.tres" id="2"]
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Enemies/Mace Smile/Mace Smile_2.tres" id="3"]
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Enemies/Mace Smile/Mace Smile_3.tres" id="4"]
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Enemies/Mace Smile/Mace Smile_4.tres" id="5"]
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Enemies/Mace Smile/Mace Smile_5.tres" id="6"]
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Enemies/Mace Smile/Mace Smile_6.tres" id="7"]
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Enemies/Mace Smile/Mace Smile_7.tres" id="8"]
+[ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Enemies/Mace Smile/Mace Smile_8.tres" id="9"]
+
+[sub_resource type="Animation" id="Animation_1"]
+resource_name = "Smile"
+length = 0.75
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Smile:offset")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(0.0, -3.5), Vector2(0.0, -4.5), Vector2(0.0, -6.0), Vector2(0.0, -9.0), Vector2(0.0, -12.0), Vector2(0.0, -15.0), Vector2(0.0, -18.0), Vector2(0.0, -20.5), Vector2(0.0, -23.0)]}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Smile:texture")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0.0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")]}
+
+[sub_resource type="Animation" id="Animation_2"]
+resource_name = "Default"
+length = 1.0
+step = 0.016667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Smile:offset")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0.0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(0, 0)]}
+
+[resource]
+_data = {
+&"Smile": SubResource("Animation_1"),
+&"Default": SubResource("Animation_2")
+}

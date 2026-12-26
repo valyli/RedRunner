@@ -1,0 +1,615 @@
+{
+ "params": [
+  {
+   "name": "VelocityX",
+   "type": 1,
+   "default": 0.0
+  },
+  {
+   "name": "VelocityY",
+   "type": 1,
+   "default": 0.0
+  },
+  {
+   "name": "IsGrounded",
+   "type": 4,
+   "default": false
+  },
+  {
+   "name": "Jump",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Speed",
+   "type": 1,
+   "default": 0.0
+  },
+  {
+   "name": "IsDead",
+   "type": 4,
+   "default": false
+  },
+  {
+   "name": "Guard",
+   "type": 4,
+   "default": false
+  },
+  {
+   "name": "Kick",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Right Punch",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Left Punch",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Block",
+   "type": 4,
+   "default": false
+  },
+  {
+   "name": "Left & Right",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Roll",
+   "type": 9,
+   "default": false
+  }
+ ],
+ "layers": [
+  {
+   "name": "Base Layer",
+   "default": "Move Blend Tree",
+   "states": {
+    "Blink": {
+     "motion": "Blink",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "Walk": {
+     "motion": "Walk",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "Grounded": {
+     "motion": "Grounded",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Move Blend Tree",
+       "conds": [],
+       "has_exit": true,
+       "exit_time": 0.14,
+       "duration": 0.14,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "fight": {
+     "motion": "fight",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "Guard": {
+     "motion": "guard",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Kick",
+       "conds": [
+        [
+         1,
+         "Kick",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.75000006,
+       "duration": 0.1,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      },
+      {
+       "dst": "Right Punch",
+       "conds": [
+        [
+         1,
+         "Right Punch",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.75000006,
+       "duration": 0.1,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      },
+      {
+       "dst": "Left Punch",
+       "conds": [
+        [
+         1,
+         "Left Punch",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.75,
+       "duration": 0.1,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      },
+      {
+       "dst": "Left & Right",
+       "conds": [
+        [
+         1,
+         "Left & Right",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.75,
+       "duration": 0.1,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "block": {
+     "motion": "block",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "Left & Right": {
+     "motion": "Left & Right",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Guard",
+       "conds": [],
+       "has_exit": true,
+       "exit_time": 0.2,
+       "duration": 0.2,
+       "fixed": false,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Left Punch": {
+     "motion": "left Punch",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Guard",
+       "conds": [],
+       "has_exit": true,
+       "exit_time": 0.2,
+       "duration": 0.2,
+       "fixed": false,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Right Punch": {
+     "motion": "Right Punch",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Guard",
+       "conds": [],
+       "has_exit": true,
+       "exit_time": 0.2,
+       "duration": 0.2,
+       "fixed": false,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Kick": {
+     "motion": "kick",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Guard",
+       "conds": [],
+       "has_exit": true,
+       "exit_time": 0.2,
+       "duration": 0.2,
+       "fixed": false,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Fighting": {
+     "motion": {
+      "param": "VelocityX",
+      "children": [
+       {
+        "motion": "Right Punch",
+        "threshold": 0.0,
+        "timescale": 1.0
+       },
+       {
+        "motion": "left Punch",
+        "threshold": 1.0,
+        "timescale": 1.0
+       }
+      ]
+     },
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "New Run": {
+     "motion": "New Run",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "Jump Blend Tree": {
+     "motion": {
+      "param": "Speed",
+      "children": [
+       {
+        "motion": "Jump",
+        "threshold": 0.19245283,
+        "timescale": 1.0
+       },
+       {
+        "motion": "Jump during run ",
+        "threshold": 1.0,
+        "timescale": 1.0
+       }
+      ]
+     },
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Fall Blend Tree",
+       "conds": [
+        [
+         2,
+         "IsGrounded",
+         0.0
+        ],
+        [
+         4,
+         "VelocityY",
+         -0.3
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.7,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      },
+      {
+       "dst": "Grounded",
+       "conds": [
+        [
+         1,
+         "IsGrounded",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.7,
+       "duration": 0.1,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      },
+      {
+       "dst": "Roll in Jump",
+       "conds": [
+        [
+         1,
+         "Roll",
+         0.0
+        ],
+        [
+         2,
+         "IsGrounded",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.7,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Fall Blend Tree": {
+     "motion": {
+      "param": "Speed",
+      "children": [
+       {
+        "motion": "Fall",
+        "threshold": 0.0,
+        "timescale": 1.0
+       },
+       {
+        "motion": "Fall during Run",
+        "threshold": 1.0,
+        "timescale": 1.0
+       }
+      ]
+     },
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Grounded",
+       "conds": [
+        [
+         1,
+         "IsGrounded",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.49074078,
+       "duration": 0.1,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Move Blend Tree": {
+     "motion": {
+      "param": "Speed",
+      "children": [
+       {
+        "motion": "Idle",
+        "threshold": 0.0,
+        "timescale": 1.0
+       },
+       {
+        "motion": "New Run",
+        "threshold": 4.5,
+        "timescale": 1.0
+       },
+       {
+        "motion": "New Run",
+        "threshold": 7.0,
+        "timescale": 1.2
+       }
+      ]
+     },
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Jump Blend Tree",
+       "conds": [
+        [
+         1,
+         "Jump",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.77662456,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      },
+      {
+       "dst": "Fall Blend Tree",
+       "conds": [
+        [
+         2,
+         "IsGrounded",
+         0.0
+        ],
+        [
+         4,
+         "VelocityY",
+         -0.3
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.77662456,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      },
+      {
+       "dst": "Roll",
+       "conds": [
+        [
+         1,
+         "Roll",
+         0.0
+        ],
+        [
+         1,
+         "IsGrounded",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.7383721,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Roll": {
+     "motion": "Roll",
+     "speed": 2.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Move Blend Tree",
+       "conds": [],
+       "has_exit": true,
+       "exit_time": 0.85714287,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Roll in Jump": {
+     "motion": "Roll in Jump",
+     "speed": 2.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Fall Blend Tree",
+       "conds": [],
+       "has_exit": true,
+       "exit_time": 0.8571429,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "star": {
+     "motion": "star",
+     "speed": 2.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Move Blend Tree",
+       "conds": [],
+       "has_exit": true,
+       "exit_time": 0.8571429,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "nim varo": {
+     "motion": "nim varo",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "poshtak": {
+     "motion": "poshtak",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "Sit down": {
+     "motion": "Sit down",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "Slipanim": {
+     "motion": "Slipanim",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "Catch": {
+     "motion": "Catch",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "Fall Next Run": {
+     "motion": "Fall Next Run",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    }
+   },
+   "any": [],
+   "weight": 0.0
+  }
+ ]
+}

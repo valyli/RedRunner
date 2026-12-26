@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="TerrainGenerationSettings" load_steps=28 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/RedRunner/TerrainGeneration/TerrainGenerationSettings.gd" id="1"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Start.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_1.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_2.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_3.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_4.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_5.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_6.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_7.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_8.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_9.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_10.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_11.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_12.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_13.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_14.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Blocks/Middle_15.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Background Blocks/Block_Far_1.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Background Blocks/Block_Far_2.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Background Blocks/Block_Far_3.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Background Blocks/Block_1.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Background Blocks/Block_2.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Background Blocks/Block_3.tscn" id="24"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Background Blocks/Block_Near_1.tscn" id="25"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Background Blocks/Block_Near_2.tscn" id="26"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Background Blocks/Block_Near_3.tscn" id="27"]
+
+[resource]
+script = ExtResource("1")
+m_LevelLength = -1
+m_StartBlocksCount = 1
+m_MiddleBlocksCount = -1
+m_EndBlocksCount = 1
+m_StartBlocks = [ExtResource("2")]
+m_MiddleBlocks = [ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("17"), ExtResource("18")]
+m_EndBlocks = []
+m_BackgroundLayers = [{"name": "Far", "Blocks": [ExtResource("19"), ExtResource("20"), ExtResource("21")], "LastBlock": null, "CurrentX": -100, "PreviousX": 0}, {"name": "Middle", "Blocks": [ExtResource("22"), ExtResource("23"), ExtResource("24")], "LastBlock": null, "CurrentX": -100, "PreviousX": 0}, {"name": "Near", "Blocks": [ExtResource("25"), ExtResource("26"), ExtResource("27")], "LastBlock": null, "CurrentX": -100, "PreviousX": 0}]

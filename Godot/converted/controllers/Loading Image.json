@@ -1,0 +1,20 @@
+{
+ "params": [],
+ "layers": [
+  {
+   "name": "Base Layer",
+   "default": "Normal",
+   "states": {
+    "Normal": {
+     "motion": "Normal",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    }
+   },
+   "any": [],
+   "weight": 0.0
+  }
+ ]
+}

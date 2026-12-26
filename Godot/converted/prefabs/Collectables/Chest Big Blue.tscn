@@ -1,0 +1,100 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Chest/1x/Chest2 Image1x1.png" id="1"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Collectables/Chest.gd" id="2"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Collectables/Coin Rigidbody2D.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Star/Star.png" id="4"]
+[ext_resource type="Script" path="res://scripts/u/u_animator.gd" id="5"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Chest Big Blue_ca942de756.tres" id="6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(800.0, 800.0)
+
+[sub_resource type="Gradient" id="Gradient_2"]
+offsets = PackedFloat32Array(0.0, 0.308827, 0.700008, 1.0)
+colors = PackedColorArray(1.0, 0.92549, 0.309804, 1.0, 1.0, 0.92549, 0.309804, 1.0, 0.988235, 0.796079, 0.192157, 1.0, 1.0, 1.0, 1.0, 1.0)
+
+[sub_resource type="Curve" id="Curve_3"]
+_data = [Vector2(0.0, 1.0), -1.0, -1.0, 0, 0, Vector2(1.0, 0.0), -1.0, -1.0, 0, 0]
+point_count = 2
+
+[node name="Chest Big Blue" type="Area2D"]
+position = Vector2(-1125.4679, 216.80589)
+collision_layer = 1
+collision_mask = 4294967039
+metadata/utrigger = true
+monitorable = true
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="."]
+z_index = -400
+z_as_relative = false
+texture = ExtResource("1")
+offset = Vector2(0.0, -74.5)
+
+[node name="BoxCollider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+position = Vector2(0.0, -64.0)
+metadata/ushape = true
+metadata/utrigger_shape = true
+
+[node name="Chest" type="Node" parent="." node_paths=PackedStringArray("m_Animator", "m_Collider2D", "m_SpriteRenderer", "m_SpawnPoint", "m_ParticleSystem")]
+script = ExtResource("2")
+m_Animator = NodePath("../Animator")
+m_Collider2D = NodePath("../BoxCollider")
+m_SpriteRenderer = NodePath("../SpriteRenderer")
+m_UseOnTriggerEnter2D = true
+m_MinimumCoins = 15
+m_MaximumCoins = 20
+m_CoinRigidbody2D = ExtResource("3")
+m_SpawnPoint = NodePath("../Spawn Point")
+m_ParticleSystem = NodePath("../Particle System")
+m_RandomForceYMinimum = 10.0
+m_RandomForceYMaximum = 10.0
+m_RandomForceXMinimum = -10.0
+m_RandomForceXMaximum = 10.0
+enabled = true
+metadata/ucomp = true
+
+[node name="Particle System" type="CPUParticles2D" parent="."]
+position = Vector2(0.0, -50.0)
+z_index = -200
+z_as_relative = false
+texture = ExtResource("4")
+lifetime = 1.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+gravity = Vector2(0, 0.0)
+color_initial_ramp = SubResource("Gradient_2")
+scale_amount_curve = SubResource("Curve_3")
+amount = 85
+explosiveness = 1.0
+one_shot = true
+emitting = false
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 100.0
+direction = Vector2(1, 0)
+spread = 180.0
+metadata/ucollide = [1.0, 0.0, 1.0, 1024]
+metadata/uplay = false
+metadata/uduration = 1.0
+metadata/ucomp = true
+metadata/ulayer = 0
+
+[node name="Spawn Point" type="Node2D" parent="."]
+position = Vector2(0.0, -150.0)
+metadata/ulayer = 0
+
+[node name="Animator" type="AnimationPlayer" parent="."]
+script = ExtResource("5")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Chest Big Blue.json"
+libraries = {
+"": ExtResource("6")
+}
+update_mode = 0
+enabled = true

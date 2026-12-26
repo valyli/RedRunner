@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/u/u_camera.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/game/CameraControl.gd" id="2"]
+
+[node name="CameraMainAxis" type="Node2D"]
+metadata/ulayer = 0
+metadata/uz = -10.0
+
+[node name="CameraShakeAxis" type="Node2D" parent="."]
+metadata/ulayer = 0
+
+[node name="Main Camera" type="Camera2D" parent="CameraShakeAxis" groups=["tag:MainCamera"]]
+script = ExtResource("1")
+ortho_size = 5.0
+physics_interpolation_mode = 1
+metadata/ulayer = 0
+
+[node name="CameraControl" type="Node" parent="CameraShakeAxis/Main Camera" node_paths=PackedStringArray("MainAxis", "ShakeAxis")]
+script = ExtResource("2")
+MoveSpeed = 10.0
+SnapDistance = 0.05
+MainAxis = NodePath("../../..")
+ShakeAxis = NodePath("../..")
+enabled = true
+metadata/ucomp = true

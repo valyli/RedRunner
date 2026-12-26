@@ -1,0 +1,87 @@
+[gd_resource type="AnimationLibrary" load_steps=3 format=3]
+
+[sub_resource type="Animation" id="Animation_1"]
+resource_name = "Close"
+length = 0.625
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup:alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 0.6, 0.616667, 0.625), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": [1.0, 1.0, 0.259259, 0.0]}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Coin Panel:anchored_position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0.0, 0.016667, 0.033333, 0.05, 0.066667, 0.083333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3, 0.316667, 0.333333, 0.35, 0.366667, 0.383333, 0.4, 0.416667, 0.433333, 0.45, 0.466667, 0.483333, 0.5, 0.516667, 0.533333, 0.55, 0.566667, 0.583333, 0.6, 0.616667, 0.625), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 0, "values": [0.0, 0.445926, 1.700741, 3.64, 6.139259, 9.074074, 12.32, 15.752593, 19.247407, 22.68, 25.925926, 28.860741, 31.36, 33.299259, 34.554074, 35.0, 33.666495, 29.828853, 23.731378, 15.618377, 5.734156, -5.676978, -18.370719, -32.102762, -46.6288, -61.704527, -77.085636, -92.527822, -107.786779, -122.618199, -136.777778, -150.021208, -162.104184, -172.7824, -181.811549, -188.947325, -193.945422, -196.561534, -196.9]}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Coin Panel:anchored_position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {"times": PackedFloat32Array(0.0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pause Button:anchored_position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {"times": PackedFloat32Array(0.0, 0.016667, 0.033333, 0.05, 0.066667, 0.083333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3, 0.316667, 0.333333, 0.35, 0.366667, 0.383333, 0.4, 0.416667, 0.433333, 0.45, 0.466667, 0.483333, 0.5, 0.516667, 0.533333, 0.55, 0.566667, 0.583333, 0.6, 0.616667, 0.625), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 0, "values": [-46.700012, -47.086056, -48.172367, -49.851211, -52.014854, -54.555564, -57.365608, -60.337251, -63.362761, -66.334404, -69.144448, -71.685158, -73.848801, -75.527645, -76.613956, -77.0, -76.344461, -74.457909, -71.460444, -67.472165, -62.613169, -57.003556, -50.763424, -44.012872, -36.872, -29.460905, -21.899687, -14.308444, -6.807276, 0.48372, 7.444444, 13.954798, 19.894683, 25.144, 29.58265, 33.090535, 35.547556, 36.833613, 37.0]}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pause Button:anchored_position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {"times": PackedFloat32Array(0.0), "transitions": PackedFloat32Array(1), "update": 0, "values": [-44.899994]}
+
+[sub_resource type="Animation" id="Animation_2"]
+resource_name = "Open"
+length = 0.625
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup:alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 0.016667, 0.025, 0.625), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": [0.0, 0.740741, 1.0, 1.0]}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Coin Panel:anchored_position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0.0, 0.016667, 0.033333, 0.05, 0.066667, 0.083333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3, 0.316667, 0.333333, 0.35, 0.366667, 0.375, 0.383333, 0.4, 0.416667, 0.433333, 0.45, 0.466667, 0.483333, 0.516667, 0.533333, 0.55, 0.566667, 0.583333, 0.6, 0.616667, 0.625), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 0, "values": [-196.9, -195.566495, -191.728853, -185.631378, -177.518377, -167.634156, -156.223022, -143.529281, -129.797238, -115.2712, -100.195473, -84.814364, -69.372178, -54.113221, -39.281801, -25.122222, -11.878792, 0.204184, 10.8824, 19.911549, 27.047325, 32.045422, 34.661534, 35.0, 34.885926, 34.02, 32.407407, 30.172593, 27.44, 24.334074, 20.979259, 14.020741, 10.665926, 7.56, 4.827407, 2.592593, 0.98, 0.114074, 0.0]}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Coin Panel:anchored_position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {"times": PackedFloat32Array(0.0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pause Button:anchored_position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {"times": PackedFloat32Array(0.0, 0.016667, 0.033333, 0.05, 0.066667, 0.083333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3, 0.316667, 0.333333, 0.35, 0.366667, 0.375, 0.383333, 0.4, 0.416667, 0.433333, 0.45, 0.466667, 0.483333, 0.516667, 0.533333, 0.55, 0.566667, 0.583333, 0.6, 0.616667, 0.625), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 0, "values": [37.0, 36.344461, 34.457909, 31.460444, 27.472165, 22.613169, 17.003556, 10.763424, 4.012872, -3.128, -10.539095, -18.100313, -25.691556, -33.192724, -40.48372, -47.444444, -53.954798, -59.894683, -65.144, -69.58265, -73.090535, -75.547556, -76.833613, -77.0, -76.901244, -76.1516, -74.755556, -72.820846, -70.455203, -67.766359, -64.862049, -58.837963, -55.933653, -53.244809, -50.879166, -48.944456, -47.548412, -46.798768, -46.700012]}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pause Button:anchored_position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {"times": PackedFloat32Array(0.0), "transitions": PackedFloat32Array(1), "update": 0, "values": [-44.899994]}
+
+[resource]
+_data = {
+&"Close": SubResource("Animation_1"),
+&"Open": SubResource("Animation_2")
+}

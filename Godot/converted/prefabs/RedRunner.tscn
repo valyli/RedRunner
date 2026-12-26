@@ -1,0 +1,543 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Characters/RedCharacter.gd" id="1"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Particles/Water Particle System.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Particles/Blood Particle System.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Skeleton/Skeleton.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Body.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Eye.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Right Arm.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Right Hand.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Left Arm.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Left Hand.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Left Foot.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Characters/Red/Right Foot.png" id="12"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Utilities/GroundCheck.gd" id="13"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Smoke/Smoke 32.png" id="14"]
+[ext_resource type="Script" path="res://scripts/u/u_audio_source.gd" id="15"]
+[ext_resource type="Script" path="res://scripts/u/u_animator.gd" id="16"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/RedRunner_61120b04af.tres" id="17"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1"]
+friction = 0.0
+bounce = 0.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2"]
+radius = 60.27992
+height = 140.78695
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3"]
+radius = 64.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4"]
+radius = 13.0
+height = 46.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5"]
+radius = 14.0
+height = 44.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(120.0, 10.0)
+
+[sub_resource type="Curve" id="Curve_7"]
+_data = [Vector2(0.0, 0.0), 1.999969, 1.999969, 0, 0, Vector2(0.500008, 1.0), -3.1e-05, -3.1e-05, 0, 0, Vector2(1.0, 0.0), -2.000031, -2.000031, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_8"]
+_data = [Vector2(0.2761, 1.0), 0.0, 0.0, 0, 0, Vector2(1.0, 0.0), -3.210169, -3.210169, 0, 0]
+point_count = 2
+
+[node name="RedRunner" type="RigidBody2D" groups=["tag:Player"]]
+position = Vector2(724.0, -1259.0)
+collision_layer = 1024
+collision_mask = 4294964223
+mass = 1.0
+gravity_scale = 1.5
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+lock_rotation = true
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 10
+metadata/uwatch = true
+
+[node name="_v" type="Node2D" parent="."]
+
+[node name="RedCharacter" type="Node" parent="." node_paths=PackedStringArray("m_Rigidbody2D", "m_Collider2D", "m_Animator", "m_GroundCheck", "m_RunParticleSystem", "m_JumpParticleSystem", "m_Skeleton", "m_MainAudioSource", "m_FootstepAudioSource", "m_JumpAndGroundedAudioSource")]
+script = ExtResource("1")
+m_MaxRunSpeed = 9.0
+m_RunSmoothTime = 5.0
+m_RunSpeed = 4.5
+m_WalkSpeed = 1.75
+m_JumpStrength = 12.0
+m_Actions = ["Left Punch", "Left Punch", "Right Punch", "Kick"]
+m_CurrentActionIndex = 0
+m_Rigidbody2D = NodePath("..")
+m_Collider2D = NodePath("../CapsuleCollider")
+m_Animator = NodePath("../Animator")
+m_GroundCheck = NodePath("../_v/Ground Check/GroundCheck")
+m_RunParticleSystem = NodePath("../_v/Run Particle System")
+m_JumpParticleSystem = NodePath("../_v/Jump Particle System")
+m_WaterParticleSystem = ExtResource("2")
+m_BloodParticleSystem = ExtResource("3")
+m_Skeleton = NodePath("../Skeleton")
+m_RollSpeed = 12.0
+m_RollDuration = 0.4
+m_RollCooldown = 0.8
+m_MainAudioSource = NodePath("../_v/Main Audio Source/AudioSource")
+m_FootstepAudioSource = NodePath("../_v/Footstep Audio Source/AudioSource")
+m_JumpAndGroundedAudioSource = NodePath("../_v/Jump & Land Audio Source/AudioSource")
+enabled = true
+metadata/ucomp = true
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_2")
+position = Vector2(1.114106, 6.771249)
+metadata/ushape = true
+
+[node name="Skeleton" type="Node" parent="." node_paths=PackedStringArray("m_Body", "m_RightFoot", "m_LeftFoot", "m_RightHand", "m_LeftHand", "m_RightArm", "m_LeftArm", "m_LeftEye", "m_RightEye")]
+script = ExtResource("4")
+m_Body = NodePath("../_v/Body")
+m_RightFoot = NodePath("../_v/Right Foot")
+m_LeftFoot = NodePath("../_v/Left Foot")
+m_RightHand = NodePath("../_v/Body/_v/Right Arm/_v/Right Hand")
+m_LeftHand = NodePath("../_v/Body/_v/Left Arm/_v/Left Hand")
+m_RightArm = NodePath("../_v/Body/_v/Right Arm")
+m_LeftArm = NodePath("../_v/Body/_v/Left Arm")
+m_LeftEye = NodePath("../_v/Body/_v/Left Eye")
+m_RightEye = NodePath("../_v/Body/_v/Right Eye")
+m_IsActive = false
+enabled = true
+metadata/ucomp = true
+
+[node name="Body" type="RigidBody2D" parent="_v" groups=["tag:Player"]]
+position = Vector2(0.0, -2.367915)
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="_v" type="Node2D" parent="_v/Body"]
+
+[node name="SpriteRenderer" type="Sprite2D" parent="_v/Body"]
+z_index = 403
+z_as_relative = false
+texture = ExtResource("5")
+
+[node name="CircleCollider" type="CollisionShape2D" parent="_v/Body"]
+shape = SubResource("CircleShape2D_3")
+metadata/ushape = true
+
+[node name="Left Eye" type="Sprite2D" parent="_v/Body/_v" groups=["tag:Player"]]
+position = Vector2(41.1, -16.3)
+z_index = 404
+z_as_relative = false
+texture = ExtResource("6")
+metadata/ulayer = 10
+
+[node name="Right Eye" type="Sprite2D" parent="_v/Body/_v" groups=["tag:Player"]]
+position = Vector2(-14.2, -16.3)
+z_index = 404
+z_as_relative = false
+texture = ExtResource("6")
+metadata/ulayer = 10
+
+[node name="Right Arm" type="RigidBody2D" parent="_v/Body/_v" groups=["tag:Player"]]
+position = Vector2(-55.1, 4.279011)
+rotation = 0.134879
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="_v" type="Node2D" parent="_v/Body/_v/Right Arm"]
+
+[node name="SpriteRenderer" type="Sprite2D" parent="_v/Body/_v/Right Arm"]
+z_index = 405
+z_as_relative = false
+texture = ExtResource("7")
+offset = Vector2(0.0, 12.42)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="_v/Body/_v/Right Arm"]
+shape = SubResource("CapsuleShape2D_4")
+position = Vector2(0.0, 12.419997)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="_v/Body/_v/Right Arm"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../..")
+
+[node name="Right Hand" type="RigidBody2D" parent="_v/Body/_v/Right Arm/_v" groups=["tag:Player"]]
+position = Vector2(0.0, 23.6)
+rotation = -0.355855
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="SpriteRenderer" type="Sprite2D" parent="_v/Body/_v/Right Arm/_v/Right Hand"]
+z_index = 405
+z_as_relative = false
+texture = ExtResource("8")
+offset = Vector2(0.0, 12.42)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="_v/Body/_v/Right Arm/_v/Right Hand"]
+shape = SubResource("CapsuleShape2D_4")
+position = Vector2(-1.2e-05, 12.419999)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="_v/Body/_v/Right Arm/_v/Right Hand"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../..")
+
+[node name="Left Arm" type="RigidBody2D" parent="_v/Body/_v" groups=["tag:Player"]]
+position = Vector2(54.1, 4.3)
+rotation = 0.000105
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="_v" type="Node2D" parent="_v/Body/_v/Left Arm"]
+
+[node name="SpriteRenderer" type="Sprite2D" parent="_v/Body/_v/Left Arm"]
+z_index = 400
+z_as_relative = false
+texture = ExtResource("9")
+offset = Vector2(0.0, 12.42)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="_v/Body/_v/Left Arm"]
+shape = SubResource("CapsuleShape2D_4")
+position = Vector2(0.0, 12.419973)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="_v/Body/_v/Left Arm"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../..")
+
+[node name="Left Hand" type="RigidBody2D" parent="_v/Body/_v/Left Arm/_v" groups=["tag:Player"]]
+position = Vector2(0.0, 23.6)
+rotation = -0.263824
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="SpriteRenderer" type="Sprite2D" parent="_v/Body/_v/Left Arm/_v/Left Hand"]
+z_index = 400
+z_as_relative = false
+texture = ExtResource("10")
+offset = Vector2(0.0, 12.42)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="_v/Body/_v/Left Arm/_v/Left Hand"]
+shape = SubResource("CapsuleShape2D_4")
+position = Vector2(1.8e-05, 12.419997)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="_v/Body/_v/Left Arm/_v/Left Hand"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../..")
+
+[node name="Right Foot" type="RigidBody2D" parent="_v" groups=["tag:Player"]]
+position = Vector2(-25.0, 49.3)
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="SpriteRenderer" type="Sprite2D" parent="_v/Right Foot"]
+z_index = 402
+z_as_relative = false
+texture = ExtResource("11")
+offset = Vector2(0.0, 11.88)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="_v/Right Foot"]
+shape = SubResource("CapsuleShape2D_5")
+position = Vector2(0.0, 11.879996)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="_v/Right Foot"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../Body")
+
+[node name="Left Foot" type="RigidBody2D" parent="_v" groups=["tag:Player"]]
+position = Vector2(25.0, 49.3)
+collision_layer = 0
+collision_mask = 0
+mass = 1.0
+gravity_scale = 1.0
+linear_damp_mode = 1
+linear_damp = 0.0
+angular_damp_mode = 1
+angular_damp = 0.05
+continuous_cd = 2
+physics_interpolation_mode = 1
+can_sleep = true
+contact_monitor = true
+max_contacts_reported = 8
+freeze = true
+freeze_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 10
+metadata/uwatch = true
+metadata/usim_layer = 1024
+metadata/usim_mask = 4294964223
+metadata/usimulated = false
+
+[node name="SpriteRenderer" type="Sprite2D" parent="_v/Left Foot"]
+z_index = 401
+z_as_relative = false
+texture = ExtResource("12")
+offset = Vector2(0.0, 11.88)
+
+[node name="CapsuleCollider" type="CollisionShape2D" parent="_v/Left Foot"]
+shape = SubResource("CapsuleShape2D_5")
+position = Vector2(0.0, 11.879996)
+metadata/ushape = true
+
+[node name="HingeJoint2D" type="PinJoint2D" parent="_v/Left Foot"]
+position = Vector2(0.0, -0.0)
+node_a = NodePath("..")
+disable_collision = true
+node_b = NodePath("../../Body")
+
+[node name="Ground Check" type="Area2D" parent="_v" groups=["tag:Player"]]
+position = Vector2(0.0, 88.1)
+collision_layer = 1
+collision_mask = 4294967039
+metadata/utrigger = true
+monitorable = true
+metadata/ulayer = 0
+
+[node name="BoxCollider" type="CollisionShape2D" parent="_v/Ground Check"]
+shape = SubResource("RectangleShape2D_6")
+metadata/ushape = true
+metadata/utrigger_shape = true
+
+[node name="GroundCheck" type="Node" parent="_v/Ground Check" node_paths=PackedStringArray("m_Collider2D")]
+script = ExtResource("13")
+m_Collider2D = NodePath("../BoxCollider")
+m_RayDistance = 0.25
+enabled = true
+metadata/ucomp = true
+
+[node name="Run Particle System" type="CPUParticles2D" parent="_v" groups=["tag:Player"]]
+position = Vector2(0.0, 88.1)
+rotation = -1.570796
+z_index = 1000
+z_as_relative = false
+texture = ExtResource("14")
+lifetime = 1.5
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+scale_amount_min = 1.939394
+scale_amount_max = 1.939394
+gravity = Vector2(0, 0.0)
+scale_amount_curve = SubResource("Curve_7")
+amount = 15
+one_shot = true
+emitting = false
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(5.0, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 1.0
+metadata/ucomp = true
+metadata/ulayer = 10
+
+[node name="Jump Particle System" type="CPUParticles2D" parent="_v" groups=["tag:Player"]]
+position = Vector2(0.699997, 88.100004)
+z_index = 1000
+z_as_relative = false
+texture = ExtResource("14")
+lifetime = 0.5
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 1.939394
+scale_amount_max = 1.939394
+gravity = Vector2(0, -98.1)
+scale_amount_curve = SubResource("Curve_8")
+amount = 8
+explosiveness = 1.0
+one_shot = true
+emitting = false
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(63.89171, 1)
+direction = Vector2(0, -1)
+spread = 0.0
+metadata/uduration = 1.0
+metadata/ucomp = true
+metadata/ulayer = 10
+
+[node name="Main Audio Source" type="Node2D" parent="_v"]
+metadata/ulayer = 10
+
+[node name="AudioSource" type="AudioStreamPlayer2D" parent="_v/Main Audio Source"]
+script = ExtResource("15")
+metadata/ucomp = true
+volume = 1.0
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+max_distance = 50000.0
+attenuation = 2.0
+
+[node name="Footstep Audio Source" type="Node2D" parent="_v"]
+metadata/ulayer = 10
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="_v/Footstep Audio Source"]
+script = ExtResource("15")
+metadata/ucomp = true
+volume = 0.5
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="Jump & Land Audio Source" type="Node2D" parent="_v" groups=["tag:Player"]]
+metadata/ulayer = 10
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="_v/Jump & Land Audio Source"]
+script = ExtResource("15")
+metadata/ucomp = true
+volume = 0.5
+pitch = 1.0
+loop = false
+mute = false
+play_on_awake = false
+enabled = true
+
+[node name="Animator" type="AnimationPlayer" parent="."]
+script = ExtResource("16")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/RedRunner.json"
+libraries = {
+"": ExtResource("17")
+}
+update_mode = 1
+enabled = true

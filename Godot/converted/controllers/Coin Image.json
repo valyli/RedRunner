@@ -1,0 +1,63 @@
+{
+ "params": [
+  {
+   "name": "Collect",
+   "type": 9,
+   "default": false
+  }
+ ],
+ "layers": [
+  {
+   "name": "Base Layer",
+   "default": "Default",
+   "states": {
+    "Default": {
+     "motion": "Default",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Collect",
+       "conds": [
+        [
+         1,
+         "Collect",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.75,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Collect": {
+     "motion": "Collect",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Default",
+       "conds": [],
+       "has_exit": true,
+       "exit_time": 0.75,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    }
+   },
+   "any": [],
+   "weight": 0.0
+  }
+ ]
+}

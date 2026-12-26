@@ -1,0 +1,165 @@
+{
+ "params": [
+  {
+   "name": "Normal",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Highlighted",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Pressed",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Disabled",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Open",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Close",
+   "type": 9,
+   "default": false
+  }
+ ],
+ "layers": [
+  {
+   "name": "Base Layer",
+   "default": "Close",
+   "states": {
+    "Normal": {
+     "motion": null,
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": false
+    },
+    "Pressed": {
+     "motion": null,
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": false
+    },
+    "Disabled": {
+     "motion": null,
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": false
+    },
+    "Open": {
+     "motion": "Open",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    },
+    "Close": {
+     "motion": "Close",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [],
+     "write_defaults": true
+    }
+   },
+   "any": [
+    {
+     "dst": "Normal",
+     "conds": [
+      [
+       1,
+       "Normal",
+       0.0
+      ]
+     ],
+     "has_exit": false,
+     "exit_time": 0.75,
+     "duration": 0.25,
+     "fixed": true,
+     "offset": 0.0,
+     "is_exit": false,
+     "can_self": true
+    },
+    {
+     "dst": "Pressed",
+     "conds": [
+      [
+       1,
+       "Pressed",
+       0.0
+      ]
+     ],
+     "has_exit": false,
+     "exit_time": 0.75,
+     "duration": 0.25,
+     "fixed": true,
+     "offset": 0.0,
+     "is_exit": false,
+     "can_self": true
+    },
+    {
+     "dst": "Disabled",
+     "conds": [
+      [
+       1,
+       "Disabled",
+       0.0
+      ]
+     ],
+     "has_exit": false,
+     "exit_time": 0.75,
+     "duration": 0.25,
+     "fixed": true,
+     "offset": 0.0,
+     "is_exit": false,
+     "can_self": true
+    },
+    {
+     "dst": "Close",
+     "conds": [
+      [
+       1,
+       "Close",
+       0.0
+      ]
+     ],
+     "has_exit": false,
+     "exit_time": 0.75,
+     "duration": 0.25,
+     "fixed": false,
+     "offset": 0.0,
+     "is_exit": false,
+     "can_self": true
+    },
+    {
+     "dst": "Open",
+     "conds": [
+      [
+       1,
+       "Open",
+       0.0
+      ]
+     ],
+     "has_exit": false,
+     "exit_time": 0.75,
+     "duration": 0.25,
+     "fixed": false,
+     "offset": 0.0,
+     "is_exit": false,
+     "can_self": true
+    }
+   ],
+   "weight": 0.0
+  }
+ ]
+}

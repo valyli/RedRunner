@@ -1,0 +1,74 @@
+{
+ "params": [
+  {
+   "name": "Smile",
+   "type": 9,
+   "default": false
+  },
+  {
+   "name": "Reset",
+   "type": 9,
+   "default": false
+  }
+ ],
+ "layers": [
+  {
+   "name": "Base Layer",
+   "default": "Default",
+   "states": {
+    "Smile": {
+     "motion": "Smile",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Default",
+       "conds": [
+        [
+         1,
+         "Reset",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.6666666,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    },
+    "Default": {
+     "motion": "Default",
+     "speed": 1.0,
+     "speed_param": "",
+     "transitions": [
+      {
+       "dst": "Smile",
+       "conds": [
+        [
+         1,
+         "Smile",
+         0.0
+        ]
+       ],
+       "has_exit": false,
+       "exit_time": 0.75,
+       "duration": 0.25,
+       "fixed": true,
+       "offset": 0.0,
+       "is_exit": false,
+       "can_self": true
+      }
+     ],
+     "write_defaults": true
+    }
+   },
+   "any": [],
+   "weight": 0.0
+  }
+ ]
+}

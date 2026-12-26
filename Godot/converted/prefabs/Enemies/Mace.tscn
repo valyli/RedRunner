@@ -1,0 +1,148 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Enemies/Mace.png" id="1"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Enemies/Mace.gd" id="2"]
+[ext_resource type="PackedScene" path="res://converted/prefabs/Particles/Mace Particle System.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Utilities/PathFollower.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Enemies/Eye.png" id="5"]
+[ext_resource type="Script" path="res://scripts/game/RedRunner/Enemies/Eye.gd" id="6"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Enemies/Eyelid.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Enemies/Pupil.png" id="8"]
+[ext_resource type="Script" path="res://scripts/u/u_animator.gd" id="9"]
+[ext_resource type="AnimationLibrary" path="res://converted/anims/Mace_ca32bb73b1.tres" id="10"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1"]
+friction = 0.0
+bounce = 0.0
+
+[node name="Mace" type="AnimatableBody2D"]
+position = Vector2(107776.0, -448.0)
+collision_layer = 1
+collision_mask = 4294967039
+sync_to_physics = false
+physics_material_override = SubResource("PhysicsMaterial_1")
+metadata/ulayer = 0
+metadata/ukin_contacts = true
+
+[node name="SpriteRenderer" type="Sprite2D" parent="."]
+z_as_relative = false
+texture = ExtResource("1")
+
+[node name="PolygonCollider" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(246.55457, 114.80137, 245.74575, -119.79795, 128.38516, -243.5683, -127.36101, -243.24143, -238.76514, -119.99145, -238.95626, 108.39955, -126.76535, 240.71174, -67.858887, 205.9251, -3.271484, 245.00713, 60.08301, 204.13346, 123.50531, 247.27423)
+metadata/ushape = true
+
+[node name="Mace" type="Node" parent="." node_paths=PackedStringArray("m_Collider2D", "m_Animator", "m_PathFollower")]
+script = ExtResource("2")
+m_Collider2D = NodePath("../PolygonCollider")
+m_Animator = NodePath("../Animator")
+m_PathFollower = NodePath("../PathFollower")
+m_MaulSpeed = 0.5
+m_MaulScale = 0.8
+m_ParticleSystem = ExtResource("3")
+enabled = true
+metadata/ucomp = true
+
+[node name="PathFollower" type="Node" parent="."]
+script = ExtResource("4")
+m_Step = 0.1
+m_FollowSpeeds = true
+m_Speed = 1.0
+m_FollowDelays = true
+m_Delay = 0.0
+m_Smart = true
+m_RangeSize = Vector3(6.5, 20.0, 1.0)
+m_RangeOffset = Vector3(0.0, -6.23, 0.0)
+enabled = true
+metadata/ucomp = true
+
+[node name="Right Eye" type="Node2D" parent="."]
+position = Vector2(80.0, -3.0)
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Right Eye"]
+z_index = 200
+z_as_relative = false
+texture = ExtResource("5")
+
+[node name="Eye" type="Node" parent="Right Eye" node_paths=PackedStringArray("m_Pupil", "m_Eyelid")]
+script = ExtResource("6")
+m_Radius = 0.25
+m_Pupil = NodePath("../Pupil")
+m_Eyelid = NodePath("../Eyelid")
+m_MaximumDistance = 16.68
+m_InitialPosition = Vector3(0.0, -0.12, 0.0)
+m_Speed = 0.01
+m_DeadSpeed = 0.005
+m_DeadPosition = Vector3(0.0, -0.12, 0.0)
+enabled = true
+metadata/ucomp = true
+
+[node name="Eyelid" type="Sprite2D" parent="Right Eye"]
+position = Vector2(-0.6, -6.1)
+z_index = 202
+z_as_relative = false
+texture = ExtResource("7")
+metadata/ulayer = 0
+
+[node name="Pupil" type="Sprite2D" parent="Right Eye"]
+position = Vector2(1.8e-05, 12.000001)
+z_index = 201
+z_as_relative = false
+texture = ExtResource("8")
+metadata/ulayer = 0
+
+[node name="Left Eye" type="Node2D" parent="."]
+position = Vector2(-67.0, -3.0)
+metadata/ulayer = 0
+
+[node name="SpriteRenderer" type="Sprite2D" parent="Left Eye"]
+z_index = 200
+z_as_relative = false
+texture = ExtResource("5")
+flip_h = true
+
+[node name="Eye" type="Node" parent="Left Eye" node_paths=PackedStringArray("m_Pupil", "m_Eyelid")]
+script = ExtResource("6")
+m_Radius = 0.25
+m_Pupil = NodePath("../Pupil")
+m_Eyelid = NodePath("../Eyelid")
+m_MaximumDistance = 16.68
+m_InitialPosition = Vector3(0.0, -0.12, 0.0)
+m_Speed = 0.01
+m_DeadSpeed = 0.005
+m_DeadPosition = Vector3(0.0, -0.12, 0.0)
+enabled = true
+metadata/ucomp = true
+
+[node name="Eyelid" type="Sprite2D" parent="Left Eye"]
+position = Vector2(0.6, -6.1)
+z_index = 202
+z_as_relative = false
+texture = ExtResource("7")
+flip_h = true
+metadata/ulayer = 0
+
+[node name="Pupil" type="Sprite2D" parent="Left Eye"]
+position = Vector2(-6e-06, 12.000001)
+z_index = 201
+z_as_relative = false
+texture = ExtResource("8")
+metadata/ulayer = 0
+
+[node name="Smile" type="Sprite2D" parent="."]
+position = Vector2(0.0, 122.0)
+z_index = 1
+z_as_relative = false
+metadata/ulayer = 0
+
+[node name="Animator" type="AnimationPlayer" parent="."]
+script = ExtResource("9")
+root_node = NodePath("..")
+metadata/ucomp = true
+controller_json = "res://converted/controllers/Mace.json"
+libraries = {
+"": ExtResource("10")
+}
+update_mode = 0
+enabled = true

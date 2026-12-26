@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Tiles_256/Asset 40.png" id="1"]
+
+[node name="dirt hill left" type="Sprite2D"]
+position = Vector2(18789.833, -634.4988)
+z_index = -800
+z_as_relative = false
+texture = ExtResource("1")
+metadata/ulayer = 0
