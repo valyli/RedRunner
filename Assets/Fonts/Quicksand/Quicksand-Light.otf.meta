@@ -1,15 +1,13 @@
 fileFormatVersion: 2
 guid: fb13df529b1e6914390352709c66f9aa
-timeCreated: 1499665893
-licenseType: Pro
 TrueTypeFontImporter:
+  externalObjects: {}
   serializedVersion: 4
   fontSize: 16
   forceTextureCase: -2
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
-  fontName: Quicksand
   fontNames:
   - Quicksand
   fallbackFontReferences:
@@ -24,6 +22,9 @@ TrueTypeFontImporter:
   customCharacters: 
   fontRenderingMode: 0
   ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  subsetRecipes: []
   userData: 
   assetBundleName: 
   assetBundleVariant: 
