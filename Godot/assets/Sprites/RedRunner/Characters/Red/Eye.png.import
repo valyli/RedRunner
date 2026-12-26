@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b66e1vqgew4ql"
+uid="uid://di8853tu3rixf"
 path.etc2="res://.godot/imported/Eye.png-a7c984b0af83f1dd94dc7a5a26c02f56.etc2.ctex"
 metadata={
 "imported_formats": ["etc2_astc"],
@@ -40,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=0

@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gk3qdmm850ov"
+uid="uid://cohta5qdx1hwt"
 path.etc2="res://.godot/imported/Far Top Cloud-0۱.png-f51c3513c6f7df79174815226e19cb19.etc2.ctex"
 metadata={
 "imported_formats": ["etc2_astc"],
@@ -40,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=0

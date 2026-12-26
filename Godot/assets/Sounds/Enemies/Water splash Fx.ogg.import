@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bon4euu6f55d2"
+path="res://.godot/imported/Water splash Fx.ogg-b7094b20c84e4e1e5cb5c30d749b15e4.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/Sounds/Enemies/Water splash Fx.ogg"
+dest_files=["res://.godot/imported/Water splash Fx.ogg-b7094b20c84e4e1e5cb5c30d749b15e4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

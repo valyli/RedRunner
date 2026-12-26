@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1xypa6jmdyfs"
+uid="uid://6lrfgtrug6x8"
 path.etc2="res://.godot/imported/Asset 79.png-23e2f06c9b7f58722c649419a9bacef6.etc2.ctex"
 metadata={
 "imported_formats": ["etc2_astc"],
@@ -40,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=0

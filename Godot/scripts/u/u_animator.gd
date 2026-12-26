@@ -51,6 +51,7 @@ func _ready() -> void:
 		_cache[controller_json] = JSON.parse_string(f.get_as_text()) if f else {}
 	ctrl = _cache[controller_json]
 	_last_us = Time.get_ticks_usec()
+	_setup_offscreen()
 	rebind()
 	_collect_fade()
 
@@ -85,6 +86,110 @@ func _collect_fade() -> void:
 				# 节点自己改 visible 时 Godot 会重设渲染服务器的可见性，下一帧按透明度再盖一次
 				n.visibility_changed.connect(func(): e[1] = n.visible)
 
+## EXP-0078 p14 CPU 优化：屏幕外的金币、水面不推进动画。
+## 条件：根节点在主画布里；库里每个动画都只有值轨道、只改 Sprite2D / 界面节点的贴图、偏移、颜色、帧这类只影响画面的属性。
+## 根节点下挂一个比图大一圈的屏幕可见检测（VisibleOnScreenNotifier2D，引擎渲染时顺带判断），不在屏幕上、当前动画循环播放、
+## 又在上面的空闲快路径里时，只记下欠的时间；一回到屏幕（检测范围比图大一圈，图露出来之前就回来了）或要切状态时，
+## 直接跳到"一直在播的话现在该到的位置"（seek 带更新，取那一刻的值），所以画面和逻辑都和一直推进一样。原版 Unity 是"一直播"（Always Animate）
+const VIS_PROPS := ["texture", "offset", "modulate", "self_modulate", "frame", "frame_coords", "flip_h", "flip_v", "region_rect", "color"]
+static var _vis_only := {}   # Animation → 是否只改画面
+var _vis: VisibleOnScreenNotifier2D
+var _vis_frame := 0
+var _vis_anims := {}         # 动画名 → 可以在屏幕外不推进
+var _vis_targets: Array = []  # 这些动画改的节点
+## 跑测自查（cfg animcheck=1）：每帧画之前，欠着时间（没推进）的动画机，它改的图有没有落在屏幕里——有就说明这一帧画出了旧样子。
+## stale = [画出旧样子的次数, 欠着时间的动画机·帧数]，bench 的 pf 事件里记 astale
+static var stale := [0, 0]
+static var _chk := -1
+
+func _setup_offscreen() -> void:
+	if not ProjectSettings.get_setting("u/anim_offscreen_skip", true):
+		return
+	var root := get_node_or_null(root_node)
+	if not (root is Node2D) or not root.is_inside_tree() or root.get_canvas_layer_node() != null:
+		return
+	var inv: Transform2D = root.get_global_transform().affine_inverse()
+	var rect := Rect2()
+	var have := false
+	for ln in get_animation_library_list():
+		var lib := get_animation_library(ln)
+		for an in lib.get_animation_list():
+			var a := lib.get_animation(an)
+			if not _vis_only.has(a):
+				var ok := a.get_track_count() > 0
+				for t in a.get_track_count():
+					var sub := str(a.track_get_path(t).get_concatenated_subnames()).get_slice(":", 0)
+					if a.track_get_type(t) != Animation.TYPE_VALUE or not sub in VIS_PROPS:
+						ok = false
+						break
+				_vis_only[a] = ok
+			if not _vis_only[a]:
+				return
+			for t in a.get_track_count():
+				var n := root.get_node_or_null(NodePath(str(a.track_get_path(t).get_concatenated_names())))
+				var lr: Rect2
+				if n is Sprite2D:
+					lr = n.get_rect()
+				elif n is Control:
+					lr = Rect2(Vector2.ZERO, n.size)
+				else:
+					return
+				if not _vis_targets.has(n):
+					_vis_targets.append(n)
+				var r: Rect2 = (inv * n.get_global_transform() * lr).abs()
+				rect = rect.merge(r) if have else r
+				have = true
+			_vis_anims[an] = a.loop_mode != Animation.LOOP_NONE
+	if not have:
+		return
+	_vis = VisibleOnScreenNotifier2D.new()
+	_vis.name = "AnimVis"
+	_vis.rect = rect.grow(maxf(128.0, maxf(rect.size.x, rect.size.y)))
+	_vis_frame = Engine.get_frames_drawn()
+	root.add_child.call_deferred(_vis, false, Node.INTERNAL_MODE_BACK)   # 内部子节点：get_children / get_child_count 看不到，不影响游戏脚本按序号找子物体
+	# 对象池取出（显示 + rebind）、重新显示时，检测结果还是上一次画的时候的，等画过一帧再信它
+	root.visibility_changed.connect(func(): _vis_frame = Engine.get_frames_drawn())
+	if _chk < 0:
+		var b = get_node_or_null("/root/Bench")
+		_chk = 1 if b != null and str(b.Cfg.get("animcheck", "0")) == "1" else 0
+	if _chk == 1:
+		RenderingServer.frame_pre_draw.connect(_check_stale)
+
+func _check_stale() -> void:
+	if not is_inside_tree():
+		return
+	var owed := false
+	for L in layers:
+		if L.pend > 0.0:
+			owed = true
+	if not owed:
+		return
+	stale[1] += 1
+	var vr := get_viewport().get_visible_rect()
+	for n in _vis_targets:
+		if is_instance_valid(n) and n.is_visible_in_tree():
+			var lr: Rect2 = n.get_rect() if n is Sprite2D else Rect2(Vector2.ZERO, n.size)
+			if (n.get_global_transform_with_canvas() * lr).abs().intersects(vr):
+				stale[0] += 1
+				return
+
+func _offscreen() -> bool:
+	return _vis != null and Engine.get_frames_drawn() > _vis_frame + 1 and _vis.is_inside_tree() and not _vis.is_on_screen()
+
+func flush_all() -> void:
+	for L in layers:
+		if L.pend > 0.0:
+			_flush(L)
+
+func _exit_tree() -> void:
+	U.anim_owing.erase(self)
+
+func _flush(L: Dictionary) -> void:
+	var a: Animation = L.player.get_animation(L.an) if L.player.has_animation(L.an) else null
+	if a != null and L.player.current_animation == L.an:
+		L.player.seek(fposmod(L.player.current_animation_position + L.pend, a.length), true)
+	L.pend = 0.0
+
 func _cull_fade() -> void:
 	for e in _fade:
 		var n: CanvasItem = e[0]
@@ -97,6 +202,7 @@ func _cull_fade() -> void:
 
 ## Animator.Rebind()：参数回默认、每层回默认状态从头播
 func rebind() -> void:
+	_vis_frame = Engine.get_frames_drawn()
 	params.clear()
 	ptypes.clear()
 	for p in ctrl.get("params", []):
@@ -117,7 +223,7 @@ func rebind() -> void:
 				pl.add_animation_library(ln, get_animation_library(ln))
 			add_child(pl)
 			pl.root_node = NodePath("../" + str(root_node))
-		var L := {"d": ld, "player": pl, "cur": "", "t": 0.0, "len": 1.0, "blend": 0.0, "child": -1, "efix": -1.0, "an": "", "first": false, "src": {}}
+		var L := {"d": ld, "player": pl, "cur": "", "t": 0.0, "len": 1.0, "blend": 0.0, "child": -1, "efix": -1.0, "an": "", "first": false, "src": {}, "sp": -1.0, "gate": null, "skip": false, "pend": 0.0}
 		layers.append(L)
 		if ld.get("default", "") != "":
 			_enter(L, ld.default, 0.0, 0.0)
@@ -168,9 +274,57 @@ func _state_speed(L: Dictionary) -> float:
 		sp *= float(s.motion.children[L.child].get("timescale", 1.0))
 	return sp
 
+## EXP-0078 p14 CPU 优化：每帧 70 来个动画机（金币、按钮、锤子……）绝大多数时间停在一个状态里等触发参数，
+## 照原样每帧要查十几次字典（速度、任意状态过渡、本状态过渡、条件、混合树、补发事件）。进状态时（_enter）先算好：
+## 速度不跟参数走（L.sp）、不是混合树、所有过渡都不看退出时间且每条都要求某个触发 / 布尔参数为真（L.gate 列出这些参数）。
+## 这样的状态在不混合、没有待补发事件时，只要 gate 里的参数都不为真，就一定没有过渡能触发，直接推进时间——和下面完整路径的结果一样。
+func _compile(L: Dictionary) -> void:
+	L.sp = -1.0
+	L.gate = null
+	L.skip = _vis != null and _vis_anims.get(L.an, false)
+	var s: Dictionary = L.d.states[L.cur]
+	if L.child >= 0 or s.get("speed_param", "") != "":
+		return
+	var gate: Array = []
+	for tr in L.d.get("any", []) + s.get("transitions", []):
+		if tr.get("has_exit", false):
+			return
+		var p = null
+		for c in tr.conds:
+			if int(c[0]) == 1:
+				p = c[1]
+				break
+		if p == null:
+			return
+		if not gate.has(p):
+			gate.append(p)
+	L.sp = float(s.get("speed", 1.0))
+	L.gate = gate
+
 func _tick_layer(L: Dictionary, dt: float) -> void:
 	if L.cur == "":
 		return
+	if L.gate != null and L.blend <= 0.0 and L.efix < 0.0:
+		var idle := true
+		for p in L.gate:
+			if params.get(p, false):
+				idle = false
+				break
+		if idle:
+			var fdt: float = dt * L.sp
+			L.t += fdt
+			L.first = false
+			if L.skip and _offscreen():
+				if L.pend <= 0.0:
+					U.anim_owing[self] = true
+				L.pend += fdt
+				return
+			if L.pend > 0.0:
+				_flush(L)
+			L.player.advance(fdt)
+			return
+	if L.pend > 0.0:
+		_flush(L)
 	var prev: float = L.t / max(L.len, 0.0001)
 	var sdt := dt * _state_speed(L)
 	L.t += sdt
@@ -311,6 +465,7 @@ func _enter(L: Dictionary, sname: String, blend: float, offset: float) -> void:
 			L.efix = L.t
 	else:
 		L.t = offset
+	_compile(L)
 
 ## 交叉淡入时补发新状态开头的动画事件。
 ## Godot AnimationPlayer 混合开始时新动画权重从 0 起算（1 - 旧动画剩余权重，且先算当前动画再扣旧动画），

@@ -5,6 +5,10 @@
 ##   noparts 藏所有粒子 · notiles 藏世界里的平铺块（NinePatchRect，不含界面）· nosprites 藏世界里的 Sprite2D · noblocks 藏远景山块（贴图在 Background/ 下的 Sprite2D）
 ##   noui 藏界面层 · direct / nodirect 根视口直接画到屏幕 / 不直接画（省一张中间缓冲和一次全屏拷贝；游戏默认开，见 scripts/u/u.gd update_direct）
 ##   nofill / fill 粒子改回整块方片 / 改画贴合轮廓的三角形（引擎补丁 CPUParticles2D.fill_polygon，见 scripts/u/u.gd _apply_fill）
+##   unsh 远景云粒子换成无光照着色器（render_mode unshaded，Unity 旧版粒子着色器本来就不算光照）· nomint 只藏地平线三层（Mint / Mint 2 / Sky Waves）
+##   p12 起游戏默认已给粒子加无光照材质（scripts/u/u.gd unlit_on），下面三个只换远景层粒子：shaded 换回默认 2D 着色器（不加材质，p11 以前的样子）·
+##   lean 无光照 + 自己写 COLOR = 贴图 × 顶点色（模板里 MSDF / LCD / 裁 UV 这几支分支算出的颜色被覆盖，编译器会删掉）· leanmp 同 lean 再用 mediump（Mali 上半精度两倍吞吐）
+##   occ / noocc 遮挡剔除开 / 关（盖满屏幕时不画远景层，见 scripts/u/u.gd _occ_update；游戏默认开）
 ##   用 + 连起来同时开几个，如 direct+nofill
 extends RefCounted
 
@@ -17,6 +21,9 @@ var _dt := {}
 var _mn := {}
 var _gp := {}
 var _root: Node
+var _unsh_mat: ShaderMaterial
+var _mats := {}
+const LEAN := "shader_type canvas_item;\nrender_mode unshaded;\nvarying %s vec4 vc;\nvoid vertex() { vc = COLOR; }\nvoid fragment() { %s vec4 t = texture(TEXTURE, UV); COLOR = t * vc; }\n"
 
 func _init(spec: String, knob_secs: float, root: Node) -> void:
 	names = spec.split(",", false)
@@ -64,9 +71,29 @@ func _apply(spec: String) -> void:
 				U.direct_force = 1 if k == "direct" else 0
 				U.update_direct()
 				_hidden.append("direct")
+			"occ", "noocc":
+				U.occ_force = 1 if k == "occ" else 0
+				_hidden.append("occ")
 			"fill", "nofill":
 				_fill(_root, k == "fill")
 				_hidden.append("fill1" if U.fill_on() else "fill0")
+			"unsh":
+				if _unsh_mat == null:
+					var sh := Shader.new()
+					sh.code = "shader_type canvas_item;\nrender_mode unshaded;\n"
+					_unsh_mat = ShaderMaterial.new()
+					_unsh_mat.shader = sh
+				_unsh(_root, false, _unsh_mat)
+			"shaded":
+				_unsh(_root, false, null)
+			"lean", "leanmp":
+				if not _mats.has(k):
+					var p := "highp" if k == "lean" else "mediump"
+					var sh := Shader.new()
+					sh.code = LEAN % [p, p]
+					_mats[k] = ShaderMaterial.new()
+					_mats[k].shader = sh
+				_unsh(_root, false, _mats[k])
 			"base":
 				pass
 			_:
@@ -78,8 +105,13 @@ func _revert() -> void:
 			if n == "direct":
 				U.direct_force = -1
 				U.update_direct()
+			elif n == "occ":
+				U.occ_force = -1
 			else:
 				_fill(_root, n == "fill1")
+		elif n is Array:
+			if is_instance_valid(n[0]):
+				n[0].material = n[1]
 		elif is_instance_valid(n):
 			n.visible = true
 	_hidden.clear()
@@ -89,6 +121,15 @@ static func _fill(n: Node, on: bool) -> void:
 		n.set("fill_polygon", n.get_meta("ufill") if on else PackedVector2Array())
 	for c in n.get_children():
 		_fill(c, on)
+
+func _unsh(n: Node, in_px: bool, mat: Material) -> void:
+	if n is CanvasLayer:
+		in_px = n.name.ends_with("_px")
+	if in_px and n is CPUParticles2D:
+		_hidden.append([n, n.material])
+		n.material = mat
+	for c in n.get_children():
+		_unsh(c, in_px, mat)
 
 func _collect(n: Node, k: String, in_px: bool) -> void:
 	if n is CanvasLayer:
@@ -105,6 +146,7 @@ func _collect(n: Node, k: String, in_px: bool) -> void:
 		var hit := false
 		match k:
 			"noclouds": hit = in_px and n is CPUParticles2D
+			"nomint": hit = in_px and n is CPUParticles2D and (str(n.get_parent().name).begins_with("Mint") or str(n.get_parent().name).begins_with("Sky Waves") or str(n.name).begins_with("Mint") or str(n.name).begins_with("Sky Waves"))
 			"noparts": hit = n is CPUParticles2D
 			"notiles": hit = not in_px and n is NinePatchRect
 			"nosprites": hit = not in_px and n is Sprite2D

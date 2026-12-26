@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" path="res://assets/Sprites/RedRunner/Water/image 1.png" id="13"]
 [ext_resource type="Script" path="res://scripts/game/RedRunner/Enemies/Water.gd" id="14"]
 [ext_resource type="Script" path="res://scripts/u/u_audio_source.gd" id="15"]
-[ext_resource type="AudioStream" path="res://assets/Sounds/Enemies/Water.wav" id="16"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Enemies/Water.ogg" id="16"]
 [ext_resource type="AnimationLibrary" path="res://converted/anims/image 1_ad2d553846.tres" id="17"]
 [ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Environment/Environment/Environment_1.tres" id="18"]
 [ext_resource type="Texture2D" path="res://converted/sprites/Sprites/RedRunner/Environment/Environment/Environment_0.tres" id="19"]

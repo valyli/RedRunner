@@ -83,15 +83,20 @@ func _ensure_start() -> bool:
 			call("Start")
 	return true
 
+## 有没有 Update / LateUpdate 第一次用时查一次记下（脚本运行中不会换），省掉每帧每个脚本几次 has_method（EXP-0078 p14）
+var _upd := -1
+
 func _process(_d: float) -> void:
 	if not _ensure_start():
 		return
-	if not (has_method("Update") or has_method("LateUpdate")):
+	if _upd < 0:
+		_upd = (1 if has_method("Update") else 0) | (2 if has_method("LateUpdate") else 0)
+	if _upd == 0:
 		set_process(false)
 		return
-	if has_method("Update"):
-		call("Update")
-	if has_method("LateUpdate"):
+	if _upd & 1:
+		call(&"Update")
+	if _upd & 2:
 		U.late(self)
 
 func _physics_process(_d: float) -> void:

@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://yswkub0eurcw"
-path.etc2="res://.godot/imported/Block Far_1.png-911ea38e97c6a851e09c4e87fb2df3f2.etc2.ctex"
+path="res://.godot/imported/Block Far_1.png-911ea38e97c6a851e09c4e87fb2df3f2.ctex"
 metadata={
-"imported_formats": ["etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/Sprites/RedRunner/Background/Block Far_1.png"
-dest_files=["res://.godot/imported/Block Far_1.png-911ea38e97c6a851e09c4e87fb2df3f2.etc2.ctex"]
+dest_files=["res://.godot/imported/Block Far_1.png-911ea38e97c6a851e09c4e87fb2df3f2.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

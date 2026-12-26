@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btfoi30eugjri"
-path.etc2="res://.godot/imported/Asset 40.png-ebca28218b4800a0a872163b2a887a99.etc2.ctex"
+path="res://.godot/imported/Asset 40.png-ebca28218b4800a0a872163b2a887a99.ctex"
 metadata={
-"imported_formats": ["etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/Sprites/RedRunner/Tiles_256/Asset 40.png"
-dest_files=["res://.godot/imported/Asset 40.png-ebca28218b4800a0a872163b2a887a99.etc2.ctex"]
+dest_files=["res://.godot/imported/Asset 40.png-ebca28218b4800a0a872163b2a887a99.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -40,5 +39,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=0

@@ -62,6 +62,11 @@ var _mains: PackedFloat32Array = PackedFloat32Array()
 var _gpus: PackedFloat32Array = PackedFloat32Array()
 var _vp_rid: RID
 var _ab_done := false
+var _abu_done := false
+var _occ_prev := [0, 0]
+var _abo: Array = []      # ab_occ=<秒,秒,…>：开跑后这些时刻各拍一对「遮挡剔除开 / 关」
+var _abo_busy := false
+var _occd: Array = []     # occ_dump=<秒,秒,…>：排查哪里没盖住（打到 stdout 的 OCC_DUMP 行）
 var _abd_done := false
 var _knobs = null          # knobs=…（A15 GPU 排查）：knobs.gd，测量期间轮换开关
 
@@ -161,8 +166,15 @@ func _ready() -> void:
 	# fade=0（EXP-0078 p9 对照用）：关掉 u_animator 里"透明度 / 缩放为 0 的界面节点不画"（ui/canvas_group.gd 那一层照旧）
 	if F("fade", 1.0) == 0.0:
 		ProjectSettings.set_setting("u/cull_fade", false)
+	# animskip=0（EXP-0078 p14 对照用）：关掉 u_animator 里"屏幕外的金币 / 水面不推进动画"
+	if F("animskip", 1.0) == 0.0:
+		ProjectSettings.set_setting("u/anim_offscreen_skip", false)
 	if F("shots", 1.0) == 1.0:
 		_shot_times = [5.0, 30.0, 90.0]
+	if Cfg.has("occ_dump"):
+		_occd = Array(str(Cfg["occ_dump"]).split(",", false)).map(func(v): return float(v))
+	if Cfg.has("ab_occ"):
+		_abo = Array(str(Cfg["ab_occ"]).split(",", false)).map(func(v): return float(v))
 	_vp_rid = get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(_vp_rid, true)
 
@@ -574,6 +586,17 @@ func _process(delta: float) -> void:
 	if not _ab_done and F("ab_shot", -1.0) > 0.0 and tr >= F("ab_shot", -1.0):
 		_ab_done = true
 		_ab_shot()
+	# ab_unsh=<秒>：p11b 后加。这一刻暂停整棵树，同一帧分别拍远景云「原着色器」和「无光照着色器」两张（换着色器不改画面的逐像素证据）
+	if not _abu_done and F("ab_unsh", -1.0) > 0.0 and tr >= F("ab_unsh", -1.0):
+		_abu_done = true
+		_ab_unsh(tr)
+	if _occd.size() > 0 and tr >= float(_occd[0]):
+		_occd.pop_front()
+		for l in U.occ_dump():
+			print("OCC_DUMP t=%.1f %s" % [tr, l])
+	if not _abo_busy and not _abo.is_empty() and tr >= float(_abo[0]):
+		_abo.pop_front()
+		_ab_occ(tr)
 	if _knobs == null and str(Cfg.get("knobs", "")) != "" and tr >= warm:
 		_knobs = load("res://scripts/bench/knobs.gd").new(str(Cfg["knobs"]), F("knob_secs", 6.0), get_tree().root)
 	if not _rec and _seg_idx < segs and tr >= warm + _seg_idx * seg_secs:
@@ -664,7 +687,9 @@ func _log_pf() -> void:
 		.i("prim", int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))) \
 		.i("obj", int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))) \
 		.i("vmem_mb", int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0)) \
-		.i("pnodes", pn).i("parts", parts).s("ui", ",".join(ui)).s("fade", "%d/%d" % fade).n("cx", cp.x).n("cy", cp.y))
+		.i("pnodes", pn).i("parts", parts).s("ui", ",".join(ui)).s("fade", "%d/%d" % fade).n("cx", cp.x).n("cy", cp.y) \
+		.i("occ", U.occ_stats[0] - _occ_prev[0]).i("occn", U.occ_stats[1] - _occ_prev[1]).i("occ_nodes", U._occ_nodes.size()).s("astale", "%d/%d" % UAnimator.stale))
+	_occ_prev = U.occ_stats.duplicate()
 	_pf_d.clear()
 
 func _coins() -> int:
@@ -774,6 +799,55 @@ func _ab_shot() -> void:
 	U.direct_hold -= 1
 	U.update_direct()
 	get_tree().paused = false
+
+func _ab_unsh(tr: float) -> void:
+	# ab_mats=base,shaded,lean,leanmp（p12 加，默认 base,unsh）：依次换成这些开关各拍一张，base 是游戏当前默认
+	var names := str(Cfg.get("ab_mats", "base,unsh")).split(",", false)
+	var k = load("res://scripts/bench/knobs.gd").new(",".join(names), 999.0, get_tree().root)
+	get_tree().paused = true
+	U.direct_hold += 1
+	U.update_direct()
+	await RenderingServer.frame_post_draw
+	for nm in names:
+		k._revert()
+		k._apply(nm)
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		var fn := "abu_t%04.1f_%s.png" % [tr, nm]
+		get_viewport().get_texture().get_image().save_png(OutDir + fn)
+		Log(J.new().s("ev", "ab_unsh").s("file", fn).i("swapped", k._hidden.size()).i("was_unlit", k._hidden.filter(func(h): return h is Array and h[1] != null).size()))
+	k._revert()
+	U.direct_hold -= 1
+	U.update_direct()
+	get_tree().paused = false
+
+## ab_occ：## ab_occ：暂停整棵树，同一帧分别拍遮挡剔除开 / 关（逐像素一致的证据），记下这一帧有没有盖满（covered=1 才真的藏了远景）
+func _ab_occ(tr: float) -> void:
+	_abo_busy = true
+	get_tree().paused = true
+	PhysicsServer2D.set_active(false)
+	var ts: float = U.time_scale
+	U.time_scale = 0.0
+	U.direct_hold += 1
+	U.update_direct()
+	await RenderingServer.frame_post_draw
+	var cov := 0
+	for on in [true, false]:
+		U.occ_force = (2 if F("ab_occ_all", 0.0) == 1.0 else 1) if on else 0
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		if on:
+			cov = 1 if U.occ_hidden else 0
+		var fn := "abo_t%05.1f_%s.png" % [tr, "occ" if on else "noocc"]
+		get_viewport().get_texture().get_image().save_png(OutDir + fn)
+		Log(J.new().s("ev", "ab_occ").s("file", fn).i("covered", cov))
+	U.occ_force = -1
+	U.direct_hold -= 1
+	U.update_direct()
+	U.time_scale = ts
+	PhysicsServer2D.set_active(true)
+	get_tree().paused = false
+	_abo_busy = false
 
 ## ab_direct=<秒>（本机用；兼容层停不干净，开跑后角色还会动，所以要放在开跑前、开始界面淡出后，比如 4 秒）：暂停整棵树，同一帧先「直接画到屏幕」再切回，各保持 2 秒、打 AB_DIRECT 标记，
 ## 由外部从 X 屏幕截图对比（直接画屏时游戏里读不到画面，tools/perf/direct_ab.sh）

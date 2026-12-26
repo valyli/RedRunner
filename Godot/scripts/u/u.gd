@@ -114,6 +114,7 @@ func _ready() -> void:
 	process_physics_priority = -1000
 	_last_us = Time.get_ticks_usec()
 	fixed_delta = 1.0 / float(Engine.physics_ticks_per_second)
+	_occ_init()
 	get_tree().node_added.connect(_on_node_added)
 	_late_runner = _LateRunner.new()
 	_late_runner.name = "LateUpdate"
@@ -128,6 +129,7 @@ func _ready() -> void:
 
 func _on_node_added(n: Node) -> void:
 	_phys_node(n)
+	_occ_add(n)
 	if n is CanvasItem and n.material is ShaderMaterial and n.material.shader != null and n.material.shader.resource_path.ends_with("ui_blur.gdshader"):
 		if not _blur_nodes.has(n):
 			_blur_nodes.append(n)
@@ -137,6 +139,8 @@ func _on_node_added(n: Node) -> void:
 		update_direct.call_deferred()
 	if n is CPUParticles2D and n.has_meta("ufill"):
 		_apply_fill(n)
+	if n is CPUParticles2D and n.material == null and unlit_on():
+		n.material = _unlit_mat()
 	if n is Area2D and n.has_meta("utrigger") and not n.has_meta("uhooked"):
 		n.set_meta("uhooked", true)
 		hook_trigger(n)
@@ -159,6 +163,30 @@ func fill_on() -> bool:
 func _apply_fill(n: CPUParticles2D) -> void:
 	if fill_on() and "fill_polygon" in n:
 		n.set("fill_polygon", n.get_meta("ufill"))
+
+## EXP-0078 p12 A15 GPU 优化：粒子一律换一个精简的 2D 着色器——不算光照、只做"贴图 × 顶点色"、中精度（mediump）。
+## 转换器只转了 Unity 内置旧版粒子着色器 10721（Legacy Shaders/Particles/Alpha Blended，本来就不算光照、lowp），
+## Godot 默认的 2D 着色器每个像素都走一遍 MSDF / LCD / 裁剪矩形的分支，还全程 highp，Mali-G57 上地图开头三层大云很贵。
+## 自定义 fragment 覆盖 COLOR 后模板里那些分支成了死代码，GPU 编译器会删掉，引擎不用改。实际顶点色（含每个粒子的颜色）
+## 在 vertex() 之前已经乘好，原样传下来即可。p12c A15 同一局换着测，地图开头那段上屏帧率：默认 35 → 只关光照 35～37（没用）
+## → 精简 highp 42～49 → 精简 mediump 47～58；同一帧截图：highp 逐像素相同，mediump 0.3% 像素差 1/255（肉眼看不出）。
+## 只给没有材质的粒子加，共用一份材质。默认开；工程设置 u/particle_unlit=false 或跑测 cfg unlit=0 关掉（对照用）。
+const LEAN_SHADER := "shader_type canvas_item;\nrender_mode unshaded;\nvarying mediump vec4 vc;\nvoid vertex() { vc = COLOR; }\nvoid fragment() { mediump vec4 t = texture(TEXTURE, UV); COLOR = t * vc; }\n"
+var _unlit: ShaderMaterial
+
+func unlit_on() -> bool:
+	if not ProjectSettings.get_setting("u/particle_unlit", true):
+		return false
+	var b = get_node_or_null("/root/Bench")
+	return b == null or str(b.Cfg.get("unlit", "1")) != "0"
+
+func _unlit_mat() -> ShaderMaterial:
+	if _unlit == null:
+		var sh := Shader.new()
+		sh.code = LEAN_SHADER
+		_unlit = ShaderMaterial.new()
+		_unlit.shader = sh
+	return _unlit
 
 ## EXP-0078 A15 GPU 优化：根视口直接画到屏幕（RenderingServer.viewport_set_render_direct_to_screen，Godot 自带），
 ## 省一张全屏中间缓冲和每帧一次全屏拷贝。代价是读不到屏幕纹理：用屏幕纹理的界面模糊背景（ui/ui_blur.gdshader）显示期间自动切回。
@@ -203,6 +231,273 @@ static func _drawn(n: CanvasItem) -> bool:
 			return false
 		c = c.get_parent()
 	return true
+
+# ---------------- 遮挡剔除 ----------------
+## EXP-0078 p10 A15 GPU 优化：2D 没有深度测试，开场竖井里满屏是土墙，墙后的远景（云粒子、远山）照样整屏画一遍（knobs noclouds：32→56 帧）。
+## 这里每帧画之前（RenderingServer.frame_pre_draw）检查：主画布里完全不透明的地块（贴图每个像素 alpha=255，或斜坡地块里完全不透明的那半边，tools/occ/opaque_tex.gd 预先列出，
+## 不旋转、无材质、自己和上层透明度都是 1）拼起来能不能盖满整个屏幕（按像素中心算，四边各多留 1 像素）；盖满时把所有远景层（layer < 0 的 CanvasLayer，
+## 一律画在主画布之前）下的节点在渲染服务器里设成不画。只改渲染服务器的可见性，节点自己的 visible 不变，粒子照常模拟，盖不满时原样恢复，画面逐像素不变。
+## 默认开；工程设置 u/occlusion_cull=false 或跑测 cfg occ=0 关；occ_force 给开关轮换用（-1 自动、0 关、1 开）。
+var occ_force := -1
+var occ_hidden := false
+var occ_stats := [0, 0]   # [盖满的帧数, 检查的帧数]
+var _occ_tex := {}
+var _occ_nodes: Array = []
+var _occ_layers: Array = []
+var _occ_off: Array = []
+var _occ_on := true
+var _occ_cfg := true
+
+func occ_on() -> bool:
+	if occ_force >= 0:
+		return occ_force == 1
+	if _occ_cfg:
+		_occ_cfg = false
+		_occ_on = ProjectSettings.get_setting("u/occlusion_cull", true)
+		var b = get_node_or_null("/root/Bench")
+		if b != null and str(b.Cfg.get("occ", "1")) == "0":
+			_occ_on = false
+	return _occ_on
+
+func _occ_init() -> void:
+	var fa := FileAccess.open("res://converted/opaque_textures.json", FileAccess.READ)
+	if fa != null:
+		var d: Dictionary = JSON.parse_string(fa.get_as_text())
+		for f in d:
+			var v = d[f]
+			if v is Array:
+				var rr: Array = []
+				for q in v:
+					rr.append(Rect2(q[0], q[1], q[2], q[3]))
+				_occ_tex[f] = rr
+			else:
+				_occ_tex[f] = null
+	RenderingServer.frame_pre_draw.connect(_occ_update)
+	RenderingServer.frame_pre_draw.connect(_anim_jump_check)
+
+## u_animator 屏幕外不推进动画（EXP-0078 p14）的兜底：检测范围只比图大一圈（至少 128 像素），镜头一帧跳得比这还远
+## （跑测把卡住的角色挪过去、掉下去拉回来）时，进屏幕的图来不及被检测到。镜头一帧移动超过 ANIM_JUMP 世界像素时，
+## 在画之前把所有欠着时间的动画补齐。anim_owing：欠着时间的 UAnimator → true
+const ANIM_JUMP := 64.0
+var anim_owing := {}
+var _anim_ct := Transform2D()
+
+func _anim_jump_check() -> void:
+	var ct := get_viewport().canvas_transform
+	var sc := ct.get_scale().x
+	var jump := sc > 0.0 and (ct.origin - _anim_ct.origin).length() / sc > ANIM_JUMP
+	_anim_ct = ct
+	if jump and not anim_owing.is_empty():
+		for a in anim_owing.keys():
+			if is_instance_valid(a):
+				a.flush_all()
+		anim_owing.clear()
+
+func _occ_add(n: Node) -> void:
+	if n is CanvasLayer:
+		if n.layer < 0:
+			_occ_layers.append(n)
+	elif (n is Sprite2D or n is NinePatchRect) and n.texture != null and _occ_tex.has(n.texture.resource_path):
+		_occ_nodes.append(n)
+
+## 节点画在主画布、可见、不旋转时，把它完全不透明的部分在屏幕上的矩形加进 out（透明度另查 _occ_opaque）。
+## 整张不透明的贴图是整个矩形；斜坡地块是 opaque_tex.gd 切好的阶梯矩形，只认不裁区域、不分帧的 Sprite2D（翻转时跟着翻）
+func _occ_rects(n: CanvasItem, out: Array) -> void:
+	if n.material != null or not n.is_visible_in_tree() or n.get_canvas_layer_node() != null:
+		return
+	if n.texture == null or not _occ_tex.has(n.texture.resource_path):
+		return   # 运行中换了贴图
+	var part = _occ_tex[n.texture.resource_path]
+	var lr: Rect2
+	if n is Sprite2D:
+		if part != null and (n.region_enabled or n.hframes > 1 or n.vframes > 1):
+			return
+		lr = n.get_rect()
+	else:
+		if not n.draw_center or part != null:
+			return
+		lr = Rect2(Vector2.ZERO, n.size)
+	var t: Transform2D = n.get_global_transform_with_canvas()
+	if absf(t.x.y) > 1e-5 or absf(t.y.x) > 1e-5:
+		return
+	if part == null:
+		out.append((t * lr).abs())
+		return
+	var ts: Vector2 = n.texture.get_size()
+	var k := lr.size / ts
+	for q in part:
+		var x: float = ts.x - q.end.x if n.flip_h else q.position.x
+		var y: float = ts.y - q.end.y if n.flip_v else q.position.y
+		out.append((t * Rect2(lr.position + Vector2(x, y) * k, q.size * k)).abs())
+
+## 屏幕像素坐标（窗口拉伸后的）下的屏幕矩形，四边各多 1 像素
+func _occ_screen() -> Rect2:
+	var vp := get_viewport()
+	return (vp.get_final_transform() * vp.get_visible_rect()).abs().grow(1.0)
+
+## 挡板换成屏幕像素坐标、四边各缩 OCC_SHRINK 像素，再换成它盖住的像素中心范围（像素 i 的中心是 i+0.5，光栅化只看中心落没落在里面）：
+## 相邻地块的位置是浮点数，接缝处常有 0.004 像素这样的缝，不按像素中心算会一直判"没盖满"；缝里没有像素中心就不会漏出底下的东西
+const OCC_SHRINK := 0.01
+## 先算屏幕上的部分、再查透明度（往上逐级查父节点）：屏幕外的地块（几百个里大多数）不用查透明度（EXP-0078 p14）
+func _occ_collect(n: CanvasItem, scr: Rect2, rs: Array, ft: Transform2D) -> void:
+	var tmp: Array = []
+	_occ_rects(n, tmp)
+	if tmp.is_empty():
+		return
+	var got: Array = []
+	for r in tmp:
+		var q: Rect2 = (ft * r).abs().grow(-OCC_SHRINK)
+		var x0 := ceilf(q.position.x - 0.5); var x1 := ceilf(q.end.x - 0.5)
+		var y0 := ceilf(q.position.y - 0.5); var y1 := ceilf(q.end.y - 0.5)
+		if x1 > x0 and y1 > y0:
+			var pr := Rect2(x0, y0, x1 - x0, y1 - y0)
+			if pr.intersects(scr):
+				got.append(pr.intersection(scr))
+	if not got.is_empty() and _occ_opaque(n):
+		rs.append_array(got)
+
+## 自己和上层的透明度都是 1、不裁子节点
+static func _occ_opaque(n: CanvasItem) -> bool:
+	if n.self_modulate.a < 1.0 or n.clip_children != CanvasItem.CLIP_CHILDREN_DISABLED:
+		return false
+	var c: Node = n
+	while c is CanvasItem:
+		if c.modulate.a < 1.0:
+			return false
+		c = c.get_parent()
+	return true
+
+## 没藏时（绝大多数时间：只有开场竖井这类地方盖得满）每 OCC_EVERY 帧才查一次。晚几帧藏只是少省几帧 GPU，画面不变；
+## 藏着时每帧都查，一盖不满当帧就恢复。A15 跑测里 39 个 10 秒窗口只有 3 个盖满过，每帧全查本机要 1.4 毫秒（EXP-0078 p14 剖析）。
+## 开关轮换 / 逐像素对比（occ_force ≥ 0）时每帧查，测试照旧
+const OCC_EVERY := 6
+var _occ_wait := 0
+
+func _occ_update() -> void:
+	var want := false
+	if occ_on() and not _occ_layers.is_empty():
+		if occ_force < 0 and not occ_hidden and _occ_wait > 0:
+			_occ_wait -= 1
+			return
+		var scr := _occ_screen()
+		var ft := get_viewport().get_final_transform()
+		var rs: Array = []
+		var i := 0
+		while i < _occ_nodes.size():
+			var n = _occ_nodes[i]
+			if not is_instance_valid(n) or not n.is_inside_tree():
+				_occ_nodes.remove_at(i)
+				continue
+			i += 1
+			_occ_collect(n, scr, rs, ft)
+		want = _occ_covers(scr, rs)
+		occ_stats[1] += 1
+		if want:
+			occ_stats[0] += 1
+		else:
+			_occ_wait = OCC_EVERY - 1
+	if occ_force == 2:
+		want = true   # 排查用：不管盖没盖满都藏（bench ab_occ_all=1）
+	if want:
+		_occ_hide()
+	elif occ_hidden:
+		_occ_show()
+
+## 一组轴对齐矩形的并集是否盖满 scr：按所有竖边切成竖条，每条里把盖住整条宽的矩形的纵向区间合并，看能否从上连到下
+static func _occ_covers(scr: Rect2, rs: Array, miss: Array = []) -> bool:
+	if rs.is_empty():
+		miss.append(scr.get_center())
+		return false
+	var xs := PackedFloat32Array([scr.position.x, scr.end.x])
+	for r in rs:
+		xs.append(r.position.x)
+		xs.append(r.end.x)
+	xs.sort()
+	var x0 := scr.position.x
+	for x1 in xs:
+		if x1 - x0 < 1e-3:
+			continue
+		var mid := (x0 + x1) * 0.5
+		var iv: Array = []
+		for r in rs:
+			if r.position.x < mid and r.end.x > mid:
+				iv.append(Vector2(r.position.y, r.end.y))
+		if iv.is_empty():
+			miss.append(Vector2(mid, scr.get_center().y))
+			return false
+		iv.sort_custom(func(a, b): return a.x < b.x)
+		var y := scr.position.y
+		for v in iv:
+			if v.x > y + 1e-3:
+				miss.append(Vector2(mid, (y + v.x) * 0.5))
+				return false
+			y = maxf(y, v.y)
+		if y < scr.end.y - 1e-3:
+			miss.append(Vector2(mid, (y + scr.end.y) * 0.5))
+			return false
+		x0 = x1
+	return true
+
+## 排查用（bench occ_dump）：这一帧哪一点没盖住、屏幕上盖着这一点的都是什么节点
+func occ_dump() -> Array:
+	var scr := _occ_screen()
+	var rs: Array = []
+	for n in _occ_nodes:
+		if is_instance_valid(n) and n.is_inside_tree():
+			_occ_collect(n, scr, rs, get_viewport().get_final_transform())
+	var miss: Array = []
+	var ok := _occ_covers(scr, rs, miss)
+	var out := ["covered=%s rects=%d miss=%s" % [ok, rs.size(), str(miss)]]
+	if miss.is_empty():
+		return out
+	var pt: Vector2 = get_viewport().get_final_transform().affine_inverse() * miss[0]
+	for n in get_tree().root.find_children("*", "CanvasItem", true, false):
+		if not (n is Node2D or n is Control) or not n.is_visible_in_tree():
+			continue
+		var cl = n.get_canvas_layer_node()
+		if cl != null and cl.layer >= 0:
+			continue
+		var lr := Rect2()
+		if n is Sprite2D:
+			lr = n.get_rect()
+		elif n is Control:
+			lr = Rect2(Vector2.ZERO, n.size)
+		elif n is Polygon2D:
+			var pts: PackedVector2Array = n.polygon
+			if pts.size() > 0:
+				lr = Rect2(pts[0], Vector2.ZERO)
+				for q in pts:
+					lr = lr.expand(q)
+		elif n.has_method("get_rect"):
+			lr = n.get_rect()
+		else:
+			continue
+		var r: Rect2 = (n.get_global_transform_with_canvas() * lr).abs()
+		if r.intersects(Rect2(pt - Vector2(160, 160), Vector2(320, 320))):
+			var tex = n.get("texture")
+			out.append("L=%s %s %s z=%d tex=%s opq=%s rect=%s mod=%s mat=%s" % [str(cl.layer) if cl != null else "main", n.get_class(), str(n.get_path()).right(70), n.z_index, tex.resource_path if tex != null else "-", _occ_tex.has(tex.resource_path) if tex != null else false, str(r), str(n.modulate) + "/" + str(n.self_modulate), n.material != null])
+	return out
+
+func _occ_hide() -> void:
+	occ_hidden = true
+	var i := 0
+	while i < _occ_layers.size():
+		var L = _occ_layers[i]
+		if not is_instance_valid(L) or not L.is_inside_tree():
+			_occ_layers.remove_at(i)
+			continue
+		i += 1
+		for c in L.get_children():
+			if c is CanvasItem and not _occ_off.has(c):
+				_occ_off.append(c)
+				RenderingServer.canvas_item_set_visible(c.get_canvas_item(), false)
+
+func _occ_show() -> void:
+	occ_hidden = false
+	for c in _occ_off:
+		if is_instance_valid(c):
+			RenderingServer.canvas_item_set_visible(c.get_canvas_item(), c.visible)
+	_occ_off.clear()
 
 # ---------------- Start 队列 ----------------
 # Unity：场景里（和上一帧新建）的物体，Start 都在下一个 FixedUpdate / 物理步之前调完。

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ckffo26b2wgoo"
+path="res://.godot/imported/Saw Sawing.ogg-81ace5657bafc48376184531d9463c52.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/Sounds/Enemies/Saw Sawing.ogg"
+dest_files=["res://.godot/imported/Saw Sawing.ogg-81ace5657bafc48376184531d9463c52.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
