@@ -1,0 +1,63 @@
+# RedRunner：Unity → Godot 4.8 迁移（AI 完成）
+
+> English summary: this branch adds a Godot 4.8 port of RedRunner, produced by an AI agent from the Unity
+> project in this repo (no hand-written code), plus the converter and the tools used to compare the two
+> engines on Android phones. The Unity project at the repo root is kept and only gained an opt-in bench mode.
+
+## 目录
+
+| 位置 | 是什么 |
+|---|---|
+| 仓库根目录 | Unity 原版工程（升级到 6000.7.1f1、改成文本序列化，加了默认关闭的跑测模式；音效换成合成替身） |
+| `Godot/` | 迁移后的 Godot 4.8 工程（GDScript、2D、100 像素 = 1 Unity 单位） |
+| `GodotPort/u2g/` | Unity 文本 YAML → Godot 转换工具（场景、预制体、动画、状态机、物理 / 标签设置、资源） |
+| `GodotPort/tools/` | 包体对齐、内存、GPU 分析、两边结果比对用的脚本（按实验时的目录写的路径，用前要改） |
+| `GodotPort/docs/` | 跑测规格 `BENCH-SPEC.md`、67 项功能对照表 `FEATURES.md`、Unity 侧改动清单 `BENCH-CHANGES.md` |
+
+提交历史就是迁移过程：
+
+1. Unity 升级 + 文本序列化（转换工具要读 YAML）
+2. Unity 加跑测模式（种子固定的规则机器人，两边地形和跳跃一致）
+3. Godot 第一版：转换工具 + AI 逐行移植 C# 脚本 + Unity 兼容层 `Godot/scripts/u/`
+4. Godot 优化版：包体、内存、手机 GPU / CPU 优化（每项都能单独关掉做对照）
+
+想看第一版和优化版差在哪：`git diff <第 3 个提交> <第 4 个提交> -- Godot/`。
+
+## 打开和运行
+
+1. 用 Godot 4.8 打开 `Godot/project.godot`，第一次打开会导入资源（会补 uid，属正常）。
+2. 直接运行是正常游戏（菜单、手动玩、会死）。跑测模式只在找到 `bench/bench.cfg` 且 `bench=1` 时打开，见 `docs/BENCH-SPEC.md`。
+3. 重新转换（可选）：`python3 GodotPort/u2g/convert.py`，默认读仓库根目录的 Unity 工程、写进 `Godot/`；也可以用环境变量 `U2G_UNITY` / `U2G_GODOT` 指到别处。
+
+## 出安卓包
+
+- **渲染器**：工程默认是 Mobile（Vulkan）。手机对比用的是 **Compatibility（OpenGL ES 3）**，在中低端机上更快：把 `project.godot` 里 `[rendering]` 的两行 `rendering_method` 改成 `"gl_compatibility"`。
+- **引擎**：官方 4.8 模板就能跑。粒子贴合轮廓（`CPUParticles2D.fill_polygon`）要用打了补丁的引擎，补丁在 <https://github.com/valyli/godot/tree/4.8-mobile-patches>；原版引擎没有这个属性会自动跳过。
+- **按游戏裁剪的模板**（可选，`.so` 63 → 31.5 MB）：
+
+  ```bash
+  scons platform=android target=template_release arch=arm64 generate_apk=yes production=yes \
+    modules_enabled_by_default=no module_gdscript_enabled=yes module_godot_physics_2d_enabled=yes \
+    module_freetype_enabled=yes module_text_server_fb_enabled=yes module_ogg_enabled=yes \
+    module_vorbis_enabled=yes module_mp3_enabled=yes module_webp_enabled=yes \
+    disable_3d=yes disable_physics_3d=yes disable_navigation_2d=yes disable_navigation_3d=yes disable_xr=yes \
+    rendering_device=no vulkan=no swappy=no
+  ```
+
+  只写 `vulkan=no` 会留下没有驱动的 RenderingDevice，4.8 安卓编不过，所以要连 `rendering_device=no` 一起写；`production=yes` 下没有 Vulkan 也要写 `swappy=no`。
+
+## 对比结果（截至 2026-12-26，四台安卓手机）
+
+| 项目 | 结果 |
+|---|---|
+| 功能一致 | 67 项里 64 项实测一致（95.5%），其余 3 项有小差异，写在 `FEATURES.md` |
+| 帧率 | 三台和 Unity 持平（−3% 以内）；最弱那台（Mali-G57）57.6 对 59.6 帧（−3.4%） |
+| 内存（PSS） | Unity 的 0.80～1.05 倍 |
+| 包体 | Unity 的 0.69 倍 |
+| 冷启动 | Unity（关掉启动画面后）的 0.86～0.98 倍 |
+| CPU | 仍比 Unity 高：同口径主线程多用 5～56%（看机型），还在优化 |
+
+## 许可
+
+RedRunner 原作者 Bayat Games，按 MIT 许可开源（见 `LICENSE`，素材另有署名要求的以原仓库说明为准）。迁移代码沿用 MIT。
+原版音效许可不明，所以这个分支两边都换成了 `GodotPort/tools/synth_audio.py` 合成的替身音（文件名、时长和原版对应）。

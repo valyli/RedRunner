@@ -1,5 +1,7 @@
 # Red Runner
 
+> **Branch `godot-port`**: adds a Godot 4.8 port of this game made by an AI agent, plus the converter and comparison tools. See [GodotPort/README.md](GodotPort/README.md).
+
 Red Runner, Awesome Platformer Game.
 
 It is now free and open source and always will be. :clap: :tada:
