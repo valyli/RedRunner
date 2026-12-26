@@ -6,6 +6,7 @@ using UnityEngine.Events;
 using UnityStandardAssets.CrossPlatformInput;
 
 using RedRunner.Utilities;
+using RedRunner.Bench;  // EXP-0078 跑测模式钩子
 
 namespace RedRunner.Characters
 {
@@ -302,7 +303,8 @@ namespace RedRunner.Characters
 
 			if ( transform.position.y < 0f )
 			{
-				Die ();
+				if ( !BenchHooks.Fall ( this ) )  // 跑测：不死，falls+1 并放回（BENCH-CHANGES 1）
+					Die ();
 			}
 
 			// Speed
@@ -330,8 +332,9 @@ namespace RedRunner.Characters
 			}
 
 			// Input Processing
-			Move ( CrossPlatformInputManager.GetAxis ( "Horizontal" ) );
-			if ( CrossPlatformInputManager.GetButtonDown ( "Jump" ) )
+			// 跑测：改读机器人给的输入（BENCH-CHANGES 2）
+			Move ( BenchHooks.On ? BenchHooks.BotHorizontal : CrossPlatformInputManager.GetAxis ( "Horizontal" ) );
+			if ( BenchHooks.On ? BenchHooks.ConsumeBotJump () : CrossPlatformInputManager.GetButtonDown ( "Jump" ) )
 			{
 				Jump ();
 			}
@@ -339,7 +342,7 @@ namespace RedRunner.Characters
 			{
 				StartCoroutine ( CloseEye () );
 			}
-			if ( CrossPlatformInputManager.GetButtonDown ( "Guard" ) )
+			if ( !BenchHooks.On && CrossPlatformInputManager.GetButtonDown ( "Guard" ) )  // 跑测：不读键盘 / 摇杆（BENCH-CHANGES 2）
 			{
 				m_Guard = !m_Guard;
 			}
@@ -359,7 +362,7 @@ namespace RedRunner.Characters
 				}
 			}
 
-			if ( CrossPlatformInputManager.GetButtonDown ( "Roll" ) )
+			if ( !BenchHooks.On && CrossPlatformInputManager.GetButtonDown ( "Roll" ) )  // 跑测：不读键盘 / 摇杆（BENCH-CHANGES 2）
 			{
 				Roll ();
 			}
@@ -481,6 +484,7 @@ namespace RedRunner.Characters
 					Vector2 velocity = m_Rigidbody2D.linearVelocity;
 					velocity.y = m_JumpStrength;
 					m_Rigidbody2D.linearVelocity = velocity;
+					BenchHooks.OnJump ();  // 跑测：jumps+1（BENCH-CHANGES 3）
 					m_Animator.ResetTrigger ( "Jump" );
 					m_Animator.SetTrigger ( "Jump" );
 					m_JumpParticleSystem.Play ();
@@ -512,6 +516,8 @@ namespace RedRunner.Characters
 
 		public override void Die ( bool blood )
 		{
+			if ( BenchHooks.On )  // 跑测：不进死亡流程（兜底，敌人那边已经拦了；BENCH-CHANGES 4）
+				return;
 			if ( !IsDead.Value )
 			{
                 IsDead.Value = true;

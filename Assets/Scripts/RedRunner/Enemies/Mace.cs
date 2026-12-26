@@ -4,6 +4,7 @@ using UnityEngine;
 
 using RedRunner.Characters;
 using RedRunner.Utilities;
+using RedRunner.Bench;  // EXP-0078 跑测模式钩子
 
 namespace RedRunner.Enemies
 {
@@ -67,9 +68,11 @@ namespace RedRunner.Enemies
 			if (character != null && !character.IsDead.Value) {
 				if (pressable) {
 					Slam (position);
+					if (!BenchHooks.On) {  // 跑测：不压扁角色（不会死、不重生，压扁了会一直扁着；BENCH-CHANGES 10）
 					Vector3 scale = character.transform.localScale;
 					scale.y = m_MaulScale;
 					character.transform.localScale = scale;
+					}
 				}
 				Kill (character);
 			}
@@ -85,6 +88,8 @@ namespace RedRunner.Enemies
 
 		public override void Kill (Character target)
 		{
+			if (BenchHooks.Hit (this))  // 跑测：不死，hits+1，狼牙棒照常继续动（BENCH-CHANGES 9）
+				return;
 			m_PathFollower.Stopped = true;
 			target.Die (true);
 			m_Animator.SetTrigger ("Smile");

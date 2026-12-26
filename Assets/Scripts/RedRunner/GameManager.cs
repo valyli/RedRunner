@@ -296,7 +296,9 @@ namespace RedRunner
 
         public void Share(string url)
         {
-            Application.OpenURL(string.Format(url, m_ShareText, m_ShareUrl));
+            var u = string.Format(url, m_ShareText, m_ShareUrl);
+            if (RedRunner.Bench.BenchHooks.Share(u)) return;  // G1 场景测试只记网址、不开浏览器（BENCH-CHANGES 第 9 节）
+            Application.OpenURL(u);
         }
 
         [System.Serializable]

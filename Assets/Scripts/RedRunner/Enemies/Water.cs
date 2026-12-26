@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using RedRunner.Characters;
+using RedRunner.Bench;  // EXP-0078 跑测模式钩子
 
 namespace RedRunner.Enemies
 {
@@ -29,6 +30,8 @@ namespace RedRunner.Enemies
 
 		public override void Kill (Character target)
 		{
+			if (BenchHooks.Fall (target))  // 跑测：不死，falls+1 并放回（BENCH-CHANGES 1）
+				return;
 			target.Die ();
 			Vector3 spawnPosition = target.transform.position;
 			spawnPosition.y += -1f;

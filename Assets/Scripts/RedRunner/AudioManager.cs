@@ -92,6 +92,7 @@ namespace RedRunner
 		{
 			audio.clip = clip;
 			audio.Play ();
+			RedRunner.Bench.BenchHooks.Sound (audio, clip);  // G1 场景测试记录（BENCH-CHANGES 第 9 节），平时不做事
 		}
 
 		public void PlayChestSound (Vector3 position)

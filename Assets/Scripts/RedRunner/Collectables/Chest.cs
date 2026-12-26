@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using RedRunner.Characters;
+using RedRunner.Bench;  // EXP-0078 跑测模式钩子
 
 namespace RedRunner.Collectables
 {
@@ -163,11 +164,12 @@ namespace RedRunner.Collectables
 		{
 			AudioManager.Singleton.PlayChestSound (transform.position);
 			m_ParticleSystem.Play ();
-			int coinsCount = Random.Range (m_MinimumCoins, m_MaximumCoins);
+			// 跑测：箱子掉金币用箱子流（BENCH-CHANGES 8）
+			int coinsCount = BenchHooks.ChestRng != null ? BenchHooks.ChestRng.RangeInt (m_MinimumCoins, m_MaximumCoins) : Random.Range (m_MinimumCoins, m_MaximumCoins);
 			for (int i = 0; i < coinsCount; i++) {
 				CoinRigidbody2D coin = SpawnCoin ();
-				float x = Random.Range (m_RandomForceXMinimum, m_RandomForceXMaximum);
-				float y = Random.Range (m_RandomForceYMinimum, m_RandomForceYMaximum);
+				float x = BenchHooks.ChestRng != null ? BenchHooks.ChestRng.Range (m_RandomForceXMinimum, m_RandomForceXMaximum) : Random.Range (m_RandomForceXMinimum, m_RandomForceXMaximum);
+				float y = BenchHooks.ChestRng != null ? BenchHooks.ChestRng.Range (m_RandomForceYMinimum, m_RandomForceYMaximum) : Random.Range (m_RandomForceYMinimum, m_RandomForceYMaximum);
 				Vector2 force = new Vector2 (x, y);
 				coin.Rigidbody2D.AddForce (force, ForceMode2D.Impulse);
 				StartCoroutine (IgnoreAndEnableCollision (m_CurrentCharacter.Collider2D, coin.Collider2D));

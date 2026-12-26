@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using RedRunner.Characters;
+using RedRunner.Bench;  // EXP-0078 跑测模式钩子
 
 namespace RedRunner.Enemies
 {
@@ -41,6 +42,8 @@ namespace RedRunner.Enemies
 
 		public override void Kill (Character target)
 		{
+			if (BenchHooks.Hit (this))  // 跑测：不死，hits+1（BENCH-CHANGES 9）
+				return;
 			target.Die (true);
 			m_FixedJoint2D.connectedBody = target.GetComponent<Skeleton> ().Body;
 			AudioManager.Singleton.PlaySpikeSound (transform.position);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using RedRunner.Characters;
+using RedRunner.Bench;  // EXP-0078 跑测模式钩子
 
 namespace RedRunner.TerrainGeneration
 {
@@ -127,7 +128,8 @@ namespace RedRunner.TerrainGeneration
 
 		public virtual void Generate ()
 		{
-			if ( m_CurrentX < m_Settings.LevelLength || m_Settings.LevelLength <= 0 )
+			// 跑测：这一帧不会生成新块就不掷随机数（BENCH-CHANGES 5）
+			if ( ( m_CurrentX < m_Settings.LevelLength || m_Settings.LevelLength <= 0 ) && !BenchHooks.SkipRoll ( m_LastBlock, m_CurrentX, m_Character.transform.position.x + m_GenerateRange ) )
 			{
 				bool isEnd = false, isStart = false, isMiddle = false;
 				Block block = null;
@@ -136,17 +138,17 @@ namespace RedRunner.TerrainGeneration
 				if ( m_GeneratedStartBlocksCount < m_Settings.StartBlocksCount || m_Settings.StartBlocksCount <= 0 )
 				{
 					isStart = true;
-					block = ChooseFrom ( m_Settings.StartBlocks );
+					block = ChooseFrom ( m_Settings.StartBlocks, BenchHooks.TerrainRng );
 				}
 				else if ( m_GeneratedMiddleBlocksCount < m_Settings.MiddleBlocksCount || m_Settings.MiddleBlocksCount <= 0 )
 				{
 					isMiddle = true;
-					block = ChooseFrom ( m_Settings.MiddleBlocks );
+					block = ChooseFrom ( m_Settings.MiddleBlocks, BenchHooks.TerrainRng );
 				}
 				else if ( m_GeneratedEndBlocksCount < m_Settings.EndBlocksCount || m_Settings.EndBlocksCount <= 0 )
 				{
 					isEnd = true;
-					block = ChooseFrom ( m_Settings.EndBlocks );
+					block = ChooseFrom ( m_Settings.EndBlocks, BenchHooks.TerrainRng );
 				}
 				if ( m_LastBlock != null )
 				{
@@ -184,14 +186,14 @@ namespace RedRunner.TerrainGeneration
 			}
 			for ( int i = 0; i < m_BackgroundLayers.Length; i++ )
 			{
-				int random = Random.Range ( 0, 2 );
-				bool generate = random == 1 ? true : false;
-				if ( !generate )
+				// 跑测：每帧都试，这一帧不会生成就不掷随机数（BENCH-CHANGES 6）
+				bool generate = BenchHooks.On || Random.Range ( 0, 2 ) == 1;
+				if ( !generate || BenchHooks.SkipRoll ( m_BackgroundLayers [ i ].LastBlock, m_BackgroundLayers [ i ].CurrentX, m_Character.transform.position.x + m_BackgroundGenerateRange ) )
 				{
 					continue;
 				}
 				Vector3 current = new Vector3 ( m_BackgroundLayers [ i ].CurrentX, 0f, 0f );
-				BackgroundBlock block = ( BackgroundBlock )ChooseFrom ( m_BackgroundLayers [ i ].Blocks );
+				BackgroundBlock block = ( BackgroundBlock )ChooseFrom ( m_BackgroundLayers [ i ].Blocks, BenchHooks.BackgroundRng );
 				float newX = 0f;
 				if ( m_BackgroundLayers [ i ].LastBlock != null )
 				{
@@ -290,6 +292,7 @@ namespace RedRunner.TerrainGeneration
 			m_Blocks.Add ( position, block );
 			blockPrefab.PostGenerate ( this );
 			m_LastBlock = block;
+			BenchHooks.OnBlock ( blockPrefab.name, position.x );  // 跑测：block 事件（BENCH-CHANGES 7）
 			return true;
 		}
 
@@ -303,7 +306,7 @@ namespace RedRunner.TerrainGeneration
 			position.z = blockPrefab.transform.position.z;
 			position.y = blockPrefab.transform.position.y;
 			BackgroundBlock block = Instantiate<BackgroundBlock> ( blockPrefab, position, Quaternion.identity );
-			float width = Random.Range ( block.MinWidth, block.MaxWidth );
+			float width = BenchHooks.On ? BenchHooks.BackgroundRng.Range ( block.MinWidth, block.MaxWidth ) : Random.Range ( block.MinWidth, block.MaxWidth );  // 跑测：背景流（BENCH-CHANGES 6）
 			m_BackgroundLayers [ layerIndex ].PreviousX = m_BackgroundLayers [ layerIndex ].CurrentX;
 			m_BackgroundLayers [ layerIndex ].CurrentX += width;
 			block.Width = width;
@@ -331,8 +334,10 @@ namespace RedRunner.TerrainGeneration
 			return characterBlock;
 		}
 
-		public static Block ChooseFrom ( Block[] blocks )
+		public static Block ChooseFrom ( Block[] blocks, BenchRandom benchRng = null )
 		{
+			if ( benchRng != null )  // 跑测：用指定的随机数流（BENCH-CHANGES 5）
+				return BenchHooks.ChooseFrom ( blocks, benchRng );
 			if ( blocks.Length <= 0 )
 			{
 				return null;
