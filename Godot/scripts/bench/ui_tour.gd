@@ -28,8 +28,19 @@ func _screen(info: int) -> Node:
 	return UIManager.Singleton.GetUIScreen(info)
 
 func _shot(name: String) -> void:
+	# 直接画到屏幕时先临时切回再拍（同 bench.gd _shot）
+	var was_direct: bool = U.direct
+	U.direct_hold += 1
+	U.update_direct()
+	if was_direct:
+		await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
+	U.direct_hold -= 1
+	U.update_direct()
+	if img == null or img.is_empty():
+		_say("shot empty " + name)
+		return
 	img.save_png(out + name)
 	_say("shot " + name)
 

@@ -55,7 +55,7 @@
 | 内存（PSS） | Unity 的 0.80～1.05 倍；默认打开直接画到屏幕后（要引擎补丁），四台是 0.60～1.00 倍 |
 | 包体 | Unity 的 0.69 倍 |
 | 冷启动 | Unity（关掉启动画面后）的 0.86～0.98 倍 |
-| CPU | 整个进程：打开兼容渲染器补丁、动画器写成 C++、直接画到屏幕、图片换精简着色器后，四台都比 Unity 少（Mali-G57 77.9% 对 81.5%，Mali-G68 83.0% 对 94.8%，Snapdragon 8 Elite 24.3% 对 40.1%，Adreno 710 46.4% 对 79.7%）；渲染主线程比 Unity：Mali-G68、Snapdragon 8 Elite −1%，Adreno 710 −19%，Mali-G57 +9%～+12% |
+| CPU | 整个进程：打开兼容渲染器补丁、动画器和粒子碰撞写成 C++、直接画到屏幕、图片换精简着色器后，四台都比 Unity 少（Mali-G57 76.9% 对 81.7%，Mali-G68 83.1% 对 97.7%，Snapdragon 8 Elite 24.1% 对 40.0%，Adreno 710 46.4% 对 79.7%）；渲染主线程比 Unity：Mali-G57 +8.4%（两次 +7.9%、+8.9%），Mali-G68 −6%，Snapdragon 8 Elite −2%，Adreno 710 −19% |
 | 图形内存 | 打开两个补丁后 Mali-G57 137 MiB 对 Unity 221 MiB、Snapdragon 8 Elite 121 对 186 MiB；再开直接画到屏幕后 120 对 223、97 对 186 MiB |
 
 ## 许可

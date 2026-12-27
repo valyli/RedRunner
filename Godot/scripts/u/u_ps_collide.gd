@@ -21,6 +21,7 @@ var _emitted := 0      # 本周期已发数量
 var _extra := 0        # Emit(n) 要求额外发的数量
 var _parts: Array = []  # 每个：[pos, vel, age, life, scale, color, angle]
 var _tex_size := Vector2(64, 64)
+var _drawn := false     # 上一次 _draw 画过粒子
 
 func setup(p: CPUParticles2D) -> void:
 	ps = p
@@ -57,6 +58,12 @@ func emit(n: int) -> void:
 func is_alive() -> bool:
 	return playing or not _parts.is_empty()
 
+func part_count() -> int:
+	return _parts.size()
+
+func dump_parts() -> Array:
+	return _parts
+
 func _process(dt: float) -> void:
 	if ps == null or not is_instance_valid(ps):
 		return
@@ -64,7 +71,9 @@ func _process(dt: float) -> void:
 		return
 	_emit_step(dt)
 	_sim(dt)
-	queue_redraw()
+	# 没有粒子时只在上一帧画过东西的那一帧重画一次（把旧画面清掉），之后不再每帧重画
+	if not _parts.is_empty() or _drawn:
+		queue_redraw()
 
 func _emit_step(dt: float) -> void:
 	while _extra > 0:
@@ -112,6 +121,8 @@ func _spawn() -> void:
 		deg_to_rad(lerpf(ps.angle_min, ps.angle_max, randf()))])
 
 func _sim(dt: float) -> void:
+	if _parts.is_empty():
+		return
 	var g := ps.gravity
 	var to_world := Transform2D.IDENTITY if top_level else ps.global_transform
 	if not top_level:
@@ -159,6 +170,7 @@ func _size(p: Array) -> float:
 	return maxf(_tex_size.x, _tex_size.y) * s
 
 func _draw() -> void:
+	_drawn = false
 	if ps == null or ps.texture == null or not ps.visible:
 		return
 	for p in _parts:
@@ -168,4 +180,5 @@ func _draw() -> void:
 		var sz := _tex_size * s
 		draw_set_transform(p[0], p[6], Vector2.ONE)
 		draw_texture_rect(ps.texture, Rect2(-sz * 0.5, sz), false, p[5])
+		_drawn = true
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

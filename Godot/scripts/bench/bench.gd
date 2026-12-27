@@ -171,6 +171,9 @@ func _ready() -> void:
 		ProjectSettings.set_setting("u/anim_offscreen_skip", false)
 	if F("shots", 1.0) == 1.0:
 		_shot_times = [5.0, 30.0, 90.0]
+	# shots=2（EXP-0078 第十七轮）：截图都放在计时窗口外——预热期内两张（5、12 秒），全部段跑完后再拍一张收尾的，拍完才退出
+	elif F("shots", 1.0) == 2.0:
+		_shot_times = [5.0, 12.0]
 	if Cfg.has("occ_dump"):
 		_occd = Array(str(Cfg["occ_dump"]).split(",", false)).map(func(v): return float(v))
 	if Cfg.has("ab_occ"):
@@ -638,6 +641,8 @@ func _process(delta: float) -> void:
 				Log(J.new().s("ev", "knob").s("name", r[0]).i("frames", r[1]).n("fps", r[2]).n("ft_p50", r[3]).n("ft_p90", r[4]).n("main_p50", r[5]).n("gpu_p50", r[6]).n("cpu_main", c[0]).n("cpu_mali", c[1]).n("cpu_mali_all", c[2]).n("cpu_proc", c[3]))
 		_done = true
 		Log(J.new().s("ev", "done").m(_stats()))
+		if F("shots", 1.0) == 2.0:
+			await _shot(tr)
 		if F("quit", 1.0) == 1.0:
 			_quit()
 

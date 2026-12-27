@@ -159,8 +159,19 @@ func _wait_open(info: int, limit: float) -> bool:
 	return true
 
 func _shot(name: String) -> void:
+	# 直接画到屏幕时读不到画面（get_image 返回空，发布模板对空 Image 调方法会段错误），先临时切回再拍（同 bench.gd _shot）
+	var was_direct: bool = U.direct
+	U.direct_hold += 1
+	U.update_direct()
+	if was_direct:
+		await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
+	U.direct_hold -= 1
+	U.update_direct()
+	if img == null or img.is_empty():
+		L(JL.new().s("ev", "error").s("msg", "shot empty " + name))
+		return
 	var fn := "g1_%s_%s.png" % [scene, name]
 	img.save_png(out + fn)
 	L(JL.new().s("ev", "shot").s("file", fn).i("w", img.get_width()).i("h", img.get_height()))

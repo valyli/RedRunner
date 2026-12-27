@@ -927,6 +927,7 @@ func _overlap(s: Shape2D, t: Transform2D, layer_mask: int) -> Array:
 # 运动学体开了 useFullKinematicContacts（狼牙棒）的，Godot 不报它和静态体的接触，这里每帧用形状查询补上。
 var _bodies: Array = []
 var _prev := {}  # body_id -> {other_id: other}
+const _EMPTY := {}
 var _kins: Array = []
 var _phys_runner: Node
 
@@ -953,6 +954,8 @@ const TOI_SLOP_PX := 1.0
 var _toi_bodies: Array = []
 
 var _toi_scanned := false
+var _toi_prm: PhysicsTestMotionParameters2D
+var _toi_res: PhysicsTestMotionResult2D
 
 func _toi_pass(d: float) -> void:
 	if not _toi_scanned:
@@ -961,15 +964,16 @@ func _toi_pass(d: float) -> void:
 		_toi_scan(get_tree().root)
 	if _toi_bodies.is_empty():
 		return
-	var alive: Array = []
+	var dead := 0
 	for b in _toi_bodies:
 		if not is_instance_valid(b):
+			dead += 1
 			continue
-		alive.append(b)
 		if b.freeze or not b.is_inside_tree() or b.sleeping or b.process_mode == Node.PROCESS_MODE_DISABLED:
 			continue
 		_toi_body(b, d)
-	_toi_bodies = alive
+	if dead > 0:
+		_toi_bodies = _toi_bodies.filter(func(x): return is_instance_valid(x))
 
 ## 主场景在 U 连上 node_added 之前就进树的节点：第一次物理帧把整棵树按「新进树」登记一遍
 ## （TOI / 外皮，还有接触回调 uwatch、运动学接触 ukin_contacts、触发器 utrigger、粒子碰撞；都有去重，重复登记没事）。
@@ -1040,10 +1044,14 @@ func _toi_body(b: RigidBody2D, d: float) -> void:
 	var motion := v * d
 	if motion.length() < TOI_SLOP_PX:
 		return
-	var prm := PhysicsTestMotionParameters2D.new()
+	# 参数 / 结果对象复用（原来每步每个刚体各 new 一个）
+	if _toi_prm == null:
+		_toi_prm = PhysicsTestMotionParameters2D.new()
+		_toi_res = PhysicsTestMotionResult2D.new()
+	var prm := _toi_prm
 	prm.from = st.transform
 	prm.motion = motion
-	var res := PhysicsTestMotionResult2D.new()
+	var res := _toi_res
 	if not PhysicsServer2D.body_test_motion(rid, prm, res):
 		return
 	var c := res.get_collider()
@@ -1085,37 +1093,47 @@ static func _body_of(n: Node) -> Node:
 		n = n.get_parent()
 	return n
 
+## EXP-0078 第十七轮：每帧几十个刚体大多没有接触，这时（本帧没接触、上一帧也没有）不建字典、不走 _diff，直接跳过；
+## 已删除的刚体只在真有删除时才重建列表。发出的回调和顺序都不变。
 func _collect_contacts() -> void:
-	var alive: Array = []
+	var dead := 0
 	for b in _bodies:
 		if not is_instance_valid(b):
+			dead += 1
 			continue
-		alive.append(b)
 		var id: int = b.get_instance_id()
+		var st: PhysicsDirectBodyState2D = null
+		var cnt := 0
+		if b.is_inside_tree() and b.can_process() and not b.freeze:
+			st = PhysicsServer2D.body_get_direct_state(b.get_rid())
+			if st:
+				cnt = st.get_contact_count()
+		if cnt == 0 and _prev.get(id, _EMPTY).is_empty():
+			continue
 		var cur := {}
 		var contacts := {}
-		if b.is_inside_tree() and b.can_process() and not b.freeze:
-			var st := PhysicsServer2D.body_get_direct_state(b.get_rid())
-			if st:
-				for i in st.get_contact_count():
-					var o = st.get_contact_collider_object(i)
-					if o == null or not (o is Node):
-						continue
-					var oid: int = o.get_instance_id()
-					cur[oid] = o
-					if not contacts.has(oid):
-						contacts[oid] = []
-					var nrm := st.get_contact_local_normal(i)
-					contacts[oid].append({"point": u(st.get_contact_collider_position(i)), "normal": Vector2(nrm.x, -nrm.y)})
+		if cnt > 0:
+			for i in cnt:
+				var o = st.get_contact_collider_object(i)
+				if o == null or not (o is Node):
+					continue
+				var oid: int = o.get_instance_id()
+				cur[oid] = o
+				if not contacts.has(oid):
+					contacts[oid] = []
+				var nrm := st.get_contact_local_normal(i)
+				contacts[oid].append({"point": u(st.get_contact_collider_position(i)), "normal": Vector2(nrm.x, -nrm.y)})
 		_diff(b, id, cur, contacts)
-	_bodies = alive
-	var kalive: Array = []
+	if dead > 0:
+		_bodies = _bodies.filter(func(x): return is_instance_valid(x))
+	dead = 0
 	for k in _kins:
 		if not is_instance_valid(k):
+			dead += 1
 			continue
-		kalive.append(k)
 		_kin_contacts(k)
-	_kins = kalive
+	if dead > 0:
+		_kins = _kins.filter(func(x): return is_instance_valid(x))
 
 func _diff(b: Node, id: int, cur: Dictionary, contacts: Dictionary) -> void:
 	var prev: Dictionary = _prev.get(id, {})
@@ -1142,13 +1160,22 @@ func _kin_contacts(k: CollisionObject2D) -> void:
 				shapes = [sh.shape]
 			elif sh is CollisionPolygon2D:
 				shapes = _kin_poly_shapes(sh)
-			for shp in shapes:
-				var q := PhysicsShapeQueryParameters2D.new()
-				q.shape = shp
+			# 查询参数按形状缓存在碰撞体节点上（原来每帧每个形状 new 一个），每帧只更新位置和掩码
+			var qs: Array = sh.get_meta("u_kq", [])
+			if qs.size() != shapes.size():
+				qs = []
+				for shp in shapes:
+					var nq := PhysicsShapeQueryParameters2D.new()
+					nq.margin = 1.0
+					nq.exclude = [k.get_rid()]
+					qs.append(nq)
+				sh.set_meta("u_kq", qs)
+			for si in shapes.size():
+				var q: PhysicsShapeQueryParameters2D = qs[si]
+				if q.shape != shapes[si]:
+					q.shape = shapes[si]
 				q.transform = sh.global_transform
 				q.collision_mask = k.collision_mask
-				q.margin = 1.0
-				q.exclude = [k.get_rid()]
 				for r in space.intersect_shape(q, 8):
 					var o = r.collider
 					# 刚体那边已经报过（会代发给这边），这里只补静态体 / 运动学体
@@ -1222,13 +1249,24 @@ func _trig(a: Area2D, o: Node, fn: String) -> void:
 
 # ---------------- 粒子（ParticleSystem.Play / Stop / Emit） ----------------
 
-## 带碰撞的粒子交给脚本模拟（见 u_ps_collide.gd）；第一次用到时挂上
+## 带碰撞的粒子交给脚本模拟（见 u_ps_collide.gd）；第一次用到时挂上。
+## EXP-0078 第十七轮：引擎分支里有逐行对照的 C++ 版（UPsCollide），引擎里有这个类、u/ps_native 没关（跑测 cfg ps_native=0/1 可覆盖）时用它
+static var _ps_native := -1
+
+static func ps_use_native() -> bool:
+	if _ps_native < 0:
+		_ps_native = 1 if ClassDB.class_exists("UPsCollide") and ProjectSettings.get_setting("u/ps_native", true) else 0
+		var b = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Bench")
+		if b != null and str(b.Cfg.get("ps_native", "")) in ["0", "1"]:
+			_ps_native = 1 if str(b.Cfg.ps_native) == "1" and ClassDB.class_exists("UPsCollide") else 0
+	return _ps_native == 1
+
 static func ps_sim(p: Node) -> Node:
 	if not is_instance_valid(p):
 		return null
 	if p.has_meta("usim") and is_instance_valid(p.get_meta("usim")):
 		return p.get_meta("usim")
-	var s = preload("res://scripts/u/u_ps_collide.gd").new()
+	var s = ClassDB.instantiate("UPsCollide") if ps_use_native() else preload("res://scripts/u/u_ps_collide.gd").new()
 	s.name = "UPsCollide"
 	s.setup(p)
 	p.set_meta("usim", s)
