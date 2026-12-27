@@ -8,10 +8,11 @@
 ##   unsh 远景云粒子换成无光照着色器（render_mode unshaded，Unity 旧版粒子着色器本来就不算光照）· nomint 只藏地平线三层（Mint / Mint 2 / Sky Waves）
 ##   p12 起游戏默认已给粒子加无光照材质（scripts/u/u.gd unlit_on），下面三个只换远景层粒子：shaded 换回默认 2D 着色器（不加材质，p11 以前的样子）·
 ##   lean 无光照 + 自己写 COLOR = 贴图 × 顶点色（模板里 MSDF / LCD / 裁 UV 这几支分支算出的颜色被覆盖，编译器会删掉）· leanmp 同 lean 再用 mediump（Mali 上半精度两倍吞吐）
+##   leanspr / noleanspr 第十六轮：贴图类节点（Sprite2D / NinePatchRect / TextureRect）用 / 不用精简着色器（scripts/u/u.gd lean_sprites_on；游戏默认用）
 ##   occ / noocc 遮挡剔除开 / 关（盖满屏幕时不画远景层，见 scripts/u/u.gd _occ_update；游戏默认开）
 ##   用 + 连起来同时开几个，如 direct+nofill
 ## fshared / mmring 第十四轮引擎实验开关（只在 EXP-0078 自己编的模板里有，别的模板上什么都不做）：fshared 一帧里各画布层共用一份每帧数据、一帧只插一个 fence；
-##   mmring 粒子整块上传时轮流写 3 个缓冲，不再每帧重新分配正在被 GPU 读的那个；cfg 里 gl_exp=fshared+mmring 则整局打开（bench.gd）
+##   mmring 粒子整块上传时轮流写 3 个缓冲，不再每帧重新分配正在被 GPU 读的那个；cfg 里 gl_exp=fshared+mmring 则整局打开（bench.gd）；nofshared / nommring 反过来关掉
 ## 第十四轮：每个开关窗口前后读一次 /proc/self/task/*/stat，按开关分别算主线程、Mali 驱动后台线程（mali-cmar-backe）、
 ## 全部 mali-* 线程和整个进程的 CPU（占一个核的百分比），用来看 A15 上 Mali 那条线程的时间跟着哪样东西走。
 extends RefCounted
@@ -150,11 +151,17 @@ func _apply(spec: String) -> void:
 					_mats[k] = ShaderMaterial.new()
 					_mats[k].shader = sh
 				_unsh(_root, false, _mats[k])
-			"fshared", "mmring":
-				var key: String = GL_EXP[k]
+			"leanspr", "noleanspr":
+				U.lean_sprites_force = 1 if k == "leanspr" else 0
+				U.lean_sprites_apply()
+				_hidden.append("leanspr")
+			"fshared", "mmring", "nofshared", "nommring":
+				# 第十六轮加 nofshared / nommring：关掉（工程默认已打开），查直接画到屏幕变快是不是这个开关带来的
+				var on := not k.begins_with("no")
+				var key: String = GL_EXP[k.trim_prefix("no")]
 				if ProjectSettings.has_setting(key):
 					_hidden.append("ps|%s|%d" % [key, 1 if ProjectSettings.get_setting(key) else 0])
-					ProjectSettings.set_setting(key, true)
+					ProjectSettings.set_setting(key, on)
 			"base":
 				pass
 			_:
@@ -168,6 +175,9 @@ func _revert() -> void:
 				U.update_direct()
 			elif n == "occ":
 				U.occ_force = -1
+			elif n == "leanspr":
+				U.lean_sprites_force = -1
+				U.lean_sprites_apply()
 			elif n.begins_with("ps|"):
 				var f: PackedStringArray = (n as String).split("|")
 				ProjectSettings.set_setting(f[1], f[2] == "1")

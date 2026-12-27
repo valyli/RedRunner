@@ -46,17 +46,17 @@
 
   只写 `vulkan=no` 会留下没有驱动的 RenderingDevice，4.8 安卓编不过，所以要连 `rendering_device=no` 一起写；`production=yes` 下没有 Vulkan 也要写 `swappy=no`。
 
-## 对比结果（截至 2026-12-26，四台安卓手机）
+## 对比结果（截至 2026-12-27，四台安卓手机）
 
 | 项目 | 结果 |
 |---|---|
 | 功能一致 | 67 项里 64 项实测一致（95.5%），其余 3 项有小差异，写在 `FEATURES.md` |
 | 帧率 | 四台和 Unity 持平；最弱那台（Mali-G57）59.7 对 59.8 帧（−0.2%） |
-| 内存（PSS） | Unity 的 0.80～1.05 倍 |
+| 内存（PSS） | Unity 的 0.80～1.05 倍；默认打开直接画到屏幕后（要引擎补丁），Mali-G57、Mali-G68、Snapdragon 8 Elite 是 0.55～0.61 倍 |
 | 包体 | Unity 的 0.69 倍 |
 | 冷启动 | Unity（关掉启动画面后）的 0.86～0.98 倍 |
-| CPU | 整个进程：最弱那台（Mali-G57）打开两个兼容渲染器补丁后 84.7% 对 Unity 81.6%（补丁前 112%），Snapdragon 8 Elite 29.6% 对 39.9%；渲染主线程仍比 Unity 多 18～25%，还在优化 |
-| 图形内存 | 打开两个补丁后 Mali-G57 137 MiB 对 Unity 221 MiB、Snapdragon 8 Elite 121 对 186 MiB |
+| CPU | 整个进程：打开兼容渲染器补丁、动画器写成 C++、直接画到屏幕后，三台都比 Unity 少（Mali-G57 76.9% 对 81.6%，Mali-G68 82.7% 对 97.0%，Snapdragon 8 Elite 25.0% 对 40.2%）；渲染主线程比 Unity +8.8%、−3.7%、+1.9%，都在 10% 以内（各一局） |
+| 图形内存 | 打开两个补丁后 Mali-G57 137 MiB 对 Unity 221 MiB、Snapdragon 8 Elite 121 对 186 MiB；再开直接画到屏幕后 94 对 224、97 对 186 MiB |
 
 ## 许可
 

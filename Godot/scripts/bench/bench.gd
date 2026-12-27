@@ -495,6 +495,13 @@ func _apply_fps() -> void:
 		var key: String = load("res://scripts/bench/knobs.gd").GL_EXP.get(k, "")
 		if key != "" and ProjectSettings.has_setting(key):
 			ProjectSettings.set_setting(key, true)
+	# 第十六轮：direct_force=1 整局直接画到屏幕（游戏默认关、cfg direct=1 打不开，见 scripts/u/u.gd direct_on），比整局显存用
+	if F("direct_force", -1.0) >= 0.0:
+		U.direct_force = int(F("direct_force", -1.0))
+		U.update_direct()
+	# 第十六轮：phase=5 打开引擎里的主循环分段计时（每 5 秒往日志打一行 EXP0078_PHASE / EXP0078_NODES，只在 EXP-0078 自己编的模板里有）
+	if F("phase", 0.0) > 0.0:
+		ProjectSettings.set_setting("debug/exp0078/phase_profile_secs", F("phase", 0.0))
 
 func _log_start() -> void:
 	if _start_logged:
@@ -821,7 +828,7 @@ func _ab_unsh(tr: float) -> void:
 			await RenderingServer.frame_post_draw
 		var fn := "abu_t%04.1f_%s.png" % [tr, nm]
 		get_viewport().get_texture().get_image().save_png(OutDir + fn)
-		Log(J.new().s("ev", "ab_unsh").s("file", fn).i("swapped", k._hidden.size()).i("was_unlit", k._hidden.filter(func(h): return h is Array and h[1] != null).size()))
+		Log(J.new().s("ev", "ab_unsh").s("file", fn).i("swapped", k._hidden.size()).i("was_unlit", k._hidden.filter(func(h): return h is Array and h[1] != null).size()).i("lean", U.lean_count()))
 	k._revert()
 	U.direct_hold -= 1
 	U.update_direct()

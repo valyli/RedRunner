@@ -141,6 +141,8 @@ func _on_node_added(n: Node) -> void:
 		_apply_fill(n)
 	if n is CPUParticles2D and n.material == null and unlit_on():
 		n.material = _unlit_mat()
+	elif _lean_kind(n) and n.material == null and lean_sprites_on():
+		n.material = _unlit_mat()
 	if n is Area2D and n.has_meta("utrigger") and not n.has_meta("uhooked"):
 		n.set_meta("uhooked", true)
 		hook_trigger(n)
@@ -188,15 +190,60 @@ func _unlit_mat() -> ShaderMaterial:
 		_unlit.shader = sh
 	return _unlit
 
+## EXP-0078 第十六轮 ②：同一份精简着色器再给贴图类节点（Sprite2D / NinePatchRect / TextureRect，自己没材质、也不沿用父节点材质的）。
+## Unity 这几样用的是 Sprites/Default、UI/Default，本来就不算光照；场景里没有 2D 灯光和 CanvasModulate，所以无光照不改画面。
+## 不碰文字（Label 等字体要走模板里的 MSDF / LCD 分支）；转换器给 Unity 里用了别的材质的节点标 metadata/unolean（tools/u2g/scene_conv.py），也不碰。共用粒子那份材质，同材质的相邻节点还能合批。
+## 默认开；工程设置 u/lean_sprites=false 或跑测 cfg lean_sprites=0 关；knobs.gd 的 leanspr / noleanspr 同一局里切换（lean_sprites_force）。
+var lean_sprites_force := -1
+
+func lean_sprites_on() -> bool:
+	if lean_sprites_force >= 0:
+		return lean_sprites_force == 1
+	if not ProjectSettings.get_setting("u/lean_sprites", true):
+		return false
+	var b = get_node_or_null("/root/Bench")
+	return b == null or str(b.Cfg.get("lean_sprites", "1")) != "0"
+
+func _lean_kind(n: Node) -> bool:
+	return (n is Sprite2D or n is NinePatchRect or n is TextureRect) and not (n as CanvasItem).use_parent_material and not n.has_meta("unolean")
+
+## 跑测切换用：整棵树重新按 lean_sprites_on() 给 / 撤精简材质（只动材质是空或是这份精简材质的节点）
+func lean_sprites_apply(n: Node = null) -> void:
+	if n == null:
+		n = get_tree().root
+	if _lean_kind(n):
+		var ci := n as CanvasItem
+		if lean_sprites_on() and ci.material == null:
+			ci.material = _unlit_mat()
+		elif not lean_sprites_on() and ci.material != null and ci.material == _unlit:
+			ci.material = null
+	for c in n.get_children():
+		lean_sprites_apply(c)
+
+## 当前挂着精简着色器的图片节点数（跑测日志用，证明开关真的换上了）
+func lean_count(n: Node = null) -> int:
+	if n == null:
+		n = get_tree().root
+	var c := 1 if _lean_kind(n) and (n as CanvasItem).material != null and (n as CanvasItem).material == _unlit else 0
+	for ch in n.get_children():
+		c += lean_count(ch)
+	return c
+
 ## EXP-0078 A15 GPU 优化：根视口直接画到屏幕（RenderingServer.viewport_set_render_direct_to_screen，Godot 自带），
 ## 省一张全屏中间缓冲和每帧一次全屏拷贝。代价是读不到屏幕纹理：用屏幕纹理的界面模糊背景（ui/ui_blur.gdshader）显示期间自动切回。
-## 默认关（见 direct_on）；工程设置 u/direct_to_screen=true 打开，跑测 cfg direct=0 再关；direct_hold 给截图用（直接画屏时读不到画面）。
+## 第十六轮起默认开（见 direct_on）；工程设置 u/direct_to_screen=false 或跑测 cfg direct=0 关；direct_hold 给截图用（直接画屏时读不到画面）。
 var _blur_nodes: Array = []
 var direct := false
 
 func direct_on() -> bool:
-	# 默认关：EXP-0078 p8 A15（Mali-G57）上直接画到屏幕反而慢（同一个包 38 对 55 帧），原因没查；要开在项目设置里设 u/direct_to_screen=true
-	if not ProjectSettings.get_setting("u/direct_to_screen", false):
+	# p8 A15（Mali-G57）上直接画到屏幕反而慢（38 对 55 帧），第十六轮 p17c 查清是每个画布层一个同步点造成的：
+	# 打开引擎补丁"整帧共用缓冲"后开 / 关只差 0.4 帧，关掉补丁再开直接画屏就慢 9%。整局打开省 33～57 MiB 内存、主线程少 1～2 个点（p17b）。
+	# 所以只在补丁在、而且开着时默认开。原版引擎读 project.godot 也会有这个键（has_setting 为真），
+	# 只有引擎自己登记过（GLOBAL_DEF）的设置才有默认值，所以用 property_get_revert 不是 null 判断补丁在不在
+	if not ProjectSettings.get_setting("u/direct_to_screen", true):
+		return false
+	const FS := "rendering/gl_compatibility/exp0078_frame_shared_buffers"
+	if ProjectSettings.property_get_revert(FS) == null or not ProjectSettings.get_setting(FS, false):
 		return false
 	var b = get_node_or_null("/root/Bench")
 	return b == null or str(b.Cfg.get("direct", "1")) != "0"

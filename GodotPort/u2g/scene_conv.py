@@ -745,6 +745,14 @@ class SceneConverter:
             p['self_modulate'] = col(c)
         if not dd.get('m_Enabled', 1):
             p['visible'] = False
+        # EXP-0078 第十六轮：Unity 内置 Sprites-Default（10754）不算光照，Godot 侧运行时给它换精简着色器（scripts/u/u.gd lean_sprites_on）；
+        # 用了别的材质的标 metadata/unolean，运行时不换（本工程 1431 个 SpriteRenderer 全是 10754，没有要标的）
+        mats = dd.get('m_Materials') or []
+        m0 = mats[0] if mats else {}
+        if m0 and int(m0.get('fileID', 0)) != 10754:
+            p['metadata/unolean'] = True
+            self.log.warn(f'{self.out_res}: SpriteRenderer 材质不是内置 Sprites-Default（{m0}），不换精简着色器')
+            self.log.inc('sprite_nolean')
         if sp is None:
             return p
         p['texture'] = self.doc.ext_res('Texture2D', sp['tex'])
@@ -897,6 +905,10 @@ class SceneConverter:
                 if mrel and 'Blur' in mrel:
                     p['material'] = self.doc.ext_res('Material', 'res://scripts/u/ui/ui_blur.tres')
                     self.log.inc('ui_blur')
+                else:
+                    # 第十六轮：UI/Default 以外的材质不换精简着色器（见 _sprite_props）
+                    p['metadata/unolean'] = True
+                    self.log.inc('ui_nolean')
             if sp is None:
                 p['color'] = col((1, 1, 1, 1))
             else:
