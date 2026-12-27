@@ -32,7 +32,7 @@
 ## 出安卓包
 
 - **渲染器**：工程默认是 Mobile（Vulkan）。手机对比用的是 **Compatibility（OpenGL ES 3）**，在中低端机上更快：把 `project.godot` 里 `[rendering]` 的两行 `rendering_method` 改成 `"gl_compatibility"`。
-- **引擎**：官方 4.8 模板就能跑。粒子贴合轮廓（`CPUParticles2D.fill_polygon`）要用打了补丁的引擎，补丁在 <https://github.com/valyli/godot/tree/4.8-mobile-patches>；原版引擎没有这个属性会自动跳过。同一分支还带两个兼容渲染器补丁（一帧各画布层共用一块数据缓冲、粒子数据轮换上传），`project.godot` 里已经打开（`gl_compatibility/exp0078_*`），原版引擎不认会忽略；说明和实测见那个分支的 `MOBILE_PATCHES.md`「2D 游戏补丁」。
+- **引擎**：官方 4.8 模板就能跑。粒子贴合轮廓（`CPUParticles2D.fill_polygon`）要用打了补丁的引擎，补丁在 <https://github.com/valyli/godot/tree/4.8-mobile-patches>；原版引擎没有这个属性会自动跳过。同一分支还带两个兼容渲染器补丁（一帧各画布层共用一块数据缓冲、粒子数据轮换上传），`project.godot` 里已经打开（`gl_compatibility/exp0078_*`），原版引擎不认会忽略。动画器（`scripts/u/u_animator.gd`）每帧的核心在那个分支里另写成了 C++ 模块（`UAnimatorCore`），引擎里有这个类就自动用，没有就走原来的 GDScript，项目设置 `u/anim_native=false` 可以强制走 GDScript。说明和实测见那个分支的 `MOBILE_PATCHES.md`「2D 游戏补丁」。
 - **按游戏裁剪的模板**（可选，`.so` 63 → 31.5 MB）：
 
   ```bash

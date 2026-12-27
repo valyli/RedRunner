@@ -516,7 +516,7 @@ func _log_start() -> void:
 		.s("refresh", "%.2f" % DisplayServer.screen_get_refresh_rate())
 		.i("target_fps", _target_fps).i("vsync_count", 0 if vs == DisplayServer.VSYNC_DISABLED else 1)
 		.s("model", OS.get_model_name()).s("build", "debug" if OS.is_debug_build() else "release")
-		.b("frame_timing", true)
+		.b("frame_timing", true).b("anim_native", UAnimator._use_native())
 		.n("rng_check", probe.next01())
 		.s("out_dir", OutDir).o("cfg", c))
 

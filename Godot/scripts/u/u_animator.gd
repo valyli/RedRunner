@@ -23,7 +23,13 @@ const BLEND_EVENT_MIN_W := 0.000001
 @export var enabled := true:
 	set(v):
 		enabled = v
-@export var anim_speed := 1.0
+		if _core != null:
+			_core.set_enabled(v)
+@export var anim_speed := 1.0:
+	set(v):
+		anim_speed = v
+		if _core != null:
+			_core.set_anim_speed(v)
 
 static var _cache := {}
 
@@ -40,6 +46,21 @@ var _go: Node
 ## 缩放 0 时整棵子树都看不见，所以连孩子一起跳过（挂了 CanvasGroup 替身的不管，它自己也按透明度设可见性）。
 var _fade: Array = []   # [节点, 上次设给渲染服务器的可见性, 0 = 透明度 / 1 = 缩放]
 
+## EXP-0078 第十五轮：每帧的状态机推进（tick 以下、到事件补发）在引擎分支的 u_animator_core 模块里有一份逐行对照的 C++ 版（UAnimatorCore），
+## 参数字典、控制器 JSON、屏幕外检测、透明 / 缩放裁剪表都和这里共用同一份；引擎里有这个类、u/anim_native 没关（跑测 cfg anim_native=0/1 可覆盖）时用它，
+## 否则照旧走下面的 GDScript。两边规则必须一起改。
+var _core = null
+var _lp: Array = []   # C++ 版时第 2 层起的 AnimationPlayer（GDScript 版放在 layers[i].player）
+static var _native := -1
+
+static func _use_native() -> bool:
+	if _native < 0:
+		_native = 1 if ClassDB.class_exists("UAnimatorCore") and ProjectSettings.get_setting("u/anim_native", true) else 0
+		var b = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Bench")
+		if b != null and str(b.Cfg.get("anim_native", "")) in ["0", "1"]:
+			_native = 1 if str(b.Cfg.anim_native) == "1" and ClassDB.class_exists("UAnimatorCore") else 0
+	return _native == 1
+
 func _ready() -> void:
 	callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	callback_mode_method = AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
@@ -51,6 +72,13 @@ func _ready() -> void:
 		_cache[controller_json] = JSON.parse_string(f.get_as_text()) if f else {}
 	ctrl = _cache[controller_json]
 	_last_us = Time.get_ticks_usec()
+	if _use_native():
+		_core = ClassDB.instantiate("UAnimatorCore")
+		_core.setup(self, ctrl, params, ptypes, U.anim_owing, _fade, update_mode)
+		_core.set_enabled(enabled)
+		_core.set_anim_speed(anim_speed)
+		set_process(update_mode != 1)
+		set_physics_process(update_mode == 1)
 	_setup_offscreen()
 	rebind()
 	_collect_fade()
@@ -148,17 +176,27 @@ func _setup_offscreen() -> void:
 	_vis_frame = Engine.get_frames_drawn()
 	root.add_child.call_deferred(_vis, false, Node.INTERNAL_MODE_BACK)   # 内部子节点：get_children / get_child_count 看不到，不影响游戏脚本按序号找子物体
 	# 对象池取出（显示 + rebind）、重新显示时，检测结果还是上一次画的时候的，等画过一帧再信它
-	root.visibility_changed.connect(func(): _vis_frame = Engine.get_frames_drawn())
+	root.visibility_changed.connect(_on_root_visibility)
+	if _core != null:
+		_core.set_vis(_vis, _vis_anims)
+		_core.set_vis_frame(_vis_frame)
 	if _chk < 0:
 		var b = get_node_or_null("/root/Bench")
 		_chk = 1 if b != null and str(b.Cfg.get("animcheck", "0")) == "1" else 0
 	if _chk == 1:
 		RenderingServer.frame_pre_draw.connect(_check_stale)
 
+func _on_root_visibility() -> void:
+	_vis_frame = Engine.get_frames_drawn()
+	if _core != null:
+		_core.set_vis_frame(_vis_frame)
+
 func _check_stale() -> void:
 	if not is_inside_tree():
 		return
 	var owed := false
+	if _core != null:
+		owed = _core.owed()
 	for L in layers:
 		if L.pend > 0.0:
 			owed = true
@@ -177,6 +215,9 @@ func _offscreen() -> bool:
 	return _vis != null and Engine.get_frames_drawn() > _vis_frame + 1 and _vis.is_inside_tree() and not _vis.is_on_screen()
 
 func flush_all() -> void:
+	if _core != null:
+		_core.flush_all()
+		return
 	for L in layers:
 		if L.pend > 0.0:
 			_flush(L)
@@ -208,6 +249,18 @@ func rebind() -> void:
 	for p in ctrl.get("params", []):
 		ptypes[p.name] = int(p.type)
 		params[p.name] = p.default
+	if _core != null:
+		_core.set_vis_frame(_vis_frame)
+		for pl in _lp:
+			pl.queue_free()
+		_lp.clear()
+		var pls: Array = [self]
+		for i in range(1, ctrl.get("layers", []).size()):
+			var pl := _layer_player(i)
+			_lp.append(pl)
+			pls.append(pl)
+		_core.rebind(pls)
+		return
 	for L in layers:
 		if L.player != self:
 			L.player.queue_free()
@@ -216,18 +269,22 @@ func rebind() -> void:
 	for ld in ctrl.get("layers", []):
 		var pl: AnimationPlayer = self
 		if i > 0:
-			pl = AnimationPlayer.new()
-			pl.name = "Layer%d" % i
-			pl.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-			for ln in get_animation_library_list():
-				pl.add_animation_library(ln, get_animation_library(ln))
-			add_child(pl)
-			pl.root_node = NodePath("../" + str(root_node))
+			pl = _layer_player(i)
 		var L := {"d": ld, "player": pl, "cur": "", "t": 0.0, "len": 1.0, "blend": 0.0, "child": -1, "efix": -1.0, "an": "", "first": false, "src": {}, "sp": -1.0, "gate": null, "skip": false, "pend": 0.0}
 		layers.append(L)
 		if ld.get("default", "") != "":
 			_enter(L, ld.default, 0.0, 0.0)
 		i += 1
+
+func _layer_player(i: int) -> AnimationPlayer:
+	var pl := AnimationPlayer.new()
+	pl.name = "Layer%d" % i
+	pl.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	for ln in get_animation_library_list():
+		pl.add_animation_library(ln, get_animation_library(ln))
+	add_child(pl)
+	pl.root_node = NodePath("../" + str(root_node))
+	return pl
 
 func set_float(n: String, v: float) -> void: params[n] = v
 func set_integer(n: String, v: int) -> void: params[n] = v
@@ -238,13 +295,20 @@ func get_bool(n: String) -> bool: return bool(params.get(n, false))
 func get_float(n: String) -> float: return float(params.get(n, 0.0))
 
 func current_state(layer := 0) -> String:
+	if _core != null:
+		return _core.current_state(layer)
 	return layers[layer].cur if layer < layers.size() else ""
 
 func normalized_time(layer := 0) -> float:
+	if _core != null:
+		return _core.normalized_time(layer)
 	var L = layers[layer]
 	return L.t / max(L.len, 0.0001)
 
 func _process(delta: float) -> void:
+	if _core != null:
+		_core.process(delta, U.fixed_step)
+		return
 	if update_mode == 1:
 		return
 	var dt := delta
@@ -255,10 +319,16 @@ func _process(delta: float) -> void:
 	tick(dt)
 
 func _physics_process(delta: float) -> void:
+	if _core != null:
+		_core.physics(delta)
+		return
 	if update_mode == 1:
 		tick(delta)
 
 func tick(dt: float) -> void:
+	if _core != null:
+		_core.tick(dt)
+		return
 	if not enabled or ctrl.is_empty():
 		return
 	for L in layers:
